@@ -53,8 +53,8 @@ export function App() {
       <main className="wrap">
         <Hero now={now} days={days} ready={ready} highFit={ready ? countHighFit(posts, now) : null} />
         <AgendaList split={split} ready={ready} now={now} />
-        <PostFeed posts={posts} apps={apps} radar={radar} state={state} now={now} />
         <DeadlineRail days={days} />
+        <PostFeed posts={posts} apps={apps} radar={radar} state={state} now={now} />
       </main>
       <NotificationSheet
         open={notifOpen}
