@@ -33,7 +33,8 @@ hiring-board/
 │   ├── postings.json     # 채용공고 스냅샷 (배열, 2026-10-31 기준 80건)
 │   └── radar.json        # 마지막 수집 시각·출처
 ├── docs/
-│   ├── decisions/        # ADR (0001: Vite+React+TS·시간대 테마, 0002: 강조 줄이기 디자인)
+│   ├── decisions/        # ADR (0001: Vite+React+TS·시간대 테마, 0002: 강조 줄이기 디자인, 0003: 백엔드·보안)
+│   ├── security/         # 위협 모델
 │   ├── desktop.png       # README용 스크린샷 (1280px, 라이트)
 │   └── mobile-dark.png   # README용 스크린샷 (390px, 다크)
 ├── .github/workflows/deploy.yml # 테스트 → 빌드 → Pages 배포
@@ -209,9 +210,14 @@ npm run build      # dist/
 - 남은 것: `AppTable`, `AppDetailSheet`(2단계에서 쓰기 API와 함께), Playwright 스크린샷 비교
 - README 스크린샷은 Chrome DevTools 프로토콜로 찍음: 데스크톱 1280×900, 모바일 390×844, 배율 2. 모바일 다크는 시간대를 밤인 지역(예: `America/Los_Angeles`)으로 바꿔 자동 다크 상태로 촬영
 
-### 2단계 — 자체 DB / 서버
-- 후보 A (빠름): **Supabase** (Postgres + Auth + Row Level Security + REST)
-- 후보 B (직접 구현 강조): Next.js Route Handlers + **Postgres**(Neon 등) + Drizzle/Prisma — 이 경우 Vite 앱을 Next.js로 옮김 (`src/lib`·`components`는 그대로 재사용 가능)
+### 2단계 — 자체 DB / 서버 (결정: B, `docs/decisions/0003-backend-nextjs-postgres.md`)
+- **Next.js(App Router) Route Handlers + Neon Postgres + Drizzle, Vercel 배포**로 결정. 세부 단계(0~5)와 완료 기준은 ADR 0003, 위협과 대응은 `docs/security/threat-model.md`
+- 보안 규칙은 1단계(Next.js 이전)부터 적용. 작업할 때 반드시 지킬 것:
+  - 의존성은 정확한 버전 고정, `npm ci`, `.npmrc`의 `ignore-scripts=true`, 새 버전은 7일 묵힌 뒤(보안 패치 제외). 런타임 의존성을 늘리기 전에 꼭 필요한지 먼저 확인
+  - 권한 검사는 미들웨어가 아니라 데이터 접근 계층(DAL)에서 매 호출. DAL·DB 코드는 `import 'server-only'`
+  - 쓰기는 Route Handlers로만 (Server Actions 쓰지 않음). 모든 입력은 zod 검증, SQL은 Drizzle 바인딩만
+  - GitHub Actions는 커밋 SHA로 고정, 비밀값은 Vercel 환경변수에만
+- 대안이었던 Supabase(A)는 빠르지만 API를 직접 구현하지 않아 제외
 - 테이블 초안
   - `postings` (§3.1 필드 + `created_at`, `updated_at`, `last_seen_at`)
   - `radar_runs` (`id`, `started_at`, `finished_at`, `sources_ok[]`, `sources_failed[]`, `added`, `removed`)

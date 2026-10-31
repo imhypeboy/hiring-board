@@ -166,7 +166,7 @@ D-3에 알림을 읽었다고 해서 D-1에 다시 알려줄 필요가 없어지
 - **읽음 상태와 테마 선택은 브라우저에만 저장됩니다.**
 - **시각 회귀 테스트가 없습니다.** 이번에는 원본과 DOM 텍스트를 비교해 검증했지만, Playwright 스크린샷 비교로 자동화할 계획입니다.
 
-다음 단계는 자체 DB와 API(Supabase 또는 Postgres + Route Handlers)를 붙이고, 그때 서버 기능이 필요해지면 Next.js로 옮기는 것입니다. Vite를 먼저 고른 이유와 이 전환 계획은 [ADR 0001](docs/decisions/0001-vite-react-typescript.md)에 정리했습니다.
+다음 단계는 **Next.js(App Router) + Neon Postgres + Drizzle**로 백엔드를 직접 구현하는 것입니다. 최근 Next.js 인증 우회·원격 코드 실행 취약점과 npm 공급망 공격이 이어졌기 때문에, 보안을 마지막에 덧붙이지 않고 첫 단계부터 규칙으로 넣었습니다 (의존성 고정과 설치 스크립트 차단, 미들웨어가 아닌 데이터 접근 계층에서의 권한 검사, Route Handlers로만 쓰기 허용, DB 역할 분리). 결정과 단계는 [ADR 0003](docs/decisions/0003-backend-nextjs-postgres.md), 위협과 대응은 [위협 모델](docs/security/threat-model.md)에 정리했습니다. Vite를 먼저 고른 이유는 [ADR 0001](docs/decisions/0001-vite-react-typescript.md)에 있습니다.
 
 ---
 
