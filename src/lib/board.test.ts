@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import type { Application, Posting } from '../types';
+import { agendaItems, splitAgenda } from './agenda';
+import { replaySnapshot } from './demo';
+import { buildNotifs } from './notifs';
+import { alreadyApplied, countHighFit, fitRank, selectPosts } from './posts';
+import { buildRail, headline } from './rail';
+import { safeUrl } from './safe';
+
+const now = new Date('2026-10-31T10:00:00+09:00');
+
+const post = (over: Partial<Posting>): Posting => ({
+  id: 'x-1',
+  company: '회사',
+  title: '프론트엔드 개발',
+  kind: '정규직',
+  career: '신입',
+  fit: '높음',
+  deadline: null,
+  url: 'https://example.com/1',
+  source: '잡코리아',
+  isNew: false,
+  sample: false,
+  ...over,
+});
+
+const posts: Posting[] = [
+  post({ id: 'a', company: '알파', deadline: '2026-11-02T23:59:00+09:00', fit: '보통' }),
+  post({ id: 'b', company: '베타', deadline: '2026-11-02T23:59:00+09:00', fit: '높음', kind: '채용연계형 인턴' }),
+  post({ id: 'c', company: '감마', deadline: null, career: '경력' }),
+  post({ id: 'd', company: '델타', deadline: '2026-10-30T23:59:00+09:00' }), // 지남
+  post({ id: 'e', company: '엡실론', deadline: '2026-11-20T23:59:00+09:00', isNew: true, fit: '낮음' }),
+];
+
+describe('safeUrl', () => {
+  it('http(s)만 통과', () => {
+    expect(safeUrl('https://a.com/x')).toBe('https://a.com/x');
+    expect(safeUrl('javascript:alert(1)')).toBeNull();
+    expect(safeUrl('')).toBeNull();
+    expect(safeUrl(null)).toBeNull();
+  });
+});
+
+describe('공고 필터·정렬', () => {
+  it('지난 공고 제외, 마감 순 → 같으면 적합도 순, 상시는 맨 뒤', () => {
+    expect(selectPosts(posts, 'all', '', now).map((p) => p.id)).toEqual(['b', 'a', 'e', 'c']);
+  });
+  it('필터', () => {
+    expect(selectPosts(posts, 'high', '', now).map((p) => p.id)).toEqual(['b', 'c']);
+    expect(selectPosts(posts, 'new', '', now).map((p) => p.id)).toEqual(['b', 'a', 'e']);
+    expect(selectPosts(posts, 'intern', '', now).map((p) => p.id)).toEqual(['b']);
+  });
+  it('검색은 회사명·제목, 대소문자 무시', () => {
+    expect(selectPosts(posts, 'all', '  감마 ', now).map((p) => p.id)).toEqual(['c']);
+    expect(selectPosts([post({ title: 'React Developer' })], 'all', 'react', now)).toHaveLength(1);
+  });
+  it('fitRank / countHighFit', () => {
+    expect([fitRank('높음'), fitRank('보통'), fitRank('낮음'), fitRank(undefined)]).toEqual([0, 1, 2, 3]);
+    expect(countHighFit(posts, now)).toBe(2); // b, c (d는 지남)
+  });
+  it('이미 지원한 회사 표시 (㈜·괄호 무시, 공고에서 추가한 건 제외)', () => {
+    const apps = [{ id: '1', company: '알파 (Alpha)', role: '', status: 'writing', deadline: null }] as Application[];
+    expect(alreadyApplied(post({ company: '㈜알파' }), apps)).toBe(true);
+    expect(alreadyApplied(post({ id: 'p9', company: '알파' }), [{ ...apps[0]!, fromPost: 'p9' }])).toBe(false);
+  });
+});
+
+describe('레일·헤드라인', () => {
+  it('14일 칸에 마감 건수가 쌓이고 3일 안 건수로 헤드라인', () => {
+    const days = buildRail([], posts, now);
+    expect(days).toHaveLength(14);
+    expect(days[2]?.post).toBe(2); // 11-02
+    expect(days.reduce((s, d) => s + d.post, 0)).toBe(2); // 11-20은 14일 밖
+    expect(headline(days)).toEqual({ kind: 'soon', n: 2 });
+    expect(headline(buildRail([], [], now))).toEqual({ kind: 'none' });
+  });
+});
+
+describe('다가오는 일정', () => {
+  it('3일 안 마감 공고만 들어가요', () => {
+    const items = agendaItems([], posts, now);
+    expect(items.map((x) => (x.kind === 'post' ? x.post.id : ''))).toEqual(['a', 'b']);
+    expect(splitAgenda(items, now).soonCount).toBe(2);
+  });
+  it('AI역량검사는 강조 카드로 빠져요', () => {
+    const app: Application = {
+      id: 'app1', company: '회사', role: '개발', status: 'test', deadline: null,
+      events: [{ id: 'e1', type: 'aitest', title: 'AI역량검사', start: null, end: '2026-11-01T18:00:00+09:00', url: null, note: '', done: false }],
+    };
+    const s = splitAgenda(agendaItems([app], posts, now), now);
+    expect(s.feature?.app.id).toBe('app1');
+    expect(s.list).toHaveLength(2);
+    expect(s.soonCount).toBe(3);
+  });
+});
+
+describe('알림', () => {
+  it('임박 마감 → 신규 공고 순, 마감 단계가 ID에 들어가요', () => {
+    const n = buildNotifs([], posts, now);
+    expect(n.map((x) => x.id)).toEqual(['post:a:d3', 'post:b:d3', 'new:e']);
+    expect(n[0]).toMatchObject({ tag: 'D-2', cls: 'n-orange', url: 'https://example.com/1' });
+  });
+  it('하루 남으면 ID가 바뀌어 다시 안 읽음이 돼요', () => {
+    const later = new Date('2026-11-01T10:00:00+09:00');
+    expect(buildNotifs([], posts, later)[0]).toMatchObject({ id: 'post:a:d1', cls: 'n-red' });
+  });
+});
+
+describe('데모 날짜 재생', () => {
+  const radar = { lastRun: '2026-10-31T01:30:00Z', source: '잡코리아' };
+  it('수집일과 오늘 차이만큼 옮기고 sample은 뺀다', () => {
+    const r = replaySnapshot([...posts, post({ id: 's', sample: true })], radar, new Date('2026-11-03T10:00:00+09:00'));
+    expect(r.posts).toHaveLength(posts.length);
+    expect(r.posts[0]?.deadline).toBe(new Date('2026-11-05T23:59:00+09:00').toISOString());
+    expect(r.posts.find((p) => p.id === 'c')?.deadline).toBeNull();
+    expect(r.radar?.lastRun).toBe('2026-11-03T01:30:00.000Z');
+  });
+  it('raw면 그대로', () => {
+    const r = replaySnapshot(posts, radar, new Date('2026-11-03T10:00:00+09:00'), true);
+    expect(r.posts[0]?.deadline).toBe(posts[0]?.deadline);
+  });
+});
