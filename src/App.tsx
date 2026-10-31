@@ -64,10 +64,6 @@ export function App() {
           </div>
           <div className="col">
             <PostFeed posts={posts} apps={apps} radar={radar} state={state} now={now} />
-            <p className="foot">
-              GitHub 공개용 정적 스냅샷이에요. 채용공고 데이터만 담겨 있고(지원 기록 제외), public/data/postings.json을
-              바꾸면 화면도 바뀌어요.
-            </p>
           </div>
         </div>
       </div>

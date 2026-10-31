@@ -278,7 +278,6 @@ h1,h2,h3{margin:0;letter-spacing:-.025em;text-wrap:balance}
 .more{width:100%;margin-top:var(--s2)}
 .empty{padding:var(--s6) 0;text-align:center;color:var(--muted);font-size:14px}
 
-.foot{color:var(--muted);font-size:12px;line-height:1.7;max-width:64ch;margin:0}
 
 /* 모바일 하단 고정 버튼 */
 .fab{position:fixed;left:0;right:0;bottom:0;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 62%,color-mix(in srgb,var(--bg) 0%,transparent));z-index:5}
