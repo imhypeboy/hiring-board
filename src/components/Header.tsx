@@ -9,7 +9,7 @@ interface Props {
   unread: number;
   onBell: () => void;
   bellRef: RefObject<HTMLButtonElement | null>;
-  theme: Theme;
+  theme: Theme | null;
   manualTheme: boolean;
   onToggleTheme: () => void;
 }
