@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { evBadge, type AgendaItem, type AgendaSplit, type AppItem } from '../lib/agenda';
-import { fmtDate } from '../lib/date';
+import { evBadge, groupByDay, type AgendaItem, type AgendaSplit, type AppItem } from '../lib/agenda';
+import { fmtDate, kp, pad } from '../lib/date';
 import { EXTERNAL, safeUrl } from '../lib/safe';
-import { EV, SOON } from '../lib/stages';
+import { EV } from '../lib/stages';
 
 interface Props {
   split: AgendaSplit;
-  total: number;
   ready: boolean;
   now: Date;
 }
@@ -50,21 +49,25 @@ function FeatureCard({ x, now }: { x: AppItem; now: Date }) {
   );
 }
 
+/** 시각만 (예: 23:59). 날짜는 묶음 제목에 있어요 */
+const timeOf = (d: Date) => {
+  const p = kp(d);
+  return `${pad(p.h)}:${pad(p.mi)}`;
+};
+
 function AgendaRow({ x, now }: { x: AgendaItem; now: Date }) {
-  const b = evBadge(x, now);
   if (x.kind === 'post') {
     const p = x.post;
     const url = safeUrl(p.url);
     const inner = (
       <>
-        <span className={`ubadge num ${b.cls}`}>{b.txt}</span>
         <span className="utxt">
           <span className="uco">
             <span className="n">{p.company}</span>
           </span>
           <span className="ut">{p.title}</span>
-          <span className="ud num">공고 마감 · {fmtDate(p.deadline)}</span>
         </span>
+        <span className="utime num">{timeOf(x.when)}</span>
       </>
     );
     return url ? (
@@ -77,42 +80,49 @@ function AgendaRow({ x, now }: { x: AgendaItem; now: Date }) {
   }
   const isDl = x.kind === 'dl';
   const t = x.kind === 'dl' ? { label: '서류 마감' } : EV[x.kind];
-  const futureStart = x.start && x.start > now;
+  const live = x.start && x.start <= now;
   return (
     <div className="uitem">
-      <span className={`ubadge num ${b.cls}`}>{b.txt}</span>
       <span className="utxt">
         <span className="uco">
           <span className="n">{x.app.company}</span>
         </span>
-        <span className="ut">{isDl ? x.app.role : x.ev?.title || t.label}</span>
-        <span className="ud num">
-          {t.label} · {futureStart && `${fmtDate(x.start)} ~ `}
-          {fmtDate(x.when)}
-          {isDl ? ' 마감' : '까지'}
+        <span className="ut">
+          {t.label} · {isDl ? x.app.role : x.ev?.title || t.label}
+          {live && ' · 진행 중'}
         </span>
       </span>
+      <span className="utime num">{timeOf(x.when)}</span>
     </div>
   );
 }
 
-export function AgendaList({ split, total, ready, now }: Props) {
-  const { feature, list, soonCount } = split;
+const itemKey = (x: AgendaItem) => (x.kind === 'post' ? 'p:' + x.post.id : `a:${x.app.id}:${x.ev?.id ?? 'dl'}`);
+
+export function AgendaList({ split, ready, now }: Props) {
+  const { feature, list } = split;
+  const groups = groupByDay(list, now);
   return (
     <section className="card" aria-labelledby="agTitle">
       <div className="card-head">
         <h2 id="agTitle">다가오는 일정</h2>
-        <span className="meta">{total > 0 && `${SOON}일 안 ${soonCount}건 · 빠른 순`}</span>
       </div>
       {feature && <FeatureCard x={feature} now={now} />}
       {!ready ? (
         <div className="empty">불러오는 중…</div>
-      ) : list.length ? (
-        <div className="ugrid">
-          {list.map((x) => (
-            <AgendaRow key={x.kind === 'post' ? 'p:' + x.post.id : `a:${x.app.id}:${x.ev?.id ?? 'dl'}`} x={x} now={now} />
-          ))}
-        </div>
+      ) : groups.length ? (
+        groups.map((g) => (
+          <div className="agroup" key={g.diff}>
+            <h3 className={`agroup-h${g.diff === 0 ? ' today' : ''}`}>
+              {g.label} 마감 <span className="num">{g.items.length}건</span>
+            </h3>
+            <div className="ugrid">
+              {g.items.map((x) => (
+                <AgendaRow key={itemKey(x)} x={x} now={now} />
+              ))}
+            </div>
+          </div>
+        ))
       ) : (
         !feature && <p className="uempty">다가오는 일정이 없어요.</p>
       )}

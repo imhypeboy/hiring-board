@@ -29,10 +29,13 @@ export function Header({ state, unread, onBell, bellRef, theme, manualTheme, onT
         <h1>공채 보드</h1>
       </div>
       <div className="top-right">
-        <span className={`pill ${sync.cls}`}>
-          <i />
-          <span>{sync.txt}</span>
-        </span>
+        {/* 정상일 때는 공고 피드에 "기준 스냅샷"이 이미 나와서, 문제가 있을 때만 보여줘요 */}
+        {state === 'error' && (
+          <span className={`pill ${sync.cls}`}>
+            <i />
+            <span>{sync.txt}</span>
+          </span>
+        )}
         <ThemeToggle theme={theme} manual={manualTheme} onToggle={onToggleTheme} />
         <button
           ref={bellRef}

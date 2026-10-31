@@ -1,5 +1,5 @@
 import type { AppEvent, AppEventType, Application, Posting } from '../types';
-import { DAY_MS, dday, toDate } from './date';
+import { DAY_MS, dday, fmtDate, toDate } from './date';
 import { SOON, eventEnd, eventsOf, stageOf } from './stages';
 
 export type AppItem = {
@@ -68,6 +68,30 @@ export function splitAgenda(items: AgendaItem[], now: Date): AgendaSplit {
     list: [...near, ...later],
     soonCount: near.length + (feature && isSoon(feature) ? 1 : 0),
   };
+}
+
+export interface AgendaGroup {
+  /** 오늘부터 며칠 뒤 (KST) */
+  diff: number;
+  /** 오늘 / 내일 / 모레 / 11.4 (수) */
+  label: string;
+  items: AgendaItem[];
+}
+
+/** 날짜(KST)별로 묶기. 줄마다 D-day 배지를 다는 대신 묶음 제목에 한 번만 적어요 */
+export function groupByDay(items: AgendaItem[], now: Date): AgendaGroup[] {
+  const groups: AgendaGroup[] = [];
+  for (const x of items) {
+    const diff = dday(x.when, now)?.diff ?? 0;
+    let g = groups.find((v) => v.diff === diff);
+    if (!g) {
+      const label = diff === 0 ? '오늘' : diff === 1 ? '내일' : diff === 2 ? '모레' : fmtDate(x.when, false);
+      g = { diff, label, items: [] };
+      groups.push(g);
+    }
+    g.items.push(x);
+  }
+  return groups.sort((a, b) => a.diff - b.diff);
 }
 
 export type BadgeCls = 'b-live' | 'b-hot' | 'b-near' | 'b-far';

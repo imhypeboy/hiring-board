@@ -8,7 +8,6 @@ interface Props {
   now: Date;
   days: RailDay[];
   ready: boolean;
-  soonCount: number;
   highFit: number | null;
 }
 
@@ -28,27 +27,6 @@ function Headline({ days, ready }: { days: RailDay[]; ready: boolean }) {
       </>
     );
   return <>2주 안에 잡힌 마감이 없어요</>;
-}
-
-function StatTiles({ soonCount, highFit, ready }: { soonCount: number; highFit: number | null; ready: boolean }) {
-  return (
-    <div className="stats" aria-label="요약">
-      <div className={`stat ai${soonCount > 0 ? ' hot' : ''}`}>
-        <span className="k">3일 내 마감</span>
-        <span className="v num">
-          <span>{ready ? soonCount : '–'}</span>
-          <small>건</small>
-        </span>
-      </div>
-      <div className="stat">
-        <span className="k">적합 공고</span>
-        <span className="v num">
-          <span>{highFit ?? '–'}</span>
-          <small>건</small>
-        </span>
-      </div>
-    </div>
-  );
 }
 
 function SeasonRail({ days }: { days: RailDay[] }) {
@@ -90,17 +68,17 @@ function SeasonRail({ days }: { days: RailDay[] }) {
   );
 }
 
-export function SeasonPanel({ now, days, ready, soonCount, highFit }: Props) {
+export function SeasonPanel({ now, days, ready, highFit }: Props) {
+  // 실제로 화면에 나오는 것만 범례에 적어요 (정적 데모에는 내 일정이 없음)
+  const hasApps = days.some((d) => d.app > 0);
   return (
     <section className="hero" aria-labelledby="heroLine">
-      <div className="hero-head">
-        <div>
-          <div className="date num">{fmtToday(now)}</div>
-          <h2 className="hero-line" id="heroLine">
-            <Headline days={days} ready={ready} />
-          </h2>
-        </div>
-        <StatTiles soonCount={soonCount} highFit={highFit} ready={ready} />
+      <div>
+        <div className="date num">{fmtToday(now)}</div>
+        <h2 className="hero-line" id="heroLine">
+          <Headline days={days} ready={ready} />
+        </h2>
+        {highFit !== null && <p className="hero-sub">적합도 높은 공고 {highFit}건</p>}
       </div>
       <SeasonRail days={days} />
       <div className="legend" aria-hidden="true">
@@ -110,11 +88,13 @@ export function SeasonPanel({ now, days, ready, soonCount, highFit }: Props) {
         </span>
         <span>
           <i />
-          공고 마감
+          그 뒤 마감
         </span>
-        <span>
-          <i className="a" />내 지원 일정
-        </span>
+        {hasApps && (
+          <span>
+            <i className="a" />내 지원 일정
+          </span>
+        )}
       </div>
     </section>
   );

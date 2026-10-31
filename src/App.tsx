@@ -55,12 +55,11 @@ export function App() {
           now={now}
           days={days}
           ready={ready}
-          soonCount={split.soonCount}
           highFit={ready ? countHighFit(posts, now) : null}
         />
         <div className="grid">
           <div className="col">
-            <AgendaList split={split} total={agenda.length} ready={ready} now={now} />
+            <AgendaList split={split} ready={ready} now={now} />
           </div>
           <div className="col">
             <PostFeed posts={posts} apps={apps} radar={radar} state={state} now={now} />
