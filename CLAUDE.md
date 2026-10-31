@@ -33,7 +33,7 @@ hiring-board/
 │   ├── postings.json     # 채용공고 스냅샷 (배열, 2026-10-31 기준 80건)
 │   └── radar.json        # 마지막 수집 시각·출처
 ├── docs/
-│   ├── decisions/        # ADR (0001: Vite+React+TS, 시간대 테마)
+│   ├── decisions/        # ADR (0001: Vite+React+TS·시간대 테마, 0002: 강조 줄이기 디자인)
 │   ├── desktop.png       # README용 스크린샷 (1280px, 라이트)
 │   └── mobile-dark.png   # README용 스크린샷 (390px, 다크)
 ├── .github/workflows/deploy.yml # 테스트 → 빌드 → Pages 배포
@@ -139,8 +139,8 @@ npm run build      # dist/
 ### 5.1 `lib/` — 순수 함수
 - `date.ts`: `kp`(KST 분해), `dayNum`(KST 날짜 번호), `dday(iso, now)` → `{diff, past, cls, txt}`, `fmtDate`, `fmtStamp`, `fmtToday`, `timeOrInf`(상시는 정렬 맨 뒤)
 - `stages.ts`: `STAGES`/`SMAP`(지원 단계), `EV`(일정 종류), `SOON = 3`, `stageOf`, `needsCheck`, `hasAlert`
-- `posts.ts`: `selectPosts(posts, filter, query, now)`(필터·검색·정렬), `fitRank`, `countHighFit`, `alreadyApplied`, `PAGE = 5`
-- `agenda.ts`: `allEvents`, `upcoming`, `agendaItems`, `splitAgenda`(AI역량검사 강조 카드 분리), `evBadge`
+- `posts.ts`: `selectPosts(posts, filter, query, now)`(필터·검색·정렬), `fitRank`, `countHighFit`, `alreadyApplied`, `PAGE = 6`
+- `agenda.ts`: `allEvents`, `upcoming`, `agendaItems`, `splitAgenda`(AI역량검사 강조 카드 분리), `groupByDay`(오늘·내일·모레 묶음), `evBadge`
 - `rail.ts`: `buildRail`(14일 칸), `headline`
 - `notifs.ts`: `buildNotifs` — 알림 ID에 마감 단계(`d3`/`d1`/`d0`)가 들어가 하루 남으면 다시 안 읽음이 됨
 - `theme.ts`: 시간대 테마 규칙 (§6)
@@ -157,14 +157,14 @@ npm run build      # dist/
 - `useReadSet`: 알림 읽음 상태 `localStorage['board-read']` (최근 400개)
 
 ### 5.3 `components/`
-- `Header`(+`ThemeToggle`, 알림 버튼), `SeasonPanel`(헤드라인·`StatTiles`·`SeasonRail`), `AgendaList`, `PostFeed`(`SearchBox`·`FilterChips`·`PostItem`), `NotificationSheet`
+- `Header`(텍스트 로고 + `ThemeToggle` + 알림 버튼, 상단 고정), `SeasonPanel`(`Hero` 헤드라인, `DeadlineRail` 2주 마감 흐름), `AgendaList`(급한 마감 벤토: 오늘 큰 카드 + 다음 날 작은 카드), `PostFeed`(`SearchBox`·`FilterChips`·`PostCard` 3열 격자), `NotificationSheet`
 - `Sheet`: 바텀시트 모달 공통 — 포커스 트랩, ESC·바깥 클릭 닫기, 배경 스크롤 잠금, 닫힐 때 포커스 복귀
 - `Toast`: `ToastProvider` + `useToast()`
 
 ### 5.4 정적 데모라서 다른 부분
 - `apps`는 항상 빈 배열. 지원 현황 UI(`AppTable`, `AppDetailSheet`, 지원 추가 폼, 확인 카드)와 쓰기 동작은 **옮기지 않음** (원본 `index.html`에서도 숨겨져 있던 부분. git 기록 `main@4c8a1fa` 참고)
 - 대신 타입과 `agenda`·`notifs`·`rail` 계산은 지원 기록을 다루도록 그대로 옮겨 둠 → 2단계에서 UI만 붙이면 됨
-- 상단 통계는 공고 관련 2칸(3일 내 마감, 적합 공고)만
+- 상단은 헤드라인 문장 하나와 "적합도 높은 공고 N건" 한 줄만 (통계 타일 없음)
 - **데모 날짜 재생**: `(오늘 - radar.lastRun 날짜)`만큼 모든 `deadline`과 `lastRun`을 뒤로 옮겨, 언제 열어도 수집 당일처럼 보이게 함. URL에 `?raw`를 붙이면 원래 날짜로 표시
   - 실데이터 연동(§8 2단계)을 하면 `lib/demo.ts`와 호출부를 **제거**해야 함
 
@@ -178,7 +178,9 @@ npm run build      # dist/
 - **시간대 테마**: 현지 시각 07:00~18:59 라이트, 19:00~06:59 다크. 상단 토글로 반대 테마를 고르면 **다음 전환 시각까지만** 유지(`localStorage['board-theme'] = {theme, until}`), 그 뒤 자동 복귀. 한 번 더 누르면 바로 자동으로. 수동 상태면 토글 버튼에 점 표시
   - 규칙은 `src/lib/theme.ts`와 `index.html` 인라인 스크립트(첫 화면 깜빡임 방지) **두 곳**에 있음. 바꿀 때 함께 고칠 것
   - `<html data-theme>`가 항상 붙으므로 실제로는 `prefers-color-scheme`보다 시간대 규칙이 우선함
-- **폰트**: IBM Plex Sans KR(본문), IBM Plex Mono(숫자·D-day, `.num` 클래스)
+- **폰트**: Pretendard(본문·숫자). 숫자는 `.num` 클래스로 `tabular-nums`
+- **강조 원칙** (ADR 0002): 강조는 더하지 않고 주변을 덜어서 만든다. 흰 페이지 + 회색 타일(`--surface`), 테두리·그림자 없음, 섹션은 카드로 감싸지 않고 큰 제목만. 글자는 무채색 3단계(`--ink`/`--sub`/`--muted`) + 임박 색 `--hot` 하나. 진한 면(`--feature`)은 "오늘 마감" 카드 하나에만
+- **클래스 이름**: 전역 CSS라 범위가 겹칠 수 있음. 새 클래스는 컴포넌트 접두사를 붙일 것 (예: `.pcard-*`, `.bento-*`, `.feed-more`)
 - **반응형**: 기본 모바일 1열, `min-width:1024px`에서 2열. 좌우 여백 16px, 가로 스크롤 없음
 - **접근성**: 버튼은 `<button>`, 링크는 `<a>`. 아이콘 버튼은 `aria-label`. 모달은 `role="dialog" aria-modal="true"`. 터치 영역 최소 40px. `prefers-reduced-motion` 존중
 - **보안**: 텍스트는 JSX로만 출력(React 자동 이스케이프), `dangerouslySetInnerHTML` 금지. 링크는 `safeUrl()`, 외부 링크는 `{...EXTERNAL}`(`target="_blank" rel="noopener noreferrer"`)

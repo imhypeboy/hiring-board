@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Application, Posting } from '../types';
-import { agendaItems, splitAgenda } from './agenda';
+import { agendaItems, groupByDay, splitAgenda } from './agenda';
 import { replaySnapshot } from './demo';
 import { buildNotifs } from './notifs';
 import { alreadyApplied, countHighFit, fitRank, selectPosts } from './posts';
@@ -81,6 +81,22 @@ describe('다가오는 일정', () => {
     const items = agendaItems([], posts, now);
     expect(items.map((x) => (x.kind === 'post' ? x.post.id : ''))).toEqual(['a', 'b']);
     expect(splitAgenda(items, now).soonCount).toBe(2);
+  });
+  it('날짜별로 묶고 오늘·내일·모레 이름을 붙여요', () => {
+    const extra = [
+      post({ id: 'd0', deadline: '2026-10-31T23:59:00+09:00' }),
+      post({ id: 'd1', deadline: '2026-11-01T18:00:00+09:00' }),
+    ];
+    const g = groupByDay(agendaItems([], [...posts, ...extra], now), now);
+    expect(g.map((x) => [x.label, x.items.length])).toEqual([
+      ['오늘', 1],
+      ['내일', 1],
+      ['모레', 2],
+    ]);
+  });
+  it('사흘 뒤부터는 날짜로 표시해요', () => {
+    const g = groupByDay(agendaItems([], [post({ deadline: '2026-11-03T12:00:00+09:00' })], now), now);
+    expect(g[0]?.label).toBe('11.03 (화)');
   });
   it('AI역량검사는 강조 카드로 빠져요', () => {
     const app: Application = {

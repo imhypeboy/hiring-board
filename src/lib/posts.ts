@@ -11,7 +11,7 @@ export const POST_FILTERS: { key: PostFilter; label: string }[] = [
 ];
 
 /** 처음에 보여 줄 공고 수 (나머지는 "더보기") */
-export const PAGE = 5;
+export const PAGE = 6;
 
 const FIT_RANK: Record<Fit, number> = { 높음: 0, 보통: 1, 낮음: 2 };
 export const fitRank = (f: string | undefined) => (f && f in FIT_RANK ? FIT_RANK[f as Fit] : 3);
