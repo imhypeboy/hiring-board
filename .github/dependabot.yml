@@ -1,0 +1,21 @@
+# 의존성 자동 업데이트 (ADR 0003 ①)
+# 새 버전은 최소 7일 묵힌 뒤 PR을 열어요. 탈취된 버전은 대개 그 안에 발견·회수돼요.
+# 보안 업데이트(취약점 알림)는 묵히지 않고 바로 열려요.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      dev-tools:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

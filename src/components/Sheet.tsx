@@ -6,9 +6,9 @@ interface Props {
   labelledBy: string;
   className?: string;
   /** 열릴 때 포커스할 요소. 없으면 첫 포커스 가능한 요소 */
-  initialFocus?: RefObject<HTMLElement>;
+  initialFocus?: RefObject<HTMLElement | null>;
   /** 닫힐 때 포커스를 돌려줄 요소 */
-  returnFocus?: RefObject<HTMLElement>;
+  returnFocus?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }
 

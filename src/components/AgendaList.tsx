@@ -19,7 +19,7 @@ function FeatureCard({ x, now }: { x: AppItem; now: Date }) {
   const notes = String(e.note || '').split('\n').filter(Boolean);
   return (
     <div className="feature">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+      <div className="feature-head">
         <span className="eyebrow">놓치면 안 돼요 · AI역량검사</span>
         <span className={`badge ${b.cls} num`}>{b.txt}</span>
       </div>

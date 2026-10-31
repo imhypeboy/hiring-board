@@ -8,7 +8,7 @@ interface Props {
   state: LoadState;
   unread: number;
   onBell: () => void;
-  bellRef: RefObject<HTMLButtonElement>;
+  bellRef: RefObject<HTMLButtonElement | null>;
   theme: Theme;
   manualTheme: boolean;
   onToggleTheme: () => void;

@@ -1,0 +1,42 @@
+# PR과 main 푸시마다: 서명 검사 → 타입 검사 → 테스트 → 빌드 (ADR 0003 ①)
+# 배포는 Vercel이 맡아요. GitHub Pages는 마지막 배포본을 그대로 유지해요(새 배포 없음).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# 기본은 읽기 권한만
+permissions:
+  contents: read
+
+# 브랜치(PR)마다 대기열을 따로. 같은 PR의 이전 실행만 취소하고 main은 끊지 않아요
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # 액션은 태그 대신 커밋 SHA로 고정 (태그는 옮겨질 수 있어요)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      # .npmrc의 ignore-scripts=true가 적용돼 설치 스크립트는 실행되지 않아요
+      - run: npm ci
+      # 레지스트리 서명·출처 증명 확인 (탈취된 패키지 배포 탐지)
+      - run: npm audit signatures
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

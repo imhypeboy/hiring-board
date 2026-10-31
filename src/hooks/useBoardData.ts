@@ -12,7 +12,8 @@ export interface BoardData {
   apps: Application[];
 }
 
-const base = import.meta.env.BASE_URL;
+// 정적 파일은 사이트 루트에서 서빙돼요 (Vercel). 2단계에서 API 호출로 바뀌어요
+const base = '/';
 
 /** 정적 스냅샷(public/data/*.json) 읽기. 2단계에서 API 호출로 바꿀 자리예요 */
 export function useBoardData(): BoardData {

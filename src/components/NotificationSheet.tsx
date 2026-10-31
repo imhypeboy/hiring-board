@@ -10,7 +10,7 @@ interface Props {
   notifs: Notif[];
   read: Set<string>;
   onRead: (ids: string[]) => void;
-  returnFocus: RefObject<HTMLElement>;
+  returnFocus: RefObject<HTMLElement | null>;
 }
 
 export function NotificationSheet({ open, onClose, notifs, read, onRead, returnFocus }: Props) {
@@ -30,7 +30,7 @@ export function NotificationSheet({ open, onClose, notifs, read, onRead, returnF
         <div className="grab" />
         <div className="nhead">
           <h2 id="nTitle">알림</h2>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="nhead-actions">
             <button
               ref={readAllRef}
               className="btn secondary small"

@@ -13,7 +13,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 스택 | React 18, TypeScript(strict), Vite, Vitest, GitHub Actions → GitHub Pages |
+| 스택 | Next.js 16(App Router), React 19, TypeScript(strict), Vitest, GitHub Actions(CI·CodeQL), Vercel(연결 예정) |
 | 규모 | 컴포넌트 파일 9개, 순수 함수 모듈 9개, 단위 테스트 37개 |
 | 번들 | JS 166KB (gzip 55KB), CSS 26KB (gzip 6KB). 런타임 의존성은 `react`, `react-dom`뿐입니다 |
 | 데이터 | `public/data/postings.json` 공고 80건 스냅샷 (2026-10-31 수집) |
@@ -21,6 +21,8 @@
 
 ```
 src/
+├── app/          # Next.js App Router: layout(테마 스크립트 + CSP nonce), page
+├── proxy.ts      # 요청마다 CSP nonce 생성 (인증 검사는 하지 않음)
 ├── lib/          # 화면 계산을 담당하는 순수 함수 + 테스트 (date, posts, agenda, rail, notifs, theme, demo)
 ├── hooks/        # useBoardData, useTheme, useNow, useReadSet
 ├── components/   # Header, ThemeToggle, SeasonPanel, AgendaList, PostFeed, NotificationSheet, Sheet, Toast
@@ -153,6 +155,16 @@ D-3에 알림을 읽었다고 해서 D-1에 다시 알려줄 필요가 없어지
 
 **해결**: 버튼 클래스를 `.feed-more`로 바꿔 범위를 분리했습니다. 전역 CSS를 쓰는 대가로 이름이 겹칠 수 있다는 점을 확인한 사례라, 다음 단계(Next.js 이전)에서 CSS Modules로 범위를 나누는 근거로 기록해 두었습니다.
 
+### 8. Next.js로 옮기기 직전, 치명적인 취약점이 연달아 공개됐습니다
+
+**상황**: 백엔드 1단계(Next.js 이전)를 시작하면서 버전을 정하려고 GitHub 보안 권고 DB를 조회해 보니, 9일 전(2026-10-22)에 Next.js의 **인증 없는 원격 코드 실행** 2건(`use cache`, 이미지 최적화)과 Server Actions 서비스 거부 1건이 공개돼 있었습니다. 같은 날 테스트 도구(vitest 2) 쪽에서도 `npm audit`로 critical 2건을 포함한 6건이 나왔습니다.
+
+**해결**:
+- 패치가 들어가고 배포된 지 7일이 지난 Next.js 16.4.3을 골랐습니다 ("새 버전은 7일 묵힌다" 규칙과 "보안 패치는 바로 반영" 규칙을 함께 만족).
+- 패치에 더해 **해당 기능 자체를 쓰지 않도록** 막았습니다: 이미지 최적화 끔(`images.unoptimized`), `use cache`와 Server Actions 미사용. 쓰지 않는 기능은 다음 취약점이 나와도 영향을 받지 않습니다.
+- vitest를 5.0.5(+ vite 8.3.5)로 올려 취약점 0건을 만들었고, `.npmrc`에 `ignore-scripts=true`를 둔 상태에서도 테스트가 돌아가는 것을 확인했습니다.
+- CI에서 `npm audit signatures`(레지스트리 서명 확인)와 `npm audit --audit-level=high`를 매번 돌리고, Dependabot이 새 버전을 7일 묵힌 뒤 PR을 열도록 했습니다.
+
 ---
 
 ## 마지막으로
@@ -174,8 +186,9 @@ D-3에 알림을 읽었다고 해서 D-1에 다시 알려줄 필요가 없어지
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm test           # 단위 테스트 (37개)
+npm run dev        # http://localhost:3000
+npm test           # 단위 테스트 (44개)
 npm run typecheck  # 타입 검사
-npm run build      # dist/ 에 정적 파일 생성
+npm run build      # 운영 빌드 (next build)
+npm start          # 운영 빌드 실행
 ```
