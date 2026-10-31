@@ -24,10 +24,8 @@ export function Header({ state, unread, onBell, bellRef, theme, manualTheme, onT
   const sync = SYNC[state];
   return (
     <header className="top">
-      <div className="brand">
-        <span className="eyebrow">2026 하반기 신입 공채</span>
-        <h1>공채 보드</h1>
-      </div>
+      <div className="top-inner">
+      <h1 className="brand">공채 보드</h1>
       <div className="top-right">
         {/* 정상일 때는 공고 피드에 "기준 스냅샷"이 이미 나와서, 문제가 있을 때만 보여줘요 */}
         {state === 'error' && (
@@ -47,6 +45,7 @@ export function Header({ state, unread, onBell, bellRef, theme, manualTheme, onT
           <BellIcon />
           {unread > 0 && <b className="num">{unread > 99 ? '99+' : unread}</b>}
         </button>
+      </div>
       </div>
     </header>
   );

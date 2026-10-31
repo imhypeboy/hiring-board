@@ -4,7 +4,7 @@ import type { Application, Posting, Radar } from '../types';
 import { dday, fmtDate, fmtStamp } from '../lib/date';
 import { POST_FILTERS, PAGE, alreadyApplied, selectPosts, type PostFilter } from '../lib/posts';
 import { EXTERNAL, safeUrl } from '../lib/safe';
-import { SearchIcon } from './Icons';
+import { ArrowIcon, SearchIcon } from './Icons';
 
 interface Props {
   posts: Posting[];
@@ -49,49 +49,45 @@ function FilterChips({ value, onChange }: { value: PostFilter; onChange: (v: Pos
   );
 }
 
-const FIT_CLS: Record<string, string> = { 높음: 'fit-h', 보통: 'fit-m', 낮음: 'fit-l' };
-
-function PostItem({ p, apps, now }: { p: Posting; apps: Application[]; now: Date }) {
+/** 공고 카드. 카드 전체가 원문 링크라서 작은 버튼을 찾을 필요가 없어요 */
+function PostCard({ p, apps, now }: { p: Posting; apps: Application[]; now: Date }) {
   const dd = dday(p.deadline, now);
   const url = p.sample ? null : safeUrl(p.url);
   const already = alreadyApplied(p, apps);
-  const dcls = dd ? (dd.cls === 'hot' ? 'hot' : dd.cls === 'near' ? 'near' : '') : '';
-  return (
-    <div className={`post${dd && dd.diff <= 1 ? ' hot' : ''}`}>
-      <div>
-        <div className="pc">
-          {p.company}
-          {p.source && ` · ${p.source}`}
-        </div>
-        <div className="pt">{p.title}</div>
-        <div className="tags">
-          {p.isNew && <span className="new">신규</span>}
-          {p.fit && <span className={FIT_CLS[p.fit] ?? 'fit-l'}>적합도 {p.fit}</span>}
-          {already && <span className="applied">이미 지원한 회사</span>}
-          {p.kind && <span className="k">{p.kind}</span>}
-          {p.career && <span className="k">{p.career}</span>}
-        </div>
-      </div>
-      <div className="dd">
-        {dd ? (
-          <>
-            <b className={`num ${dcls}`}>{dd.txt}</b>
-            <span className="num">{fmtDate(p.deadline)}</span>
-          </>
-        ) : (
-          <b>상시</b>
+  // 색은 하루 안에 마감되는 공고에만
+  const urgent = !!dd && dd.diff <= 1;
+  const meta = [p.source, p.kind, p.career, p.fit && `적합도 ${p.fit}`].filter(Boolean).join(' · ');
+  const body = (
+    <>
+      <span className="pcard-meta">
+        {p.isNew && <b className="pcard-new">신규 </b>}
+        {meta}
+      </span>
+      <span className="pcard-title">{p.title}</span>
+      <span className="pcard-co">
+        {p.company}
+        {already && <span className="pcard-applied"> · 이미 지원한 회사</span>}
+      </span>
+      <span className="pcard-foot">
+        <span className="pcard-dd num">
+          <b className={urgent ? 'hot' : ''}>{dd ? dd.txt : '상시'}</b>
+          {p.deadline && <span>{fmtDate(p.deadline)}</span>}
+        </span>
+        {url && (
+          <span className="pcard-open">
+            원문 보기
+            <ArrowIcon />
+          </span>
         )}
-      </div>
-      {url && (
-        <div className="pfoot">
-          <div className="acts">
-            <a className="oline" href={url} {...EXTERNAL}>
-              원문 보기
-            </a>
-          </div>
-        </div>
-      )}
-    </div>
+      </span>
+    </>
+  );
+  return url ? (
+    <a className="pcard" href={url} {...EXTERNAL} aria-label={`${p.company} ${p.title}, ${dd ? dd.txt : '상시채용'}, 원문 보기 (새 창)`}>
+      {body}
+    </a>
+  ) : (
+    <div className="pcard">{body}</div>
   );
 }
 
@@ -107,40 +103,43 @@ export function PostFeed({ posts, apps, radar, state, now }: Props) {
   let body;
   if (state === 'loading') body = <div className="empty">불러오는 중…</div>;
   else if (state === 'error')
-    body = <div className="empty">data/postings.json을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>;
+    body = <div className="empty">공고를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>;
   else if (!list.length) body = <div className="empty">{filtered ? '조건에 맞는 공고가 없어요' : '마감 전인 공고가 없어요'}</div>;
   else
     body = (
       <>
-        {shown.map((p) => (
-          <PostItem key={p.id} p={p} apps={apps} now={now} />
-        ))}
+        <div className="pgrid">
+          {shown.map((p) => (
+            <PostCard key={p.id} p={p} apps={apps} now={now} />
+          ))}
+        </div>
         {list.length > PAGE && (
-          <button className="btn secondary small more" type="button" onClick={() => setShowAll((v) => !v)}>
-            {showAll ? '접기' : `더보기 (${list.length - PAGE}건)`}
+          <button className="feed-more" type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
+            {showAll ? '접기' : `${list.length - PAGE}건 더 보기`}
           </button>
         )}
       </>
     );
 
   return (
-    <section className="card a-posts" aria-labelledby="poTitle">
-      <div className="card-head">
-        <h2 id="poTitle">오늘의 채용공고</h2>
-        <span className="meta">마감 빠른 순</span>
+    <section className="section" aria-labelledby="poTitle">
+      <div className="section-head">
+        <h2 id="poTitle">채용공고</h2>
+        <span className="section-meta">
+          {radar?.lastRun ? `${fmtStamp(radar.lastRun)} 기준 · 마감 빠른 순` : '마감 빠른 순'}
+        </span>
       </div>
-      <div className="radar-meta">
-        {radar?.lastRun ? `${fmtStamp(radar.lastRun)} 기준 스냅샷` : '매일 오전 9:48에 채용 사이트에서 모아요'}
+      <div className="feed-tools">
+        <SearchBox
+          value={query}
+          onChange={(v) => {
+            setQuery(v);
+            setShowAll(false);
+          }}
+        />
+        <FilterChips value={filter} onChange={setFilter} />
       </div>
-      <SearchBox
-        value={query}
-        onChange={(v) => {
-          setQuery(v);
-          setShowAll(false);
-        }}
-      />
-      <FilterChips value={filter} onChange={setFilter} />
-      <div className="posts">{body}</div>
+      {body}
     </section>
   );
 }

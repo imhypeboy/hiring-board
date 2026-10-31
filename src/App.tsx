@@ -3,7 +3,7 @@ import { AgendaList } from './components/AgendaList';
 import { Header } from './components/Header';
 import { NotificationSheet } from './components/NotificationSheet';
 import { PostFeed } from './components/PostFeed';
-import { SeasonPanel } from './components/SeasonPanel';
+import { DeadlineRail, Hero } from './components/SeasonPanel';
 import { useToast } from './components/Toast';
 import { useBoardData } from './hooks/useBoardData';
 import { useNow } from './hooks/useNow';
@@ -41,31 +41,21 @@ export function App() {
 
   return (
     <>
-      <div className="wrap">
-        <Header
-          state={state}
-          unread={unread}
-          onBell={() => setNotifOpen(true)}
-          bellRef={bellRef}
-          theme={theme}
-          manualTheme={manual}
-          onToggleTheme={toggle}
-        />
-        <SeasonPanel
-          now={now}
-          days={days}
-          ready={ready}
-          highFit={ready ? countHighFit(posts, now) : null}
-        />
-        <div className="grid">
-          <div className="col">
-            <AgendaList split={split} ready={ready} now={now} />
-          </div>
-          <div className="col">
-            <PostFeed posts={posts} apps={apps} radar={radar} state={state} now={now} />
-          </div>
-        </div>
-      </div>
+      <Header
+        state={state}
+        unread={unread}
+        onBell={() => setNotifOpen(true)}
+        bellRef={bellRef}
+        theme={theme}
+        manualTheme={manual}
+        onToggleTheme={toggle}
+      />
+      <main className="wrap">
+        <Hero now={now} days={days} ready={ready} highFit={ready ? countHighFit(posts, now) : null} />
+        <AgendaList split={split} ready={ready} now={now} />
+        <PostFeed posts={posts} apps={apps} radar={radar} state={state} now={now} />
+        <DeadlineRail days={days} />
+      </main>
       <NotificationSheet
         open={notifOpen}
         onClose={() => setNotifOpen(false)}
