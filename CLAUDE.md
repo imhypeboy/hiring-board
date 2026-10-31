@@ -10,7 +10,7 @@
 - **무엇**: 신입 공채 시즌에 흩어진 채용공고를 모아 **마감 순으로 추적**하는 개인용 대시보드
 - **누가 쓰나**: 저장소 주인 1명. React / Next.js / TypeScript 프론트엔드 개발 경험과 IT 인프라 운영 실무 경력이 있는 신입 지원자
 - **왜**: 공고가 여러 사이트에 흩어져 있고 마감이 겹쳐서, "3일 안에 마감되는 것"과 "나에게 맞는 것"을 한 화면에서 바로 봐야 함
-- **현재 상태**: GitHub Pages에 올린 **읽기 전용 정적 데모**(Vite + React + TypeScript + JSON 스냅샷)
+- **현재 상태**: **Next.js 16(App Router) + React 19 + TypeScript**, 데이터는 아직 JSON 스냅샷(읽기 전용). 배포는 Vercel로 옮기는 중이고, GitHub Pages에는 이전(Vite) 빌드가 마지막 배포본으로 남아 있음
   - 데모: https://imhypeboy.github.io/hiring-board/
 - **원본**: Claude 아티팩트(claude.ai)에서 실시간 DB와 연동해 돌아가는 버전이 따로 있음. 매일 오전 Claude 예약 작업이 채용 사이트를 수집해 그 DB의 `postings`를 갱신함. **이 저장소는 그 원본의 스냅샷**이며 자동 갱신되지 않음
 - **목표**: 포트폴리오 프로젝트. (1) React + TypeScript 리팩토링 ✅, 앞으로 (2) 자체 DB/서버 도입, (3) 수집 파이프라인 연결을 할 예정 (§8 로드맵)
@@ -21,9 +21,11 @@
 
 ```
 hiring-board/
-├── index.html            # Vite 진입점 + 테마 깜빡임 방지 인라인 스크립트
+├── next.config.ts        # 보안 헤더, poweredByHeader 끔, 이미지 최적화 끔
+├── .npmrc                # ignore-scripts=true, save-exact=true (공급망 보호)
 ├── src/
-│   ├── main.tsx, App.tsx # 앱 조립 (데이터·시각·테마 훅 → 컴포넌트)
+│   ├── app/              # layout.tsx(테마 스크립트 + nonce), page.tsx
+│   ├── proxy.ts          # 요청마다 CSP nonce 생성 (인증 검사는 여기서 하지 않음)
 │   ├── components/       # Header, ThemeToggle, SeasonPanel, AgendaList, PostFeed, NotificationSheet, Sheet, Toast, Icons
 │   ├── hooks/            # useBoardData(JSON 로드·데모 재생), useTheme, useNow(60초), useReadSet(알림 읽음)
 │   ├── lib/              # 순수 함수 + 테스트 (§5)
@@ -37,7 +39,9 @@ hiring-board/
 │   ├── security/         # 위협 모델
 │   ├── desktop.png       # README용 스크린샷 (1280px, 라이트)
 │   └── mobile-dark.png   # README용 스크린샷 (390px, 다크)
-├── .github/workflows/deploy.yml # 테스트 → 빌드 → Pages 배포
+├── .github/workflows/ci.yml     # 서명 검사 → audit → 타입 → 테스트 → 빌드 (배포 없음)
+├── .github/workflows/codeql.yml # 코드 보안 분석
+├── .github/dependabot.yml       # 7일 묵힘(cooldown) 자동 업데이트
 ├── README.md             # 포트폴리오용 소개 문서 (방문자용)
 └── CLAUDE.md             # 이 파일 (개발 안내)
 ```
@@ -46,7 +50,8 @@ hiring-board/
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:3000
+npm run typecheck  # tsc --noEmit
 npm test           # Vitest
 npm run typecheck  # tsc
 npm run build      # dist/
@@ -54,9 +59,9 @@ npm run build      # dist/
 
 ### 배포
 
-- `main`에 푸시하면 GitHub Actions가 `npm test` → `npm run build` → `dist/`를 Pages에 배포 (`.github/workflows/deploy.yml`)
-- 저장소 Settings → Pages → Source가 **GitHub Actions**여야 함 (예전 "main 브랜치 / root" 방식은 빌드 전 소스를 서빙하므로 동작 안 함)
-- `vite.config.ts`의 `base: './'`라서 `/hiring-board/` 하위 경로에서도 동작. 데이터는 `import.meta.env.BASE_URL + 'data/…'`로 읽음
+- **Vercel**(연결 예정): `main`은 운영, PR마다 미리보기 주소. 비밀값은 Vercel 환경변수에만
+- GitHub Actions는 확인 전용(`ci.yml`). Pages 배포 단계는 없앴고, GitHub Pages에는 Vite 시절 마지막 배포본이 남아 있음 → Vercel 연결 후 새 주소 안내 페이지로 교체
+- 정적 내보내기(`output: 'export'`)는 proxy·보안 헤더·Route Handlers를 못 써서 쓰지 않음
 
 ---
 
@@ -177,7 +182,7 @@ npm run build      # dist/
 - **색**: `:root` CSS 변수만 사용 (`--bg`, `--surface`, `--ink`, `--accent`, `--hot`, `--ok`, `--warn` …). 하드코딩 색상 추가 금지
 - **다크 모드**: `prefers-color-scheme`와 `[data-theme]` 두 경로 모두 변수 재정의. 새 색 변수를 만들면 두 곳 모두에 추가
 - **시간대 테마**: 현지 시각 07:00~18:59 라이트, 19:00~06:59 다크. 상단 토글로 반대 테마를 고르면 **다음 전환 시각까지만** 유지(`localStorage['board-theme'] = {theme, until}`), 그 뒤 자동 복귀. 한 번 더 누르면 바로 자동으로. 수동 상태면 토글 버튼에 점 표시
-  - 규칙은 `src/lib/theme.ts`와 `index.html` 인라인 스크립트(첫 화면 깜빡임 방지) **두 곳**에 있음. 바꿀 때 함께 고칠 것
+  - 첫 화면 깜빡임 방지 스크립트는 `src/lib/theme-script.ts`가 `theme.ts`의 상수로 만들어 `layout.tsx`에서 nonce와 함께 넣음 (규칙이 한 곳으로 모였음)
   - `<html data-theme>`가 항상 붙으므로 실제로는 `prefers-color-scheme`보다 시간대 규칙이 우선함
 - **폰트**: Pretendard(본문·숫자). 숫자는 `.num` 클래스로 `tabular-nums`
 - **강조 원칙** (ADR 0002): 강조는 더하지 않고 주변을 덜어서 만든다. 흰 페이지 + 회색 타일(`--surface`), 테두리·그림자 없음, 섹션은 카드로 감싸지 않고 큰 제목만. 글자는 무채색 3단계(`--ink`/`--sub`/`--muted`) + 임박 색 `--hot` 하나. 진한 면(`--feature`)은 "오늘 마감" 카드 하나에만
@@ -214,10 +219,13 @@ npm run build      # dist/
 - **Next.js(App Router) Route Handlers + Neon Postgres + Drizzle, Vercel 배포**로 결정. 세부 단계(0~5)와 완료 기준은 ADR 0003, 위협과 대응은 `docs/security/threat-model.md`
 - 보안 규칙은 1단계(Next.js 이전)부터 적용. 작업할 때 반드시 지킬 것:
   - 의존성은 정확한 버전 고정, `npm ci`, `.npmrc`의 `ignore-scripts=true`, 새 버전은 7일 묵힌 뒤(보안 패치 제외). 런타임 의존성을 늘리기 전에 꼭 필요한지 먼저 확인
+  - **7일 규칙은 하위 의존성에도 적용**: 패키지를 추가하거나 잠금 파일을 다시 만들 때는 `npm install --before=<7일 전 ISO 시각>`. `node scripts/check-release-age.mjs 7`이 잠금 파일 전체를 검사하고 CI에서도 돌아감 (보안 패치 예외는 스크립트의 `ALLOW`에 이유와 함께)
   - 권한 검사는 미들웨어가 아니라 데이터 접근 계층(DAL)에서 매 호출. DAL·DB 코드는 `import 'server-only'`
   - 쓰기는 Route Handlers로만 (Server Actions 쓰지 않음). 모든 입력은 zod 검증, SQL은 Drizzle 바인딩만
   - GitHub Actions는 커밋 SHA로 고정, 비밀값은 Vercel 환경변수에만
 - 대안이었던 Supabase(A)는 빠르지만 API를 직접 구현하지 않아 제외
+- **ADR 0003 1단계(Next.js 이전) 코드 완료** (`feat/nextjs`): Next 16.4.3 / React 19.3.1, proxy.ts CSP nonce, 보안 헤더, `.npmrc`, CI 서명 검사·CodeQL·Dependabot cooldown. 남은 것: Vercel 연결(저장소 주인), GitHub Pages 안내 페이지
+- 2026-10-22 공개된 Next.js 취약점(`use cache`·이미지 최적화 원격 코드 실행, Server Actions 서비스 거부) 때문에 **`use cache`, `next/image` 최적화, Server Actions는 쓰지 않음**
 - 테이블 초안
   - `postings` (§3.1 필드 + `created_at`, `updated_at`, `last_seen_at`)
   - `radar_runs` (`id`, `started_at`, `finished_at`, `sources_ok[]`, `sources_failed[]`, `added`, `removed`)

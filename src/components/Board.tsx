@@ -1,20 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AgendaList } from './components/AgendaList';
-import { Header } from './components/Header';
-import { NotificationSheet } from './components/NotificationSheet';
-import { PostFeed } from './components/PostFeed';
-import { DeadlineRail, Hero } from './components/SeasonPanel';
-import { useToast } from './components/Toast';
-import { useBoardData } from './hooks/useBoardData';
-import { useNow } from './hooks/useNow';
-import { useReadSet } from './hooks/useReadSet';
-import { useTheme } from './hooks/useTheme';
-import { agendaItems, splitAgenda } from './lib/agenda';
-import { buildNotifs } from './lib/notifs';
-import { countHighFit } from './lib/posts';
-import { buildRail } from './lib/rail';
+'use client';
 
-export function App() {
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AgendaList } from './AgendaList';
+import { Header } from './Header';
+import { NotificationSheet } from './NotificationSheet';
+import { PostFeed } from './PostFeed';
+import { DeadlineRail, Hero } from './SeasonPanel';
+import { ToastProvider, useToast } from './Toast';
+import { useBoardData } from '../hooks/useBoardData';
+import { useNow } from '../hooks/useNow';
+import { useReadSet } from '../hooks/useReadSet';
+import { useTheme } from '../hooks/useTheme';
+import { agendaItems, splitAgenda } from '../lib/agenda';
+import { buildNotifs } from '../lib/notifs';
+import { countHighFit } from '../lib/posts';
+import { buildRail } from '../lib/rail';
+
+function App() {
   const now = useNow();
   const { state, posts, radar, apps } = useBoardData();
   const { theme, manual, toggle } = useTheme();
@@ -65,5 +67,14 @@ export function App() {
         returnFocus={bellRef}
       />
     </>
+  );
+}
+
+/** 화면 전체. 브라우저에서만 도는 상태(시각·테마·localStorage)가 많아서 클라이언트 컴포넌트로 둬요 */
+export function Board() {
+  return (
+    <ToastProvider>
+      <App />
+    </ToastProvider>
   );
 }

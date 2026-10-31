@@ -64,11 +64,7 @@ export function DeadlineRail({ days }: { days: RailDay[] }) {
                   <span className="dn num">{p.d}</span>
                   <span className="bars" aria-hidden="true">
                     {Array.from({ length: Math.min(n, MAX_BARS) }, (_, k) => (
-                      <i
-                        key={k}
-                        className={k < c.app ? 'a' : hot ? 'h' : ''}
-                        style={{ animationDelay: `${i * 25 + k * 20}ms` }}
-                      />
+                      <i key={k} className={k < c.app ? 'a' : hot ? 'h' : ''} />
                     ))}
                     {n > MAX_BARS && <i className="more" />}
                   </span>
