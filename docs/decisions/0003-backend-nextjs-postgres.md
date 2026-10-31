@@ -60,7 +60,8 @@
 - `package-lock.json` 커밋, CI는 `npm ci`만. 의존성 버전은 `^` 없이 정확히 고정
 - 런타임 의존성 최소화 (목표: `next`, `react`, `react-dom`, `drizzle-orm`, DB 드라이버, `zod`, 인증 라이브러리)
 - `.npmrc`에 `ignore-scripts=true`. 설치 스크립트가 꼭 필요한 패키지는 목록으로 관리하고 개별 실행
-- Renovate: 새 버전은 **최소 7일 묵힌 뒤** 반영(`minimumReleaseAge`). 탈취 버전은 대개 그 안에 발견·회수된다. 단 보안 권고가 붙은 패치는 예외로 즉시
+- Dependabot `cooldown`: 새 버전은 **최소 7일 묵힌 뒤** 반영. 탈취 버전은 대개 그 안에 발견·회수된다. 단 보안 권고가 붙은 패치는 예외로 즉시
+- 7일 규칙은 **하위 의존성까지** 적용한다. 직접 고른 버전만 지켜도 하위 의존성은 설치 시점 최신으로 들어오기 때문이다 (1단계에서 23개 발견). 잠금 파일은 `npm install --before=<7일 전>`으로 만들고, CI의 `scripts/check-release-age.mjs`가 전체를 검사한다
 - CI: `npm audit signatures`(레지스트리 서명·출처 확인), OSV 스캐너, CodeQL
 - GitHub Actions는 태그 대신 **커밋 SHA로 고정**, 워크플로 권한은 기본 `contents: read`
 - 저장소: 비밀값 스캔 + 푸시 차단, `main` 브랜치 보호(PR·CI 통과 필수)

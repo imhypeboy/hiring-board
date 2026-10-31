@@ -34,6 +34,8 @@ jobs:
           cache: npm
       # .npmrc의 ignore-scripts=true가 적용돼 설치 스크립트는 실행되지 않아요
       - run: npm ci
+      # 잠금 파일의 모든 패키지(하위 의존성 포함)가 배포된 지 7일 지났는지 확인
+      - run: node scripts/check-release-age.mjs 7
       # 레지스트리 서명·출처 증명 확인 (탈취된 패키지 배포 탐지)
       - run: npm audit signatures
       - run: npm audit --audit-level=high
