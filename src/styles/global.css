@@ -221,4 +221,22 @@ a.pcard:hover .pcard-open{color:var(--ink)}
 .toast button{border:0;background:none;color:inherit;font-weight:700;min-height:36px;padding:0 8px;text-decoration:underline}
 .toast:not(:has(button)){padding-right:18px}
 
+/* 새로 들어온 공고: 본문 위에 떠 있는 제안 카드 (ADR 0002 "구조로 풀기")
+   - 그래픽·강조색 없이 문장 + 버튼. 헤더와 같은 반투명 면
+   - 빠르게 시작해 부드럽게 감속하고 끝에 살짝 반동. 이동이 먼저, 크기는 60ms 늦게 시작해 곡선처럼 */
+.fresh{position:fixed;z-index:15;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--header);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:var(--lift);color:var(--ink);transform-origin:bottom center;animation:fresh-move .42s cubic-bezier(.2,.9,.25,1.12) both,fresh-grow .36s .06s cubic-bezier(.2,.9,.25,1.12) both}
+@media (min-width:640px){.fresh{left:auto;right:24px;bottom:24px;transform-origin:bottom right}}
+@keyframes fresh-move{from{translate:0 24px;opacity:0}}
+@keyframes fresh-grow{from{scale:.94}}
+.fresh-card{display:flex;align-items:center;gap:var(--s3);padding:14px 14px 14px 20px;border-radius:var(--r-lg)}
+@media (min-width:640px){.fresh-card{width:380px}}
+.fresh-text{flex:1;min-width:0}
+.fresh-title{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.fresh-sub{font-size:13px;color:var(--sub);margin-top:2px}
+.fresh-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.fresh-go{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;white-space:nowrap}
+.fresh-close{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center}
+.fresh-close:hover{background:var(--surface);color:var(--ink)}
+.fresh-pill{border-radius:999px;left:auto}
+.fresh-pill-btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:14px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
