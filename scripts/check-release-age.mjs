@@ -24,7 +24,9 @@ async function worker() {
   while (i < list.length) {
     const { name, version } = list[i++];
     try {
-      const res = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2f')}`);
+      // 스코프 패키지(@scope/name)는 @를 남기고 나머지를 URL 인코딩 (/ → %2F)
+      const path = name.startsWith('@') ? '@' + encodeURIComponent(name.slice(1)) : encodeURIComponent(name);
+      const res = await fetch(`https://registry.npmjs.org/${path}`);
       if (!res.ok) throw new Error(String(res.status));
       const doc = await res.json();
       const t = doc.time?.[version];
