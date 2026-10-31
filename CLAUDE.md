@@ -204,7 +204,8 @@ npm run build      # dist/
 - 순수 함수 분리 + Vitest 37개 (`dday`·KST, 필터·정렬, 레일, 일정, 알림, 데모 재생, 테마, 데이터 무결성)
 - 시간대 자동 다크 모드 + 토글 추가
 - 배포: GitHub Actions → Pages
-- 남은 것: `AppTable`, `AppDetailSheet`(2단계에서 쓰기 API와 함께), README 스크린샷 다시 찍기(토글 버튼 추가됨), Playwright 스크린샷 비교
+- 남은 것: `AppTable`, `AppDetailSheet`(2단계에서 쓰기 API와 함께), Playwright 스크린샷 비교
+- README 스크린샷은 Chrome DevTools 프로토콜로 찍음: 데스크톱 1280×900, 모바일 390×844, 배율 2. 모바일 다크는 시간대를 밤인 지역(예: `America/Los_Angeles`)으로 바꿔 자동 다크 상태로 촬영
 
 ### 2단계 — 자체 DB / 서버
 - 후보 A (빠름): **Supabase** (Postgres + Auth + Row Level Security + REST)
