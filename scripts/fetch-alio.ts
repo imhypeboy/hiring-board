@@ -1,0 +1,64 @@
+// 공공기관 채용정보(알리오)를 매일 가져와 public/data/alio.json으로 저장해요 (ADR 0004).
+// 실행: ALIO_SERVICE_KEY=... node scripts/fetch-alio.ts   (Node 22.18+ TypeScript 직접 실행)
+//
+// - 인증키는 환경변수로만 받고, 로그·오류 메시지·파일 어디에도 남기지 않아요.
+// - 진행 중 공고(ongoingYn=Y)를 100건씩 끝까지 읽고, 조건 거르기는 src/lib/alio.ts가 해요.
+// - 결과는 `npm test`(src/lib/data.test.ts)를 통과해야 커밋돼요 (.github/workflows/alio.yml).
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { ALIO_LIST_URL, DEFAULT_ALIO_OPTIONS, parseAlioList, selectAlio, type AlioItem } from '../src/lib/alio.ts';
+
+const PAGE_SIZE = 100;
+const MAX_PAGES = 30; // 하루 호출 한도(개발 1,000건)에 비해 충분히 작게
+const OUT = new URL('../public/data/alio.json', import.meta.url);
+const META = new URL('../public/data/alio-meta.json', import.meta.url);
+
+const key = process.env.ALIO_SERVICE_KEY?.trim();
+if (!key) {
+  console.error('ALIO_SERVICE_KEY가 없어요. 공공데이터포털 인증키를 환경변수로 넣어 주세요.');
+  process.exit(2);
+}
+const redact = (s: string) => s.split(key).join('***').split(encodeURIComponent(key)).join('***');
+
+async function fetchPage(pageNo: number) {
+  const url = new URL(ALIO_LIST_URL);
+  url.searchParams.set('serviceKey', key!);
+  url.searchParams.set('resultType', 'json');
+  url.searchParams.set('ongoingYn', 'Y');
+  url.searchParams.set('numOfRows', String(PAGE_SIZE));
+  url.searchParams.set('pageNo', String(pageNo));
+  const res = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { accept: 'application/json' } });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${redact(text.slice(0, 200))}`);
+  try {
+    return parseAlioList(JSON.parse(text));
+  } catch (e) {
+    throw new Error(redact(e instanceof Error ? e.message : String(e)) + ` (page ${pageNo})`);
+  }
+}
+
+async function main() {
+  const all: AlioItem[] = [];
+  let total = Infinity;
+  for (let page = 1; page <= MAX_PAGES && all.length < total; page++) {
+    const { items, totalCount } = await fetchPage(page);
+    total = totalCount;
+    all.push(...items);
+    if (items.length === 0) break;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+
+  const prev = existsSync(OUT) ? (JSON.parse(readFileSync(OUT, 'utf8')) as { id: string }[]) : [];
+  const postings = selectAlio(all, new Set(prev.map((p) => p.id)), DEFAULT_ALIO_OPTIONS);
+
+  writeFileSync(OUT, JSON.stringify(postings, null, 1) + '\n');
+  writeFileSync(
+    META,
+    JSON.stringify({ lastRun: new Date().toISOString(), fetched: all.length, total, kept: postings.length }, null, 1) + '\n',
+  );
+  console.log(`alio: fetched ${all.length}/${total}, kept ${postings.length}, new ${postings.filter((p) => p.isNew).length}`);
+}
+
+main().catch((e) => {
+  console.error('alio fetch failed:', redact(e instanceof Error ? e.message : String(e)));
+  process.exit(1);
+});

@@ -54,6 +54,10 @@ describe('공고 필터·정렬', () => {
     expect(selectPosts(posts, 'all', '  감마 ', now).map((p) => p.id)).toEqual(['c']);
     expect(selectPosts([post({ title: 'React Developer' })], 'all', 'react', now)).toHaveLength(1);
   });
+  it('공공기관(알리오)만 보기', () => {
+    const pub = post({ id: 'alio-1', source: '알리오', deadline: '2026-11-05T23:59:00+09:00' });
+    expect(selectPosts([...posts, pub], 'public', '', now).map((p) => p.id)).toEqual(['alio-1']);
+  });
   it('새로 들어온 공고만 보기', () => {
     expect(selectPosts(posts, 'fresh', '', now).map((p) => p.id)).toEqual(['e']);
   });

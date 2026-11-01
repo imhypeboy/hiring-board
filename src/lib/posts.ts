@@ -1,7 +1,7 @@
 import type { Application, Fit, Posting } from '../types';
 import { dday, timeOrInf } from './date';
 
-export type PostFilter = 'all' | 'fresh' | 'high' | 'new' | 'intern';
+export type PostFilter = 'all' | 'fresh' | 'high' | 'new' | 'intern' | 'public';
 
 export const POST_FILTERS: { key: PostFilter; label: string }[] = [
   { key: 'all', label: '전체' },
@@ -9,6 +9,7 @@ export const POST_FILTERS: { key: PostFilter; label: string }[] = [
   { key: 'high', label: '적합도 높음' },
   { key: 'new', label: '신입' },
   { key: 'intern', label: '인턴' },
+  { key: 'public', label: '공공기관' },
 ];
 
 /** 처음에 보여 줄 공고 수 (나머지는 "더보기") */
@@ -30,6 +31,7 @@ export function selectPosts(posts: Posting[], filter: PostFilter, query: string,
   if (filter === 'fresh') list = list.filter((p) => p.isNew);
   if (filter === 'high') list = list.filter((p) => p.fit === '높음');
   if (filter === 'new') list = list.filter((p) => /신입/.test(String(p.career ?? '')));
+  if (filter === 'public') list = list.filter((p) => p.source === '알리오');
   if (filter === 'intern') list = list.filter((p) => /인턴/.test(String(p.kind ?? '') + String(p.title ?? '')));
   if (q) list = list.filter((p) => `${p.company ?? ''} ${p.title ?? ''}`.toLowerCase().includes(q));
   return list.sort((x, y) => timeOrInf(x.deadline) - timeOrInf(y.deadline) || fitRank(x.fit) - fitRank(y.fit));

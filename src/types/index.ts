@@ -15,7 +15,8 @@ export interface Posting {
   fit: Fit;
   /** ISO 8601 (+09:00). 상시채용이면 null */
   deadline: string | null;
-  url: string;
+  /** 원문 공고 주소(https). 직접 추가한 공고처럼 원문이 없으면 null */
+  url: string | null;
   source: string;
   isNew: boolean;
   sample: boolean;
