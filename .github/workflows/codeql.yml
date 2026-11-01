@@ -1,4 +1,6 @@
 # 코드 보안 정적 분석 (ADR 0003 ①)
+# 저장소가 비공개인 동안은 건너뛰어요: 비공개 저장소의 코드 스캔은 유료 기능(GitHub Advanced Security)이라 결과 업로드가 실패해요.
+# 다시 공개하면 자동으로 다시 돌아요.
 name: CodeQL
 
 on:
@@ -13,6 +15,7 @@ permissions:
 
 jobs:
   analyze:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

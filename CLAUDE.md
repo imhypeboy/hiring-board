@@ -10,8 +10,9 @@
 - **무엇**: 신입 공채 시즌에 흩어진 채용공고를 모아 **마감 순으로 추적**하는 개인용 대시보드
 - **누가 쓰나**: 저장소 주인 1명. React / Next.js / TypeScript 프론트엔드 개발 경험과 IT 인프라 운영 실무 경력이 있는 신입 지원자
 - **왜**: 공고가 여러 사이트에 흩어져 있고 마감이 겹쳐서, "3일 안에 마감되는 것"과 "나에게 맞는 것"을 한 화면에서 바로 봐야 함
-- **현재 상태**: **Next.js 16(App Router) + React 19 + TypeScript**, 데이터는 아직 JSON 스냅샷(읽기 전용). 배포는 Vercel로 옮기는 중이고, GitHub Pages에는 이전(Vite) 빌드가 마지막 배포본으로 남아 있음
-  - 데모: https://imhypeboy.github.io/hiring-board/
+- **현재 상태**: **Next.js 16(App Router) + React 19 + TypeScript**, 데이터는 JSON 파일(읽기 전용). 배포는 Vercel
+  - 서비스: https://hiring-board-snowy.vercel.app
+  - **저장소는 비공개**(2026-11-02 전환). 결과 화면만 공개하고 소스·설계·프롬프트는 비공개로 보관. GitHub Pages(이전 Vite 데모)는 전환과 함께 내려감
 - **원본**: Claude 아티팩트(claude.ai)에서 실시간 DB와 연동해 돌아가는 버전이 따로 있음. 매일 오전 Claude 예약 작업이 채용 사이트를 수집해 그 DB의 `postings`를 갱신함. **이 저장소는 그 원본의 스냅샷**이며 자동 갱신되지 않음
 - **목표**: 포트폴리오 프로젝트. (1) React + TypeScript 리팩토링 ✅, 앞으로 (2) 자체 DB/서버 도입, (3) 수집 파이프라인 연결을 할 예정 (§8 로드맵)
 
@@ -41,7 +42,7 @@ hiring-board/
 │   ├── desktop.png       # README용 스크린샷 (1280px, 라이트)
 │   └── mobile-dark.png   # README용 스크린샷 (390px, 다크)
 ├── .github/workflows/ci.yml     # 서명 검사 → audit → 타입 → 테스트 → 빌드 (배포 없음)
-├── .github/workflows/codeql.yml # 코드 보안 분석
+├── .github/workflows/codeql.yml # 코드 보안 분석 (저장소가 비공개인 동안 건너뜀: 유료 기능)
 ├── .github/dependabot.yml       # 7일 묵힘(cooldown) 자동 업데이트
 ├── README.md             # 포트폴리오용 소개 문서 (방문자용)
 └── CLAUDE.md             # 이 파일 (개발 안내)
@@ -61,7 +62,7 @@ npm run build      # dist/
 ### 배포
 
 - **Vercel**(연결 예정): `main`은 운영, PR마다 미리보기 주소. 비밀값은 Vercel 환경변수에만
-- GitHub Actions는 확인 전용(`ci.yml`). Pages 배포 단계는 없앴고, GitHub Pages에는 Vite 시절 마지막 배포본이 남아 있음 → Vercel 연결 후 새 주소 안내 페이지로 교체
+- GitHub Actions는 확인 전용(`ci.yml`)과 알리오 데이터 갱신(`alio.yml`). GitHub Pages는 쓰지 않음 (비공개 전환으로 내려감)
 - 정적 내보내기(`output: 'export'`)는 proxy·보안 헤더·Route Handlers를 못 써서 쓰지 않음
 
 ---
@@ -102,7 +103,7 @@ npm run build      # dist/
 
 ### 3.3 `apps` (지원 현황) — ⚠️ 이 저장소에는 없음
 
-원본 아티팩트에는 사용자의 개인 지원 기록 컬렉션 `apps`가 있음. 공개 저장소이므로 **절대 커밋하지 않음**. 다만 코드가 이 구조를 다루므로 스키마만 적어 둠.
+원본 아티팩트에는 사용자의 개인 지원 기록 컬렉션 `apps`가 있음. 저장소가 비공개여도 **절대 커밋하지 않음** (다시 공개될 수 있고, 초대받은 사람도 읽음). 다만 코드가 이 구조를 다루므로 스키마만 적어 둠.
 
 | 필드 | 타입 | 설명 |
 |---|---|---|
