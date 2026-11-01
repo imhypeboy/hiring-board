@@ -42,6 +42,20 @@ export function parseAlioList(json: unknown): { items: AlioItem[]; totalCount: n
   return { items, totalCount: Number(j.totalCount ?? 0) };
 }
 
+/** 다시 시도할 만한 HTTP 상태: 429(호출 한도), 5xx(서버 오류) */
+export const isTransient = (status: number) => status === 429 || status >= 500;
+
+/**
+ * 진행 중 공고를 빠짐없이 받았는지. 서로 다른 공고 번호 수가 API가 알려 준 전체 건수보다 적으면 예외.
+ * 페이지 상한에 걸렸거나, 중간에 빈 페이지가 왔거나, 수집 중 목록이 밀려 같은 공고가 두 번 온 경우를 잡아요.
+ * 정상 0건(전체 0건)은 통과해요.
+ */
+export function assertComplete(items: AlioItem[], total: number): void {
+  if (!Number.isFinite(total) || total < 0) throw new Error(`alio incomplete: invalid totalCount ${total}`);
+  const unique = new Set(items.map((it) => String(it.recrutPblntSn))).size;
+  if (unique < total) throw new Error(`alio incomplete: got ${unique} unique of ${total}`);
+}
+
 /** 평문으로: 태그는 더 이상 바뀌지 않을 때까지 반복 제거하고, 남은 꺾쇠도 지워요 (<scr<script>ipt> 대비) */
 const clean = (s: unknown, max: number) => {
   let text = String(s ?? '');

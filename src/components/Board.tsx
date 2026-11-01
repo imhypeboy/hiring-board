@@ -19,7 +19,7 @@ import { buildRail } from '../lib/rail';
 
 function App() {
   const now = useNow();
-  const { state, posts, radar, apps } = useBoardData();
+  const { state, posts, sources, apps, reload } = useBoardData();
   const { theme, manual, toggle } = useTheme();
   const { read, markRead } = useReadSet();
   const toast = useToast();
@@ -69,7 +69,8 @@ function App() {
         <PostFeed
           posts={posts}
           apps={apps}
-          radar={radar}
+          sources={sources}
+          onReload={reload}
           state={state}
           now={now}
           filter={feedFilter}

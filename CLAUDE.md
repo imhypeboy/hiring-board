@@ -160,14 +160,14 @@ npm run build      # dist/
 - `rail.ts`: `buildRail`(14일 칸), `headline`
 - `notifs.ts`: `buildNotifs` — 알림 ID에 마감 단계(`d3`/`d1`/`d0`)가 들어가 하루 남으면 다시 안 읽음이 됨
 - `theme.ts`: 시간대 테마 규칙 (§6)
-- `demo.ts`: `replaySnapshot` — 데모 날짜 재생
+- `sources.ts`: 출처별 상태 — `freshness`(30시간 넘으면 stale), `sourceStamp`(확인 시각), `sourceNotices`(실패·지연 안내)
 - `safe.ts`: `safeUrl`(http(s)만 통과), `EXTERNAL`(외부 링크 속성)
 
 > 날짜는 **모두 KST 기준**으로 계산함. 접속자 브라우저 시간대(`getHours()` 등)를 직접 쓰지 말 것.
 > **예외는 `theme.ts` 하나**: 화면 밝기는 보는 사람 주변 시각이 기준이라 현지 시각을 씀.
 
 ### 5.2 `hooks/`
-- `useBoardData`: `public/data/*.json` 읽기 → `replaySnapshot`. 상태 `loading | ready | error`. 2단계에서 API 호출로 바꿀 자리
+- `useBoardData`: `public/data/*.json` 4개를 따로 읽어 출처별 `sources`와 합친 `posts`를 줌. 두 출처가 모두 실패해야 `error`, `reload()`로 다시 읽기. 2단계에서 API 호출로 바꿀 자리
 - `useNow`: 60초마다 `now` 갱신 (기존 `setInterval(renderAll, 60000)` 대체)
 - `useTheme`: 시간대 테마 + 수동 토글. `<html data-theme>`를 직접 설정, 07·19시에 정확히 재계산
 - `useReadSet`: 알림 읽음 상태 `localStorage['board-read']` (최근 400개)
@@ -181,8 +181,7 @@ npm run build      # dist/
 - `apps`는 항상 빈 배열. 지원 현황 UI(`AppTable`, `AppDetailSheet`, 지원 추가 폼, 확인 카드)와 쓰기 동작은 **옮기지 않음** (원본 `index.html`에서도 숨겨져 있던 부분. git 기록 `main@4c8a1fa` 참고)
 - 대신 타입과 `agenda`·`notifs`·`rail` 계산은 지원 기록을 다루도록 그대로 옮겨 둠 → 2단계에서 UI만 붙이면 됨
 - 상단은 헤드라인 문장 하나와 "적합도 높은 공고 N건" 한 줄만 (통계 타일 없음)
-- **데모 날짜 재생**: `(오늘 - radar.lastRun 날짜)`만큼 모든 `deadline`과 `lastRun`을 뒤로 옮겨, 언제 열어도 수집 당일처럼 보이게 함. URL에 `?raw`를 붙이면 원래 날짜로 표시
-  - 실데이터 연동(§8 2단계)을 하면 `lib/demo.ts`와 호출부를 **제거**해야 함
+- **마감일·수집 시각은 원본 그대로** 표시함. 예전 데모용 날짜 재생(`lib/demo.ts`)은 실제 날짜와 섞여서 2026-11-01에 없앰. 날짜를 옮기거나 꾸미는 코드를 다시 넣지 말 것
 
 ---
 
@@ -260,7 +259,7 @@ npm run build      # dist/
 
 ## 9. 알려진 이슈
 
-- 정적 데모는 자동 갱신되지 않음 (스냅샷 + 날짜 재생)
+- 민간 공고 반영(아티팩트 DB → 저장소)은 아직 수동. 30시간 넘게 늦어지면 화면에 안내가 뜸
 - 알림 읽음 상태·테마 선택은 브라우저별 `localStorage`라 기기 간 동기화 안 됨
 - 일부 공고는 상시채용이라 `deadline: null`. 정렬 시 맨 뒤로 감
 - 수집 단계에서 한글 회사명이 깨졌던 적이 있음(§3.1 주의). 데이터를 넣는 코드는 UTF-8과 원문 대조 검증 필수
