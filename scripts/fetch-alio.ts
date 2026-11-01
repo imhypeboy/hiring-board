@@ -19,6 +19,28 @@ if (!key) {
 }
 const redact = (s: string) => s.split(key).join('***').split(encodeURIComponent(key)).join('***');
 
+/** "fetch failed"만으로는 원인을 알 수 없어서, 연결 오류의 원인(code·message)까지 이어 붙여요 */
+function describe(e: unknown): string {
+  const parts: string[] = [];
+  for (let cur: any = e, depth = 0; cur && depth < 4; cur = cur.cause, depth++) {
+    parts.push([cur.code, cur.message ?? String(cur)].filter(Boolean).join(' '));
+  }
+  return parts.join(' <- ');
+}
+
+/** 연결 오류(응답 없음)만 2번 더 시도. HTTP 오류 응답은 그대로 돌려줘요 */
+async function fetchWithRetry(url: URL): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { accept: 'application/json' } });
+    } catch (e) {
+      if (attempt >= 3) throw new Error(`network error after ${attempt} tries: ${describe(e)}`);
+      console.warn(`alio: 연결 실패, 다시 시도 (${attempt}/3): ${redact(describe(e))}`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+}
+
 async function fetchPage(pageNo: number) {
   const url = new URL(ALIO_LIST_URL);
   url.searchParams.set('serviceKey', key!);
@@ -26,7 +48,7 @@ async function fetchPage(pageNo: number) {
   url.searchParams.set('ongoingYn', 'Y');
   url.searchParams.set('numOfRows', String(PAGE_SIZE));
   url.searchParams.set('pageNo', String(pageNo));
-  const res = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { accept: 'application/json' } });
+  const res = await fetchWithRetry(url);
   const text = await res.text();
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${redact(text.slice(0, 200))}`);
   try {
