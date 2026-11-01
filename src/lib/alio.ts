@@ -80,6 +80,24 @@ const listHas = (lst: string | undefined, words: string[]) => {
   return words.some((w) => s.includes(w));
 };
 
+/** 고용형태 목록에 '정규직'이 정확히 있는지. 문자열 포함으로 보면 '비정규직'도 통과해서 항목 단위로 비교해요 */
+export function hasRegularType(lst: string | undefined): boolean {
+  return String(lst ?? '')
+    .split(/[,·/]/)
+    .some((t) => t.trim() === '정규직');
+}
+
+/**
+ * 제목으로 기간제·계약직·일용직 공고 거르기.
+ * 고용형태 목록에 정규직이 섞여 와도 제목이 "기간제 근로자 채용"이면 정규직 자리가 아니라서 제목도 봐요.
+ * 단 "정규직, 계약직"처럼 정규직 자리가 함께 있다고 제목에 적힌 공고는 남겨요.
+ */
+export function isTempOnlyTitle(title: string): boolean {
+  const temp = /기간제|계약직|일용|비정규직|단기\s*근로/.test(title);
+  const regular = /(^|[^비])정규직/.test(title);
+  return temp && !regular;
+}
+
 export function alioUrl(item: AlioItem): string {
   const src = String(item.srcUrl ?? '').trim();
   if (/^https:\/\/[^\s<>"']+$/.test(src)) return src;
@@ -96,7 +114,7 @@ export function selectAlio(items: AlioItem[], prevIds: Set<string>, opts: AlioOp
     const sn = String(it.recrutPblntSn ?? '').trim();
     if (!/^\d+$/.test(sn)) continue;
     if (!listHas(it.workRgnNmLst, opts.regions)) continue;
-    if (!listHas(it.hireTypeNmLst, ['정규직'])) continue;
+    if (!hasRegularType(it.hireTypeNmLst)) continue;
     if (it.replmprYn === 'Y') continue;
     if (it.acbgCondNmLst && !listHas(it.acbgCondNmLst, ['대졸(4년)', '학력무관'])) continue;
     const career = alioCareer(it.recrutSeNm);
@@ -105,6 +123,7 @@ export function selectAlio(items: AlioItem[], prevIds: Set<string>, opts: AlioOp
     const company = clean(it.instNm, 80);
     const title = clean(it.recrutPbancTtl, 200);
     if (!career || !fit || !deadline || !company || !title) continue;
+    if (isTempOnlyTitle(title)) continue;
     const id = `alio-${sn}`;
     out.set(id, {
       id,

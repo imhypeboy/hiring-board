@@ -94,6 +94,26 @@ describe('selectAlio', () => {
     const r = selectAlio([item({ recrutPbancTtl: '<scr<script>ipt>alert(1)</script> 채용' })], new Set());
     expect(r[0]?.title).not.toMatch(/[<>]/);
   });
+  it('기간제·계약직·일용직 제외, 정규직이 함께 적힌 공고는 유지', () => {
+    const titles = [
+      'OO공사 서울지역본부 기간제근로자(매입행정역) 채용공고',
+      '2026년도 제1차 장애인식개선팀 기간제 계약직 채용 공고',
+      '기획조정실 비정규직(기간제) 채용공고',
+      '강북지사 OA설비 유지보수 일용근로자 모집공고',
+      '2027년 제1차 직원 채용 공고(정규직, 계약직)',
+      '2026년도 제5차 채용(정규직, 체험형 청년인턴)',
+      '2026년 하반기 신입직원 채용 공고',
+    ];
+    const r = selectAlio(
+      titles.map((t, i) => item({ recrutPblntSn: i + 1, recrutPbancTtl: t })),
+      new Set(),
+    );
+    expect(r.map((p) => p.id)).toEqual(['alio-5', 'alio-6', 'alio-7']);
+  });
+  it('고용형태는 항목 단위로: 비정규직만이면 제외', () => {
+    expect(selectAlio([item({ hireTypeNmLst: '비정규직' })], new Set())).toHaveLength(0);
+    expect(selectAlio([item({ hireTypeNmLst: '정규직,비정규직' })], new Set())).toHaveLength(1);
+  });
   it('수도권 옵션', () => {
     const r = selectAlio([item({ workRgnNmLst: '경기도' })], new Set(), { regions: ['서울', '경기', '인천'] });
     expect(r).toHaveLength(1);
