@@ -42,14 +42,16 @@ export function parseAlioList(json: unknown): { items: AlioItem[]; totalCount: n
   return { items, totalCount: Number(j.totalCount ?? 0) };
 }
 
-const clean = (s: unknown, max: number) =>
-  String(s ?? '')
-    .replace(/<[^>]*>/g, '')
-    // 태그를 지운 뒤 남은 꺾쇠도 모두 제거 (<scr<script>ipt> 같은 입력이 다시 태그가 되지 않게)
-    .replace(/[<>]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, max);
+/** 평문으로: 태그는 더 이상 바뀌지 않을 때까지 반복 제거하고, 남은 꺾쇠도 지워요 (<scr<script>ipt> 대비) */
+const clean = (s: unknown, max: number) => {
+  let text = String(s ?? '');
+  let prev: string;
+  do {
+    prev = text;
+    text = text.replace(/<[^<>]*>/g, '');
+  } while (text !== prev);
+  return text.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
+};
 
 /** 'YYYYMMDD' 또는 'YYYY-MM-DD' → 그날 23:59 KST. 모르는 형식이면 null(상시로 취급하지 않고 제외) */
 export function ymdToDeadline(ymd: string | undefined): string | null {
