@@ -61,6 +61,11 @@ p{margin:0}
 .bell:hover,.hbtn:hover{background:var(--surface);color:var(--ink)}
 .bell:active,.hbtn:active{transform:scale(.96)}
 .bell b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+/* 테마 아이콘은 <html data-theme>만 보고 골라요 (서버·클라이언트 렌더가 같아지도록) */
+.hbtn .ico-sun,.hbtn .ico-moon{display:grid;place-items:center}
+.hbtn .ico-moon{display:none}
+:root[data-theme="dark"] .hbtn .ico-sun{display:none}
+:root[data-theme="dark"] .hbtn .ico-moon{display:grid}
 .hbtn .dot{position:absolute;bottom:9px;right:9px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;color:var(--hot);background:var(--hot-soft);white-space:nowrap}
 .pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
