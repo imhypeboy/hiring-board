@@ -3,7 +3,7 @@ import type { Application, Posting } from '../types';
 import { agendaItems, groupByDay, splitAgenda } from './agenda';
 import { replaySnapshot } from './demo';
 import { buildNotifs } from './notifs';
-import { alreadyApplied, countHighFit, fitRank, selectPosts } from './posts';
+import { alreadyApplied, countHighFit, fitRank, selectPosts, summarizeFresh } from './posts';
 import { buildRail, headline } from './rail';
 import { safeUrl } from './safe';
 
@@ -53,6 +53,14 @@ describe('공고 필터·정렬', () => {
   it('검색은 회사명·제목, 대소문자 무시', () => {
     expect(selectPosts(posts, 'all', '  감마 ', now).map((p) => p.id)).toEqual(['c']);
     expect(selectPosts([post({ title: 'React Developer' })], 'all', 'react', now)).toHaveLength(1);
+  });
+  it('새로 들어온 공고만 보기', () => {
+    expect(selectPosts(posts, 'fresh', '', now).map((p) => p.id)).toEqual(['e']);
+  });
+  it('새 공고 요약은 마감 지난 공고를 빼고 셈', () => {
+    const extra = [post({ id: 'n1', isNew: true, fit: '보통', deadline: null }), post({ id: 'n2', isNew: true, deadline: '2026-10-30T23:59:00+09:00' })];
+    expect(summarizeFresh([...posts, ...extra], now)).toEqual({ count: 2, highFit: 0 });
+    expect(summarizeFresh([], now)).toEqual({ count: 0, highFit: 0 });
   });
   it('fitRank / countHighFit', () => {
     expect([fitRank('높음'), fitRank('보통'), fitRank('낮음'), fitRank(undefined)]).toEqual([0, 1, 2, 3]);

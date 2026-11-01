@@ -1,10 +1,11 @@
 import type { Application, Fit, Posting } from '../types';
 import { dday, timeOrInf } from './date';
 
-export type PostFilter = 'all' | 'high' | 'new' | 'intern';
+export type PostFilter = 'all' | 'fresh' | 'high' | 'new' | 'intern';
 
 export const POST_FILTERS: { key: PostFilter; label: string }[] = [
   { key: 'all', label: '전체' },
+  { key: 'fresh', label: '새로 들어온' },
   { key: 'high', label: '적합도 높음' },
   { key: 'new', label: '신입' },
   { key: 'intern', label: '인턴' },
@@ -26,6 +27,7 @@ export function isLive(p: Posting, now: Date): boolean {
 export function selectPosts(posts: Posting[], filter: PostFilter, query: string, now: Date): Posting[] {
   const q = query.trim().toLowerCase();
   let list = posts.filter((p) => isLive(p, now));
+  if (filter === 'fresh') list = list.filter((p) => p.isNew);
   if (filter === 'high') list = list.filter((p) => p.fit === '높음');
   if (filter === 'new') list = list.filter((p) => /신입/.test(String(p.career ?? '')));
   if (filter === 'intern') list = list.filter((p) => /인턴/.test(String(p.kind ?? '') + String(p.title ?? '')));
@@ -47,4 +49,10 @@ export function alreadyApplied(p: Posting, apps: Application[]): boolean {
     const n = normCompany(a.company);
     return !!n && !!pn && (n.includes(pn) || pn.includes(n));
   });
+}
+
+/** 플로팅 카드용 요약: 마감 전인 새 공고 수와 그중 적합도 높은 수 */
+export function summarizeFresh(posts: Posting[], now: Date): { count: number; highFit: number } {
+  const fresh = posts.filter((p) => p.isNew && isLive(p, now));
+  return { count: fresh.length, highFit: fresh.filter((p) => p.fit === '높음').length };
 }

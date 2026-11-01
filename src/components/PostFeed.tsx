@@ -12,6 +12,9 @@ interface Props {
   radar: Radar | null;
   state: LoadState;
   now: Date;
+  /** 필터는 Board가 가져요. 새 공고 카드에서 "새로 들어온" 필터로 바꿀 수 있게 */
+  filter: PostFilter;
+  onFilterChange: (f: PostFilter) => void;
 }
 
 function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
@@ -91,8 +94,7 @@ function PostCard({ p, apps, now }: { p: Posting; apps: Application[]; now: Date
   );
 }
 
-export function PostFeed({ posts, apps, radar, state, now }: Props) {
-  const [filter, setFilter] = useState<PostFilter>('all');
+export function PostFeed({ posts, apps, radar, state, now, filter, onFilterChange }: Props) {
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
 
@@ -137,7 +139,13 @@ export function PostFeed({ posts, apps, radar, state, now }: Props) {
             setShowAll(false);
           }}
         />
-        <FilterChips value={filter} onChange={setFilter} />
+        <FilterChips
+          value={filter}
+          onChange={(f) => {
+            onFilterChange(f);
+            setShowAll(false);
+          }}
+        />
       </div>
       {body}
     </section>
