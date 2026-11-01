@@ -219,6 +219,7 @@ npm run build      # dist/
 - **Next.js(App Router) Route Handlers + Neon Postgres + Drizzle, Vercel 배포**로 결정. 세부 단계(0~5)와 완료 기준은 ADR 0003, 위협과 대응은 `docs/security/threat-model.md`
 - 보안 규칙은 1단계(Next.js 이전)부터 적용. 작업할 때 반드시 지킬 것:
   - 의존성은 정확한 버전 고정, `npm ci`, `.npmrc`의 `ignore-scripts=true`, 새 버전은 7일 묵힌 뒤(보안 패치 제외). 런타임 의존성을 늘리기 전에 꼭 필요한지 먼저 확인
+  - **메이저 업데이트는 하나씩 사람이 검토**: Dependabot 묶음 PR은 minor·patch만. `@types/node`는 런타임(Node 22)과 메이저를 맞추므로 메이저 업데이트 제안 안 받음. TypeScript 같은 도구 메이저는 별도 PR에서 Next.js 공식 호환 확인 후
   - **7일 규칙은 하위 의존성에도 적용**: 패키지를 추가하거나 잠금 파일을 다시 만들 때는 `npm install --before=<7일 전 ISO 시각>`. `node scripts/check-release-age.mjs 7`이 잠금 파일 전체를 검사하고 CI에서도 돌아감 (보안 패치 예외는 스크립트의 `ALLOW`에 이유와 함께)
   - 권한 검사는 미들웨어가 아니라 데이터 접근 계층(DAL)에서 매 호출. DAL·DB 코드는 `import 'server-only'`
   - 쓰기는 Route Handlers로만 (Server Actions 쓰지 않음). 모든 입력은 zod 검증, SQL은 Drizzle 바인딩만
