@@ -35,7 +35,7 @@ hiring-board/
 │   ├── postings.json     # 민간 채용공고 (Claude 예약 작업 → 아티팩트 DB → 내보내기, 80건 이내)
 │   ├── alio.json         # 공공기관 채용공고 (매일 08:00 GitHub Actions, 60건 이내, 인증키 등록 전엔 없음)
 │   └── radar.json        # 마지막 수집 시각·출처
-├── docs/
+├── docs/                 # architecture.md: 전체 구성도
 │   ├── decisions/        # ADR (0001: Vite+React+TS·시간대 테마, 0002: 강조 줄이기 디자인, 0003: 백엔드·보안)
 │   ├── security/         # 위협 모델
 │   ├── desktop.png       # README용 스크린샷 (1280px, 라이트)
