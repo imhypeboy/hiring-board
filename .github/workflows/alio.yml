@@ -1,0 +1,69 @@
+# 매일 08:00 KST: 공공기관 채용정보(알리오) API → 검사 → public/data/alio*.json 커밋 (ADR 0004)
+# - 인증키는 저장소 비밀값 ALIO_SERVICE_KEY에만. 없으면 건너뛰어요(실패 아님).
+# - 같은 작업 안에서 데이터 검사(npm test)와 빌드를 통과해야 커밋해요.
+# - public/data/alio*.json 말고 다른 파일이 바뀌면 커밋하지 않고 실패해요.
+# - main에 푸시되면 Vercel이 배포해요. (GITHUB_TOKEN 푸시는 다른 워크플로를 깨우지 않아 CI는 여기서 대신 돌려요)
+name: ALIO daily
+
+on:
+  schedule:
+    - cron: '0 23 * * *' # 23:00 UTC = 08:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alio-daily
+  cancel-in-progress: false
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check key
+        id: key
+        env:
+          ALIO_SERVICE_KEY: ${{ secrets.ALIO_SERVICE_KEY }}
+        run: |
+          if [ -z "$ALIO_SERVICE_KEY" ]; then
+            echo "::notice::ALIO_SERVICE_KEY 비밀값이 없어 건너뛰어요."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.key.outputs.skip != 'true'
+        run: npm ci
+      - name: Fetch
+        if: steps.key.outputs.skip != 'true'
+        env:
+          ALIO_SERVICE_KEY: ${{ secrets.ALIO_SERVICE_KEY }}
+        run: npm run fetch:alio
+      - name: Validate
+        if: steps.key.outputs.skip != 'true'
+        run: |
+          npm test
+          npm run build
+      - name: Commit data only
+        if: steps.key.outputs.skip != 'true'
+        run: |
+          changed=$(git status --porcelain | awk '{print $2}')
+          if [ -z "$changed" ]; then echo "변경 없음"; exit 0; fi
+          unexpected=$(echo "$changed" | grep -vE '^public/data/alio(-meta)?\.json$' || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::데이터 파일 외 변경이 있어 커밋하지 않아요: $unexpected"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/alio.json public/data/alio-meta.json
+          git commit -m "data: 공공기관 채용정보 $(TZ=Asia/Seoul date +%F)"
+          git push

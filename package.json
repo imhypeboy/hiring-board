@@ -9,7 +9,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "fetch:alio": "node scripts/fetch-alio.ts",
+    "import:artifact": "node scripts/import-artifact-export.mjs"
   },
   "dependencies": {
     "next": "16.4.3",

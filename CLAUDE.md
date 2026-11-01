@@ -32,7 +32,8 @@ hiring-board/
 │   ├── types/index.ts    # Posting, Radar, Application, AppEvent, Stage, Theme (§3 기준)
 │   └── styles/global.css # 기존 CSS 그대로 (색 변수·다크 모드)
 ├── public/data/
-│   ├── postings.json     # 채용공고 스냅샷 (배열, 2026-10-31 기준 80건)
+│   ├── postings.json     # 민간 채용공고 (Claude 예약 작업 → 아티팩트 DB → 내보내기, 80건 이내)
+│   ├── alio.json         # 공공기관 채용공고 (매일 08:00 GitHub Actions, 60건 이내, 인증키 등록 전엔 없음)
 │   └── radar.json        # 마지막 수집 시각·출처
 ├── docs/
 │   ├── decisions/        # ADR (0001: Vite+React+TS·시간대 테마, 0002: 강조 줄이기 디자인, 0003: 백엔드·보안)
@@ -117,6 +118,14 @@ npm run build      # dist/
 규칙: `apps`에서 `fromPost`로 연결된 posting은 마감이 지나도 삭제하지 않음.
 
 ---
+
+## 3.4 매일 데이터 흐름 (ADR 0004)
+
+- **08:00 민간**: Claude 예약 작업 `trig_01FoTPy…`가 채용 사이트를 수집해 Claude 아티팩트 DB에 씀 (웹을 읽는 세션이라 GitHub 권한 없음)
+- **08:00 공공기관**: `.github/workflows/alio.yml` → `npm run fetch:alio`(공식 API, 인증키는 비밀값 `ALIO_SERVICE_KEY`) → `npm test`·빌드 통과 시 `public/data/alio*.json`만 커밋
+- **민간 → 저장소**: DB를 읽기만 하는 내보내기 → `node scripts/import-artifact-export.mjs <폴더>` → PR (CI 통과 + 데이터 파일만 바뀐 경우 병합)
+- 들어오는 모든 데이터는 `src/lib/data.test.ts`를 통과해야 함: 건수, id 형식, `+09:00`, url은 `null` 또는 https, 글자 수 상한, HTML 태그 금지, 정해진 값만, 모르는 필드 금지
+- 공공기관 거르기는 **코드값이 아니라 응답의 이름 필드**로 (`src/lib/alio.ts`): 서울·정규직·신입(신입+경력)·대졸(4년)/학력무관·대체인력 제외, 정보통신=높음, 경영·회계·사무=보통
 
 ## 4. 도메인 규칙 (수집·적합도)
 
