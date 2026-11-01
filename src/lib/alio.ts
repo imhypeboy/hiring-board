@@ -45,6 +45,8 @@ export function parseAlioList(json: unknown): { items: AlioItem[]; totalCount: n
 const clean = (s: unknown, max: number) =>
   String(s ?? '')
     .replace(/<[^>]*>/g, '')
+    // 태그를 지운 뒤 남은 꺾쇠도 모두 제거 (<scr<script>ipt> 같은 입력이 다시 태그가 되지 않게)
+    .replace(/[<>]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, max);

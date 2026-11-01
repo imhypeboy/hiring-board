@@ -90,6 +90,10 @@ describe('selectAlio', () => {
     expect(r[0]?.title).toBe('2026년 신입 정규직 채용');
     expect(selectAlio([item({ recrutPbancTtl: '<b>신입</b>\n 채용' })], new Set())[0]?.title).toBe('신입 채용');
   });
+  it('겹쳐 쓴 태그도 꺾쇠가 남지 않음 (CodeQL js/incomplete-multi-character-sanitization)', () => {
+    const r = selectAlio([item({ recrutPbancTtl: '<scr<script>ipt>alert(1)</script> 채용' })], new Set());
+    expect(r[0]?.title).not.toMatch(/[<>]/);
+  });
   it('수도권 옵션', () => {
     const r = selectAlio([item({ workRgnNmLst: '경기도' })], new Set(), { regions: ['서울', '경기', '인천'] });
     expect(r).toHaveLength(1);

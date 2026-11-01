@@ -4,7 +4,7 @@
 // - 인증키는 환경변수로만 받고, 로그·오류 메시지·파일 어디에도 남기지 않아요.
 // - 진행 중 공고(ongoingYn=Y)를 100건씩 끝까지 읽고, 조건 거르기는 src/lib/alio.ts가 해요.
 // - 결과는 `npm test`(src/lib/data.test.ts)를 통과해야 커밋돼요 (.github/workflows/alio.yml).
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { ALIO_LIST_URL, DEFAULT_ALIO_OPTIONS, parseAlioList, selectAlio, type AlioItem } from '../src/lib/alio.ts';
 
 const PAGE_SIZE = 100;
@@ -36,6 +36,16 @@ async function fetchPage(pageNo: number) {
   }
 }
 
+/** 어제 결과(isNew 판단용). 확인 후 읽기 사이의 경쟁을 피하려고 바로 읽고, 없으면 빈 목록 */
+function readPrevious(): { id: string }[] {
+  try {
+    return JSON.parse(readFileSync(OUT, 'utf8')) as { id: string }[];
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw e;
+  }
+}
+
 async function main() {
   const all: AlioItem[] = [];
   let total = Infinity;
@@ -47,7 +57,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 300));
   }
 
-  const prev = existsSync(OUT) ? (JSON.parse(readFileSync(OUT, 'utf8')) as { id: string }[]) : [];
+  const prev = readPrevious();
   const postings = selectAlio(all, new Set(prev.map((p) => p.id)), DEFAULT_ALIO_OPTIONS);
 
   writeFileSync(OUT, JSON.stringify(postings, null, 1) + '\n');
