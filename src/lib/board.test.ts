@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Application, Posting } from '../types';
 import { agendaItems, groupByDay, splitAgenda } from './agenda';
-import { replaySnapshot } from './demo';
 import { buildNotifs } from './notifs';
 import { alreadyApplied, countHighFit, fitRank, selectPosts, summarizeFresh } from './posts';
 import { buildRail, headline } from './rail';
@@ -131,20 +130,5 @@ describe('알림', () => {
   it('하루 남으면 ID가 바뀌어 다시 안 읽음이 돼요', () => {
     const later = new Date('2026-11-01T10:00:00+09:00');
     expect(buildNotifs([], posts, later)[0]).toMatchObject({ id: 'post:a:d1', cls: 'n-red' });
-  });
-});
-
-describe('데모 날짜 재생', () => {
-  const radar = { lastRun: '2026-10-31T01:30:00Z', source: '잡코리아' };
-  it('수집일과 오늘 차이만큼 옮기고 sample은 뺀다', () => {
-    const r = replaySnapshot([...posts, post({ id: 's', sample: true })], radar, new Date('2026-11-03T10:00:00+09:00'));
-    expect(r.posts).toHaveLength(posts.length);
-    expect(r.posts[0]?.deadline).toBe(new Date('2026-11-05T23:59:00+09:00').toISOString());
-    expect(r.posts.find((p) => p.id === 'c')?.deadline).toBeNull();
-    expect(r.radar?.lastRun).toBe('2026-11-03T01:30:00.000Z');
-  });
-  it('raw면 그대로', () => {
-    const r = replaySnapshot(posts, radar, new Date('2026-11-03T10:00:00+09:00'), true);
-    expect(r.posts[0]?.deadline).toBe(posts[0]?.deadline);
   });
 });

@@ -78,6 +78,10 @@ p{margin:0}
 .section-head h2{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
 @media (min-width:1024px){.section-head h2{font-size:30px}}
 .section-meta{font-size:14px;color:var(--muted)}
+.feed-notice{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-bottom:var(--s3);padding:12px 16px;border-radius:12px;background:var(--warn-soft);color:var(--ink);font-size:14px}
+.feed-notice p{margin:0;flex:1 1 240px}
+.feed-retry{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.feed-retry:hover{background:var(--sunken)}
 .tile{background:var(--surface);border-radius:var(--r-lg);padding:var(--s5)}
 
 /* hero: 패널 없이 큰 문장 하나 */

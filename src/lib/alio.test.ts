@@ -1,6 +1,16 @@
 // 알리오 변환·거르기 테스트. 아래 항목은 테스트용으로 만든 가짜 데이터예요 (실제 공고 아님).
 import { describe, expect, it } from 'vitest';
-import { alioCareer, alioFit, alioUrl, parseAlioList, selectAlio, ymdToDeadline, type AlioItem } from './alio';
+import {
+  alioCareer,
+  alioFit,
+  alioUrl,
+  assertComplete,
+  isTransient,
+  parseAlioList,
+  selectAlio,
+  ymdToDeadline,
+  type AlioItem,
+} from './alio';
 
 const item = (over: Partial<AlioItem>): AlioItem => ({
   recrutPblntSn: 1001,
@@ -26,6 +36,25 @@ describe('parseAlioList', () => {
   it('게이트웨이 오류(키 미등록 등)와 API 오류는 예외', () => {
     expect(() => parseAlioList({ OpenAPI_ServiceResponse: { cmmMsgHeader: { returnAuthMsg: 'SERVICE_KEY_IS_NOT_REGISTERED_ERROR' } } })).toThrow(/SERVICE_KEY/);
     expect(() => parseAlioList({ resultCode: 500, resultMsg: 'fail' })).toThrow(/500/);
+  });
+});
+
+describe('수집 완결성', () => {
+  it('전체 건수만큼 서로 다른 공고를 받으면 통과, 정상 0건도 통과', () => {
+    expect(() => assertComplete([item({}), item({ recrutPblntSn: 2 })], 2)).not.toThrow();
+    expect(() => assertComplete([], 0)).not.toThrow();
+  });
+  it('덜 받았거나(상한·빈 페이지) 같은 공고가 겹치면 실패', () => {
+    expect(() => assertComplete([item({})], 2)).toThrow(/1 unique of 2/);
+    expect(() => assertComplete([item({}), item({})], 2)).toThrow(/1 unique of 2/);
+  });
+  it('전체 건수를 모르면 실패', () => {
+    expect(() => assertComplete([], Infinity)).toThrow(/invalid/);
+    expect(() => assertComplete([], NaN)).toThrow(/invalid/);
+  });
+  it('다시 시도할 상태: 429·5xx만', () => {
+    expect([429, 500, 503].map(isTransient)).toEqual([true, true, true]);
+    expect([200, 400, 401, 403, 404].map(isTransient)).toEqual([false, false, false, false, false]);
   });
 });
 

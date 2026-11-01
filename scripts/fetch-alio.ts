@@ -5,7 +5,15 @@
 // - 진행 중 공고(ongoingYn=Y)를 100건씩 끝까지 읽고, 조건 거르기는 src/lib/alio.ts가 해요.
 // - 결과는 `npm test`(src/lib/data.test.ts)를 통과해야 커밋돼요 (.github/workflows/alio.yml).
 import { readFileSync, writeFileSync } from 'node:fs';
-import { ALIO_LIST_URL, DEFAULT_ALIO_OPTIONS, parseAlioList, selectAlio, type AlioItem } from '../src/lib/alio.ts';
+import {
+  ALIO_LIST_URL,
+  DEFAULT_ALIO_OPTIONS,
+  assertComplete,
+  isTransient,
+  parseAlioList,
+  selectAlio,
+  type AlioItem,
+} from '../src/lib/alio.ts';
 
 const PAGE_SIZE = 100;
 const MAX_PAGES = 30; // 하루 호출 한도(개발 1,000건)에 비해 충분히 작게
@@ -28,16 +36,27 @@ function describe(e: unknown): string {
   return parts.join(' <- ');
 }
 
-/** 연결 오류(응답 없음)만 2번 더 시도. HTTP 오류 응답은 그대로 돌려줘요 */
+const TRIES = 3;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * 일시적인 실패만 2번 더 시도해요: 연결 오류·시간 초과, HTTP 429(호출 한도), 5xx(서버 오류).
+ * 인증 오류(403 등)는 다시 해도 같으니 바로 돌려줘요.
+ */
 async function fetchWithRetry(url: URL): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
+    let reason: string;
     try {
-      return await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { accept: 'application/json' } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { accept: 'application/json' } });
+      if (!isTransient(res.status) || attempt >= TRIES) return res;
+      await res.body?.cancel();
+      reason = `HTTP ${res.status}`;
     } catch (e) {
-      if (attempt >= 3) throw new Error(`network error after ${attempt} tries: ${describe(e)}`);
-      console.warn(`alio: 연결 실패, 다시 시도 (${attempt}/3): ${redact(describe(e))}`);
-      await new Promise((r) => setTimeout(r, 2000 * attempt));
+      if (attempt >= TRIES) throw new Error(`network error after ${attempt} tries: ${describe(e)}`);
+      reason = describe(e);
     }
+    console.warn(`alio: 일시적 실패, 다시 시도 (${attempt}/${TRIES}): ${redact(reason)}`);
+    await sleep(2000 * attempt);
   }
 }
 
@@ -76,8 +95,11 @@ async function main() {
     total = totalCount;
     all.push(...items);
     if (items.length === 0) break;
-    await new Promise((r) => setTimeout(r, 300));
+    await sleep(300);
   }
+
+  // 다 받지 못했으면(상한 도달·중간 빈 페이지) 파일을 쓰지 않고 실패해요. 어제 정상 데이터가 그대로 남아요
+  assertComplete(all, total);
 
   const prev = readPrevious();
   const postings = selectAlio(all, new Set(prev.map((p) => p.id)), DEFAULT_ALIO_OPTIONS);

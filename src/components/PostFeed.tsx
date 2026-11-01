@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { LoadState } from '../hooks/useBoardData';
-import type { Application, Posting, Radar } from '../types';
-import { dday, fmtDate, fmtStamp } from '../lib/date';
+import type { Application, Posting } from '../types';
+import { dday, fmtDate } from '../lib/date';
+import { sourceNotices, sourceStamp, type SourceLoad } from '../lib/sources';
 import { POST_FILTERS, PAGE, alreadyApplied, selectPosts, type PostFilter } from '../lib/posts';
 import { EXTERNAL, safeUrl } from '../lib/safe';
 import { ArrowIcon, SearchIcon } from './Icons';
@@ -9,8 +10,9 @@ import { ArrowIcon, SearchIcon } from './Icons';
 interface Props {
   posts: Posting[];
   apps: Application[];
-  radar: Radar | null;
+  sources: SourceLoad[];
   state: LoadState;
+  onReload: () => void;
   now: Date;
   /** 필터는 Board가 가져요. 새 공고 카드에서 "새로 들어온" 필터로 바꿀 수 있게 */
   filter: PostFilter;
@@ -94,18 +96,26 @@ function PostCard({ p, apps, now }: { p: Posting; apps: Application[]; now: Date
   );
 }
 
-export function PostFeed({ posts, apps, radar, state, now, filter, onFilterChange }: Props) {
+export function PostFeed({ posts, apps, sources, state, now, filter, onFilterChange, onReload }: Props) {
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
 
   const list = useMemo(() => selectPosts(posts, filter, query, now), [posts, filter, query, now]);
   const shown = showAll ? list : list.slice(0, PAGE);
   const filtered = filter !== 'all' || query.trim() !== '';
+  const notices = useMemo(() => sourceNotices(sources, now), [sources, now]);
 
   let body;
   if (state === 'loading') body = <div className="empty">불러오는 중…</div>;
   else if (state === 'error')
-    body = <div className="empty">공고를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>;
+    body = (
+      <div className="empty">
+        공고를 불러오지 못했어요.{' '}
+        <button className="feed-retry" type="button" onClick={onReload}>
+          다시 시도
+        </button>
+      </div>
+    );
   else if (!list.length) body = <div className="empty">{filtered ? '조건에 맞는 공고가 없어요' : '마감 전인 공고가 없어요'}</div>;
   else
     body = (
@@ -128,9 +138,21 @@ export function PostFeed({ posts, apps, radar, state, now, filter, onFilterChang
       <div className="section-head">
         <h2 id="poTitle">채용공고</h2>
         <span className="section-meta">
-          {radar?.lastRun ? `${fmtStamp(radar.lastRun)} 기준 · 마감 빠른 순` : '마감 빠른 순'}
+          {[sourceStamp(sources), '마감 빠른 순'].filter(Boolean).join(' · ')}
         </span>
       </div>
+      {state === 'ready' && notices.length > 0 && (
+        <div className="feed-notice" role="status">
+          {notices.map((n) => (
+            <p key={n}>{n}</p>
+          ))}
+          {sources.some((s) => !s.ok) && (
+            <button className="feed-retry" type="button" onClick={onReload}>
+              다시 시도
+            </button>
+          )}
+        </div>
+      )}
       <div className="feed-tools">
         <SearchBox
           value={query}
