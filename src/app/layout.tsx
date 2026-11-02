@@ -7,6 +7,8 @@ import '../styles/global.css';
 export const metadata: Metadata = {
   title: '하반기 공채 보드',
   description: '신입 공채 공고를 마감 순으로 추적하는 대시보드',
+  // 검색 결과에 올리지 않아요 (X-Robots-Tag 헤더와 같은 뜻을 HTML에도)
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 
 export const viewport: Viewport = {

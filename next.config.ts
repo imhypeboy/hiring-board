@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { X_ROBOTS_TAG } from './src/lib/crawl';
 
 /**
  * 보안 설정 (ADR 0003, docs/security/threat-model.md)
@@ -13,6 +14,8 @@ const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  // 검색엔진·AI 수집 봇에 색인·학습 금지 표시. 데이터 JSON(/data/*)에도 붙어요 (lib/crawl.ts)
+  { key: 'X-Robots-Tag', value: X_ROBOTS_TAG },
 ];
 
 const config: NextConfig = {

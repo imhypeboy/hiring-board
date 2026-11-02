@@ -223,8 +223,17 @@ D-3에 알림을 읽었다고 해서 D-1에 다시 알려줄 필요가 없어지
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 단위 테스트 (44개)
+npm test           # 단위 테스트 (77개)
 npm run typecheck  # 타입 검사
 npm run build      # 운영 빌드 (next build)
 npm start          # 운영 빌드 실행
 ```
+
+---
+
+## 권리
+
+© 2026 imhypeboy. All rights reserved.
+
+이 저장소의 코드, 화면 디자인, 설계 문서, 수집 규칙에는 별도의 공개 라이선스를 붙이지 않았습니다. 작성자의 허락 없이 복제, 수정, 배포, 재사용할 수 없습니다.
+운영 사이트는 검색엔진과 AI 수집 봇을 `robots.txt`와 `X-Robots-Tag` 헤더로 막아 두었습니다. 공고 원문의 권리는 각 채용 사이트와 기관에 있습니다.
