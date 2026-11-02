@@ -72,6 +72,7 @@ p{margin:0}
 
 /* layout */
 .wrap{max-width:1200px;margin:0 auto;padding:var(--s5) 16px var(--s8);display:grid;gap:var(--s7)}
+.site-foot{max-width:1200px;margin:0 auto;padding:0 16px calc(var(--s6) + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted)}
 @media (min-width:1024px){.wrap{padding-top:var(--s7);gap:var(--s8)}}
 .section{display:grid;gap:var(--s5);min-width:0}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2) var(--s4);flex-wrap:wrap}

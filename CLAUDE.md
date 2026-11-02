@@ -24,7 +24,7 @@
 hiring-board/
 ├── next.config.ts        # 보안 헤더, poweredByHeader 끔, 이미지 최적화 끔
 ├── .npmrc                # ignore-scripts=true, save-exact=true (공급망 보호)
-├── src/
+├── src/                  # app/robots.ts: 검색·AI 봇 차단 (규칙은 lib/crawl.ts)
 │   ├── app/              # layout.tsx(테마 스크립트 + nonce), page.tsx
 │   ├── proxy.ts          # 요청마다 CSP nonce 생성 (인증 검사는 여기서 하지 않음)
 │   ├── components/       # Header, ThemeToggle, SeasonPanel, AgendaList, PostFeed, NotificationSheet, Sheet, Toast, Icons

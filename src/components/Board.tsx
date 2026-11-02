@@ -77,6 +77,7 @@ function App() {
           onFilterChange={setFeedFilter}
         />
       </main>
+      <footer className="site-foot">© 2026 imhypeboy. All rights reserved.</footer>
       {ready && <NewPostsCard count={fresh.count} highFit={fresh.highFit} now={now} onShow={showFresh} />}
       <NotificationSheet
         open={notifOpen}
