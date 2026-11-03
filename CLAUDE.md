@@ -196,6 +196,7 @@ npm run build      # dist/
   - `<html data-theme>`가 항상 붙으므로 실제로는 `prefers-color-scheme`보다 시간대 규칙이 우선함
 - **폰트**: Pretendard(본문·숫자). 숫자는 `.num` 클래스로 `tabular-nums`
 - **강조 원칙** (ADR 0002): 강조는 더하지 않고 주변을 덜어서 만든다. 흰 페이지 + 회색 타일(`--surface`), 테두리·그림자 없음, 섹션은 카드로 감싸지 않고 큰 제목만. 글자는 무채색 3단계(`--ink`/`--sub`/`--muted`) + 임박 색 `--hot` 하나. 진한 면(`--feature`)은 "오늘 마감" 카드 하나에만
+  - 예외 하나: 새 공고 알약만 포트폴리오와 같은 브랜드 색 `--brand`(#f16b46)를 **유리(반투명 + 배경 흐림)**로 씀. 꽉 찬 주황 면은 임박(`--hot`)과 헷갈리므로 쓰지 않음
 - **클래스 이름**: 전역 CSS라 범위가 겹칠 수 있음. 새 클래스는 컴포넌트 접두사를 붙일 것 (예: `.pcard-*`, `.bento-*`, `.feed-more`)
 - **반응형**: 기본 모바일 1열, `min-width:1024px`에서 2열. 좌우 여백 16px, 가로 스크롤 없음
 - **접근성**: 버튼은 `<button>`, 링크는 `<a>`. 아이콘 버튼은 `aria-label`. 모달은 `role="dialog" aria-modal="true"`. 터치 영역 최소 40px. `prefers-reduced-motion` 존중
