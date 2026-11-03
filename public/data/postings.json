@@ -1,31 +1,5 @@
 [
  {
-  "id": "catch-575016",
-  "company": "안랩",
-  "title": "[신입/경력] 디지털 포렌식 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-10-25T23:59:00+09:00",
-  "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/575016",
-  "source": "캐치",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "catch-575185",
-  "company": "파수에이아이",
-  "title": "2026년 3차 신입 공개채용",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-10-25T23:59:00+09:00",
-  "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/575185",
-  "source": "캐치",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-49798049",
   "company": "㈜티맥스티베로",
   "title": "[경력/신입] SysMasterDB 프론트엔드 개발(전문연구요원 가능)",
@@ -230,7 +204,7 @@
   "deadline": "2026-11-27T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50054512",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -282,7 +256,7 @@
   "deadline": "2026-11-28T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50074808",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -528,19 +502,6 @@
   "fit": "높음",
   "deadline": "2026-11-11T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50145444",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50157961",
-  "company": "㈜에넥스텔레콤",
-  "title": "IT인프라운영/영업지원/인사/총무 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-10-25T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50157961",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -854,7 +815,7 @@
   "deadline": "2026-11-01T23:59:00+09:00",
   "url": null,
   "source": "1타면접(인스타)",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -867,7 +828,7 @@
   "deadline": "2026-11-08T23:59:00+09:00",
   "url": null,
   "source": "1타면접(인스타)",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -880,7 +841,7 @@
   "deadline": "2026-11-05T23:59:00+09:00",
   "url": null,
   "source": "1타면접(인스타)",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -893,7 +854,7 @@
   "deadline": "2026-11-02T23:59:00+09:00",
   "url": null,
   "source": "1타면접(인스타)",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -906,7 +867,7 @@
   "deadline": "2026-11-03T23:59:00+09:00",
   "url": null,
   "source": "1타면접(인스타)",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -932,7 +893,7 @@
   "deadline": "2026-11-13T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55297054",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -945,7 +906,7 @@
   "deadline": "2026-11-08T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55386660",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -958,7 +919,7 @@
   "deadline": null,
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55395433",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -971,7 +932,7 @@
   "deadline": null,
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55403746",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -984,7 +945,7 @@
   "deadline": null,
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55403987",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -997,7 +958,7 @@
   "deadline": "2026-11-26T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55407337",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -1010,7 +971,7 @@
   "deadline": null,
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55439444",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -1023,7 +984,7 @@
   "deadline": "2026-11-29T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55441042",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -1036,6 +997,32 @@
   "deadline": "2026-12-30T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55445484",
   "source": "사람인",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "toss-callinfra-itops",
+  "company": "토스뱅크",
+  "title": "IT 운영 담당자 (Call Infra)",
+  "kind": "계약직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://toss.im/career/job-detail?gh_jid=7736910003",
+  "source": "토스 채용페이지",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "toss-internal-infra-specialist",
+  "company": "토스페이먼츠",
+  "title": "사내 인프라 담당자 (Internal Infra Specialist)",
+  "kind": "계약직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://toss.im/career/job-detail?gh_jid=6090932003",
+  "source": "토스 채용페이지",
   "isNew": true,
   "sample": false
  }
