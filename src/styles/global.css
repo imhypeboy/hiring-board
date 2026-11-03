@@ -11,7 +11,7 @@
   --feature:#1a1a1a;--feature-ink:#ffffff;--feature-sub:#a6a6a6;--feature-line:#333333;--feature-hot:#ff7a45;
   --hot:#d6400b;--hot-soft:#fbe9e1;--ok:#2b7452;--ok-soft:#dbeee3;--warn:#8d6300;--warn-soft:#f3ead0;
   --accent:#1a1a1a;--accent-soft:#ebebeb;
-  --scrim:rgba(0,0,0,.4);--lift:0 16px 40px -20px rgba(0,0,0,.28);--header:rgba(255,255,255,.88);
+  --scrim:rgba(0,0,0,.4);--lift:0 16px 40px -20px rgba(0,0,0,.28);--header:rgba(255,255,255,.88);--float:rgba(255,255,255,.88);--float-line:transparent;--brand:#f16b46;--brand-glass:rgba(241,107,70,.18);--brand-glass-2:rgba(255,255,255,.5);--brand-line:rgba(241,107,70,.42);--brand-glow:rgba(241,107,70,.38);--glass-hi:rgba(255,255,255,.65);
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --r-lg:24px;--r-md:16px;--r-sm:12px;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
@@ -24,7 +24,7 @@
   --feature:#f2f2f2;--feature-ink:#111111;--feature-sub:#5c5c5c;--feature-line:#d9d9d9;--feature-hot:#c23a0a;
   --hot:#ff7a45;--hot-soft:#3a2117;--ok:#6cc59a;--ok-soft:#173226;--warn:#e2b858;--warn-soft:#332a14;
   --accent:#f2f2f2;--accent-soft:#262628;
-  --scrim:rgba(0,0,0,.6);--lift:0 16px 40px -20px rgba(0,0,0,.8);--header:rgba(15,15,16,.86);
+  --scrim:rgba(0,0,0,.6);--lift:0 16px 40px -20px rgba(0,0,0,.8);--header:rgba(15,15,16,.86);--float:rgba(44,44,47,.9);--float-line:rgba(255,255,255,.1);--brand:#f16b46;--brand-glass:rgba(241,107,70,.28);--brand-glass-2:rgba(255,255,255,.05);--brand-line:rgba(241,107,70,.55);--brand-glow:rgba(241,107,70,.45);--glass-hi:rgba(255,255,255,.18);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -33,7 +33,7 @@
   --feature:#f2f2f2;--feature-ink:#111111;--feature-sub:#5c5c5c;--feature-line:#d9d9d9;--feature-hot:#c23a0a;
   --hot:#ff7a45;--hot-soft:#3a2117;--ok:#6cc59a;--ok-soft:#173226;--warn:#e2b858;--warn-soft:#332a14;
   --accent:#f2f2f2;--accent-soft:#262628;
-  --scrim:rgba(0,0,0,.6);--lift:0 16px 40px -20px rgba(0,0,0,.8);--header:rgba(15,15,16,.86);
+  --scrim:rgba(0,0,0,.6);--lift:0 16px 40px -20px rgba(0,0,0,.8);--header:rgba(15,15,16,.86);--float:rgba(44,44,47,.9);--float-line:rgba(255,255,255,.1);--brand:#f16b46;--brand-glass:rgba(241,107,70,.28);--brand-glass-2:rgba(255,255,255,.05);--brand-line:rgba(241,107,70,.55);--brand-glow:rgba(241,107,70,.45);--glass-hi:rgba(255,255,255,.18);
 }
 
 /* base */
@@ -72,7 +72,9 @@ p{margin:0}
 
 /* layout */
 .wrap{max-width:1200px;margin:0 auto;padding:var(--s5) 16px var(--s8);display:grid;gap:var(--s7)}
-.site-foot{max-width:1200px;margin:0 auto;padding:0 16px calc(var(--s6) + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted)}
+.site-foot{max-width:1200px;margin:0 auto;padding:0 16px calc(var(--s6) + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4)}
+.foot-link{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:40px}
+.foot-link:hover{color:var(--brand)}
 @media (min-width:1024px){.wrap{padding-top:var(--s7);gap:var(--s8)}}
 .section{display:grid;gap:var(--s5);min-width:0}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2) var(--s4);flex-wrap:wrap}
@@ -228,8 +230,10 @@ a.pcard:hover .pcard-open{color:var(--ink)}
 
 /* 새로 들어온 공고: 본문 위에 떠 있는 제안 카드 (ADR 0002 "구조로 풀기")
    - 그래픽·강조색 없이 문장 + 버튼. 헤더와 같은 반투명 면
-   - 빠르게 시작해 부드럽게 감속하고 끝에 살짝 반동. 이동이 먼저, 크기는 60ms 늦게 시작해 곡선처럼 */
-.fresh{position:fixed;z-index:15;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--header);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:var(--lift);color:var(--ink);transform-origin:bottom center;animation:fresh-move .42s cubic-bezier(.2,.9,.25,1.12) both,fresh-grow .36s .06s cubic-bezier(.2,.9,.25,1.12) both}
+   - 열릴 때: 빠르게 시작해 감속하고 끝에 살짝 튀어 올라요. 이동이 먼저, 크기는 60ms 늦게 시작해 곡선처럼
+   - 접힐 때: 알약 자리로 줄어들고, 알약은 반동 없이 짧게 나타나요
+   - 다크 모드에서는 배경보다 한 단계 밝은 면(--float)과 옅은 테두리로 떠 있는 것을 구분해요 */
+.fresh{position:fixed;z-index:15;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--float);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:var(--lift),0 0 0 1px var(--float-line);color:var(--ink);transform-origin:bottom center;animation:fresh-move .42s cubic-bezier(.2,.9,.25,1.12) both,fresh-grow .36s .06s cubic-bezier(.2,.9,.25,1.12) both}
 @media (min-width:640px){.fresh{left:auto;right:24px;bottom:24px;transform-origin:bottom right}}
 @keyframes fresh-move{from{translate:0 24px;opacity:0}}
 @keyframes fresh-grow{from{scale:.94}}
@@ -242,6 +246,16 @@ a.pcard:hover .pcard-open{color:var(--ink)}
 .fresh-go{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;white-space:nowrap}
 .fresh-close{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center}
 .fresh-close:hover{background:var(--surface);color:var(--ink)}
-.fresh-pill{border-radius:999px;left:auto}
-.fresh-pill-btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:14px;font-weight:700}
+.fresh-pill{border-radius:999px;left:auto;transform-origin:bottom right;animation:fresh-pop .48s cubic-bezier(.34,1.5,.64,1) both}
+/* 알약: 주황 글래스(포트폴리오와 같은 #f16b46). 뒤로 지나가는 공고가 흐리게 비쳐요 */
+.fresh.fresh-pill{background:linear-gradient(135deg,var(--brand-glass),var(--brand-glass-2));-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 12px 28px -12px var(--brand-glow),inset 0 1px 0 var(--glass-hi),0 0 0 1px var(--brand-line)}
+/* 카드가 줄어든 자리에서 살짝 튀어 올라요 */
+@keyframes fresh-pop{0%{scale:.5;translate:0 12px;opacity:0}45%{opacity:1}100%{scale:1;translate:0 0}}
+/* 스크롤하면 알약 자리(오른쪽 아래)로 빠르게 줄어들며 사라져요. 길이는 NewPostsCard의 SHRINK_MS와 같게 */
+.fresh-card.is-leaving{transform-origin:bottom right;animation:fresh-shrink .2s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+@keyframes fresh-shrink{to{scale:.5;translate:0 6px;opacity:0}}
+.fresh-pill-btn{min-height:44px;padding:0 18px 0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.fresh-pill-btn::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand-glow);animation:fresh-ping 1.1s .5s ease-out 2}
+@keyframes fresh-ping{to{box-shadow:0 0 0 9px transparent}}
+.fresh-pill-btn:hover{background:var(--brand-glass)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
