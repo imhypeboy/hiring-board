@@ -1,0 +1,47 @@
+# 민간 공고 데이터 PR 자동 병합 (ADR 0004 "CI 통과 + 데이터 파일만 바뀐 PR → 병합")
+# - CI가 성공한 뒤에만 돌아요 (workflow_run). PR 코드는 실행하지 않고 GitHub API로 확인만 해요
+# - 조건: data/ 로 시작하는 브랜치, 저장소 주인이 연 PR, 바뀐 파일이 postings.json·radar.json뿐,
+#   CI가 검사한 커밋과 지금 PR 머리 커밋이 같음. 하나라도 어긋나면 병합하지 않아요
+# - 외부 액션 없이 러너에 있는 gh만 써요 (액션 SHA 고정 규칙과 공급망 위험을 피함)
+name: data-automerge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'data/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 데이터 전용 PR이면 병합
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number -q '.[0].number')
+          if [ -z "$pr" ]; then echo "열린 PR 없음"; exit 0; fi
+          author=$(gh pr view "$pr" -R "$REPO" --json author -q .author.login)
+          if [ "$author" != "$OWNER" ]; then echo "저장소 주인이 연 PR이 아님: $author"; exit 1; fi
+          head=$(gh pr view "$pr" -R "$REPO" --json headRefOid -q .headRefOid)
+          if [ "$head" != "$SHA" ]; then echo "CI 이후 커밋이 바뀜"; exit 1; fi
+          gh pr view "$pr" -R "$REPO" --json files -q '.files[].path' | while read -r f; do
+            case "$f" in
+              public/data/postings.json|public/data/radar.json) ;;
+              *) echo "데이터 외 파일이 바뀜: $f"; exit 1 ;;
+            esac
+          done
+          gh pr merge "$pr" -R "$REPO" --squash --delete-branch --match-head-commit "$SHA"
