@@ -13,19 +13,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-49877577",
-  "company": "㈜휴네시온",
-  "title": "보안솔루션 운영/기술지원, 영업/유지보수 관리 신입 및 경력직 모집",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-10-27T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49877577",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-49902335",
   "company": "㈜이글루코퍼레이션",
   "title": "[보안관제센터] 보안관제 및 운영 신입/경력 채용 (서울)",
@@ -195,6 +182,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50044449",
+  "company": "디지타이드㈜",
+  "title": "서버/백엔드 개발자 신입 채용",
+  "kind": "계약직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50044449",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50054512",
   "company": "㈜뉴제스트",
   "title": "[신입 가능] 프론트엔드 개발자 채용",
@@ -242,19 +242,6 @@
   "fit": "높음",
   "deadline": "2026-11-11T23:50:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50068950",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50074808",
-  "company": "㈜엘세븐시큐리티",
-  "title": "AI·보안 솔루션 웹 풀스택 개발자 채용 (React·Django) 신입/경력",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-28T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50074808",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -411,6 +398,19 @@
   "fit": "높음",
   "deadline": "2026-11-05T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50118269",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50121541",
+  "company": "㈜코어인프라",
+  "title": "네트워크, 보안 신입 엔지니어 모집",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50121541",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -689,16 +689,16 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50192369",
-  "company": "㈜앰진",
-  "title": "(주)앰진 웹 프론트엔드 신입·경력 채용공고",
-  "kind": "정규직",
-  "career": "신입·경력",
+  "id": "jobkorea-50192916",
+  "company": "㈜넥슨",
+  "title": "[AI본부] 웹 프론트엔드 엔지니어 (인턴)",
+  "kind": "인턴",
+  "career": "신입",
   "fit": "높음",
-  "deadline": "2026-10-26T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50192369",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50192916",
   "source": "잡코리아",
-  "isNew": false,
+  "isNew": true,
   "sample": false
  },
  {
@@ -728,6 +728,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50206378",
+  "company": "㈜크릭앤리버엔터테인먼트",
+  "title": "[MBC/신입가능] IT인프라팀 기술보조 채용",
+  "kind": "계약직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2026-11-11T14:00:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50206378",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50208043",
   "company": "㈜엘리스",
   "title": "[엘리스] 클라우드 부문별 채용 (데이터센터 / 인프라 / 클라우드 / 보안)",
@@ -749,6 +762,32 @@
   "fit": "높음",
   "deadline": "2026-11-10T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50211581",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50220033",
+  "company": "㈜클라우드시스템즈",
+  "title": "신입 VMware 인프라 가상화엔지니어 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-11-21T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220033",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50242269",
+  "company": "㈜락플레이스",
+  "title": "[신입] IT 인프라 구축 하드웨어 엔지니어",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2026-11-25T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50242269",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -975,32 +1014,6 @@
   "sample": false
  },
  {
-  "id": "saramin-55441042",
-  "company": "(주)인프랩",
-  "title": "[인프런] 프론트엔드 개발자",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-11-29T23:59:00+09:00",
-  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55441042",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55445484",
-  "company": "(주)텍스트웨이",
-  "title": "백엔드 및 프론트엔드 관련 역량을 갖춘 신입 개발자",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-30T23:59:00+09:00",
-  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55445484",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "toss-callinfra-itops",
   "company": "토스뱅크",
   "title": "IT 운영 담당자 (Call Infra)",
@@ -1010,7 +1023,7 @@
   "deadline": null,
   "url": "https://toss.im/career/job-detail?gh_jid=7736910003",
   "source": "토스 채용페이지",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -1023,7 +1036,7 @@
   "deadline": null,
   "url": "https://toss.im/career/job-detail?gh_jid=6090932003",
   "source": "토스 채용페이지",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  }
 ]
