@@ -124,7 +124,7 @@ npm run build      # dist/
 
 - **08:00 민간**: Claude 예약 작업 `trig_01FoTPy…`가 채용 사이트를 수집해 Claude 아티팩트 DB에 씀 (웹을 읽는 세션이라 GitHub 권한 없음)
 - **08:00 공공기관**: `.github/workflows/alio.yml` → `npm run fetch:alio`(공식 API, 인증키는 비밀값 `ALIO_SERVICE_KEY`) → `npm test`·빌드 통과 시 `public/data/alio*.json`만 커밋
-- **민간 → 저장소**: DB를 읽기만 하는 내보내기 → `node scripts/import-artifact-export.mjs <폴더>` → PR (CI 통과 + 데이터 파일만 바뀐 경우 병합)
+- **민간 → 저장소**: DB를 읽기만 하는 내보내기 → `node scripts/import-artifact-export.mjs <폴더>` → `data/…` 브랜치 PR → CI 통과 + 데이터 파일만 바뀌면 `.github/workflows/data-automerge.yml`이 자동 병합
 - 들어오는 모든 데이터는 `src/lib/data.test.ts`를 통과해야 함: 건수, id 형식, `+09:00`, url은 `null` 또는 https, 글자 수 상한, HTML 태그 금지, 정해진 값만, 모르는 필드 금지
 - 공공기관 거르기는 **코드값이 아니라 응답의 이름 필드**로 (`src/lib/alio.ts`): 서울·정규직·신입(신입+경력)·대졸(4년)/학력무관·대체인력 제외, 정보통신=높음, 경영·회계·사무=보통
   - 고용형태는 항목 단위로 `정규직`과 정확히 비교 ('비정규직' 오인 방지). 제목에 기간제·계약직·일용·비정규직만 있고 정규직이 없으면 제외 ("정규직, 계약직" 공고는 유지)

@@ -68,7 +68,8 @@
 | 1 | 오늘 DB로 수동 동기화 PR, `url: null` 허용·검사 강화, 변환 스크립트 | Claude | 진행 |
 | 2 | 알리오 수집 스크립트·테스트·`alio.yml`·화면 합치기 | Claude | 진행 |
 | 3 | 공공데이터포털 가입·활용신청 → 인증키를 `gh secret set ALIO_SERVICE_KEY`로 등록 | **저장소 주인** | 대기 |
-| 4 | 내보내기 예약 작업(08:40) 생성: 저장소 쓰기는 PR만 | 저장소 주인 승인 후 Claude | 대기 |
+| 4a | 데이터 전용 PR 자동 병합 `data-automerge.yml`: CI 성공 + `data/` 브랜치 + 주인이 연 PR + `postings.json`·`radar.json`만 변경 + CI가 검사한 커밋 그대로일 때만 | Claude | 진행 |
+| 4b | 내보내기 예약 작업(08:40) 생성: DB 읽기만 → 변환·검사 → `data/…` 브랜치 PR | 저장소 주인 승인 후 Claude | 대기 |
 | 5 | ADR 0003 2단계(DB)에서 `public/data/*.json` 대신 Postgres로 적재 (병합 시 Actions가 upsert) | Claude | 이후 |
 
 ## 대안
