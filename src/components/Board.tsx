@@ -16,6 +16,10 @@ import { agendaItems, splitAgenda } from '../lib/agenda';
 import { buildNotifs } from '../lib/notifs';
 import { countHighFit, summarizeFresh, type PostFilter } from '../lib/posts';
 import { buildRail } from '../lib/rail';
+import { EXTERNAL } from '../lib/safe';
+
+// 포트폴리오에서 들어온 사람이 만든 사람과 다른 프로젝트로 돌아갈 수 있게
+const PORTFOLIO_URL = 'https://developer-portfolio-seven-blue.vercel.app/';
 
 function App() {
   const now = useNow();
@@ -77,7 +81,15 @@ function App() {
           onFilterChange={setFeedFilter}
         />
       </main>
-      <footer className="site-foot">© 2026 imhypeboy. All rights reserved.</footer>
+      <footer className="site-foot">
+        <span>
+          만든 사람 강종호 ·{' '}
+          <a className="foot-link" href={PORTFOLIO_URL} {...EXTERNAL}>
+            포트폴리오 보기 ↗
+          </a>
+        </span>
+        <span>© 2026 imhypeboy. All rights reserved.</span>
+      </footer>
       {ready && <NewPostsCard count={fresh.count} highFit={fresh.highFit} now={now} onShow={showFresh} />}
       <NotificationSheet
         open={notifOpen}
