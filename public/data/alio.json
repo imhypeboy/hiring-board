@@ -1,31 +1,5 @@
 [
  {
-  "id": "alio-306146",
-  "company": "한국건강증진개발원",
-  "title": "한국건강증진개발원 2026년 하반기 직원(일반직) 채용 공고",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-02T23:59:00+09:00",
-  "url": "https://khepi-hr.jobnlab.co.kr/",
-  "source": "알리오",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "alio-306106",
-  "company": "한국재정정보원",
-  "title": "한국재정정보원 2026년도 제5차 채용(정규직, 체험형 청년인턴)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "보통",
-  "deadline": "2026-11-02T23:59:00+09:00",
-  "url": "https://fis.kr/",
-  "source": "알리오",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "alio-306244",
   "company": "공무원연금공단",
   "title": "2026년 하반기 신입직원(전산직 및 장애·보훈) 채용 공고",
@@ -101,6 +75,19 @@
   "url": "https://www.bohun.or.kr/main/na/ntt/selectNttInfo.do?mi=37030&bbsId=1158&bbsSysId=main&nttSn=190864",
   "source": "알리오",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "alio-306612",
+  "company": "한국해양조사협회",
+  "title": "한국해양조사협회 2026년 제4차 직원 공개 채용 공고(일반직)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-17T23:59:00+09:00",
+  "url": "https://www.khra.kr/hmpg/noto/note/bordContDetail.do?mode=W&bbs_no=5&pst_no=C533B35D5A924DDE8427B252ADA3A5D3",
+  "source": "알리오",
+  "isNew": true,
   "sample": false
  }
 ]
