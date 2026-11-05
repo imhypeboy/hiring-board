@@ -16,7 +16,7 @@ export interface SourceLoad {
 export type Freshness = 'fresh' | 'stale' | 'unknown';
 
 /**
- * 매일 08:00 한 번 수집하므로, 하루(24시간)에 실행 지연 여유 6시간을 더한 30시간이 지나면 오래된 것으로 봐요.
+ * 매일 아침 한 번 수집하므로, 하루(24시간)에 실행 지연 여유 6시간을 더한 30시간이 지나면 오래된 것으로 봐요.
  * 출처마다 주기가 달라지면 이 값을 출처별로 나눠요.
  */
 export const STALE_HOURS = 30;

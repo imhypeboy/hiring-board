@@ -1,4 +1,4 @@
-# 매일 08:00 KST: 공공기관 채용정보(알리오) API → 검사 → public/data/alio*.json 커밋 (ADR 0004)
+# 매일 06:23 KST (붐비는 정각을 피함): 공공기관 채용정보(알리오) API → 검사 → public/data/alio*.json 커밋 (ADR 0004)
 # - 인증키는 저장소 비밀값 ALIO_SERVICE_KEY에만. 없으면 건너뛰어요(실패 아님).
 # - 같은 작업 안에서 데이터 검사(npm test)와 빌드를 통과해야 커밋해요.
 # - public/data/alio*.json 말고 다른 파일이 바뀌면 커밋하지 않고 실패해요.
@@ -7,7 +7,7 @@ name: ALIO daily
 
 on:
   schedule:
-    - cron: '0 23 * * *' # 23:00 UTC = 08:00 KST
+    - cron: '23 21 * * *' # 21:23 UTC = 06:23 KST. 정각 예약은 GitHub에서 4시간 가까이 늦어졌음
   workflow_dispatch:
 
 permissions:

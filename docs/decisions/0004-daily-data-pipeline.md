@@ -1,4 +1,4 @@
-# 0004. 매일 08:00 데이터 파이프라인: 민간 수집 + 공공기관(알리오) API → Vercel
+# 0004. 매일 아침 데이터 파이프라인: 민간 수집 + 공공기관(알리오) API → Vercel
 
 - 상태: 채택 (2026-11-01). 1~3단계 진행 중
 - 관련: [ADR 0003](0003-backend-nextjs-postgres.md), [위협 모델](../security/threat-model.md)
@@ -27,9 +27,9 @@
 ### 구조
 
 ```
-08:00  [Claude 예약 작업] 민간 사이트 수집 ──→ Claude 아티팩트 DB (postings, meta/radar)
-08:00  [GitHub Actions alio.yml] 공식 API ──→ 검사 ──→ public/data/alio.json 커밋 ──→ Vercel 배포
-08:40  [Claude 예약 작업: 내보내기] DB 읽기만 ──→ 변환·검사 ──→ public/data/postings.json PR
+07:00  [Claude 예약 작업] 민간 사이트 수집 ──→ Claude 아티팩트 DB (postings, meta/radar)
+06:23  [GitHub Actions alio.yml] 공식 API ──→ 검사 ──→ public/data/alio.json 커밋 ──→ Vercel 배포
+07:50  [Claude 예약 작업: 내보내기] DB 읽기만 ──→ 변환·검사 ──→ public/data/postings.json PR
        (웹을 읽지 않음, apps를 읽지 않음)        └─ CI 통과 + 데이터 파일만 바뀐 PR → 병합 → Vercel 배포
 ```
 
@@ -77,3 +77,8 @@
 - **job.alio.go.kr 화면이 쓰는 내부 JSON을 키 없이 호출**: 당장은 편하지만 공개된 계약이 아니라 언제든 바뀌거나 막힐 수 있다. 공식 API를 쓴다.
 - **수집 작업이 직접 GitHub에 커밋**: 웹을 읽는 세션에 저장소 쓰기 권한이 생겨 원칙 1에 어긋난다.
 - **Claude 예약 작업이 알리오도 수집**: API가 있는데 LLM으로 가져오면 결과가 흔들리고 비용이 든다.
+
+
+## 2026-11-06 시각 조정
+- 알리오 수집 예약 08:00 → 06:23 KST. UTC 정각 예약이 실제로는 11:56~12:51에 실행돼 4시간 가까이 늦었음. GitHub 예약은 정시 실행을 보장하지 않으므로 붐비는 정각을 피함.
+- 현재 시각: 민간 수집 07:00, 공공기관 06:23(지연 가능), 내보내기 07:50.
