@@ -18,7 +18,7 @@
 | 스택 | Next.js 16(App Router), React 19, TypeScript(strict), Vitest, GitHub Actions, Vercel |
 | 규모 | 컴포넌트 파일 11개, 순수 함수 모듈 11개, 단위 테스트 77개 |
 | 의존성 | 런타임 의존성은 `next`, `react`, `react-dom` 3개뿐입니다 |
-| 데이터 | 민간 공고(최대 80건, Claude 예약 작업 수집)와 공공기관 공고(최대 60건, 공공데이터포털 API로 매일 08:00 자동 갱신) |
+| 데이터 | 민간 공고(최대 80건, Claude 예약 작업 수집)와 공공기관 공고(최대 60건, 공공데이터포털 API로 매일 아침 자동 갱신) |
 | 이력 | Vanilla JS 단일 파일(`index.html` 898줄)에서 출발해 React + TypeScript로 이전했습니다 ([#1](https://github.com/imhypeboy/hiring-board/pull/1)) |
 
 ```
@@ -199,7 +199,7 @@ D-3에 알림을 읽었다고 해서 D-1에 다시 알려줄 필요가 없어지
 
 ---
 
-## 매일 08:00 데이터 갱신
+## 매일 아침 데이터 갱신
 
 - **민간 채용 사이트**(잡코리아·사람인·캐치 등): Claude 예약 작업이 수집해 저장소로 내보냅니다.
 - **공공기관**(알리오): 공공데이터포털의 공식 API를 GitHub Actions가 직접 호출합니다. API가 있는 곳은 LLM 대신 코드로 가져와 결과가 매번 같고, 인증키는 GitHub 비밀값에만 둡니다.
