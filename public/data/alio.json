@@ -1,31 +1,5 @@
 [
  {
-  "id": "alio-306244",
-  "company": "공무원연금공단",
-  "title": "2026년 하반기 신입직원(전산직 및 장애·보훈) 채용 공고",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-11-05T23:59:00+09:00",
-  "url": "https://www.geps.or.kr/notiCommunication_info_incruit/43491?curPage=1",
-  "source": "알리오",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "alio-306193",
-  "company": "한국예술인복지재단",
-  "title": "한국예술인복지재단 2027년 제1차 직원 채용 공고(정규직, 계약직)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "보통",
-  "deadline": "2026-11-05T23:59:00+09:00",
-  "url": "https://www.kawf.kr/notice/sub01View.do?selIdx=19694",
-  "source": "알리오",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "alio-306258",
   "company": "한국산업기술진흥원",
   "title": "[한국산업기술진흥원] 2026년 하반기 전문분야 신규직원 공개채용 공고",
@@ -88,6 +62,19 @@
   "url": "https://www.khra.kr/hmpg/noto/note/bordContDetail.do?mode=W&bbs_no=5&pst_no=C533B35D5A924DDE8427B252ADA3A5D3",
   "source": "알리오",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "alio-306746",
+  "company": "국립중앙의료원",
+  "title": "기술직 6급 통신기사(건축팀) 채용 공고",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-20T23:59:00+09:00",
+  "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=271539",
+  "source": "알리오",
+  "isNew": true,
   "sample": false
  }
 ]
