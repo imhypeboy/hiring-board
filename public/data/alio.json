@@ -1,18 +1,5 @@
 [
  {
-  "id": "alio-306258",
-  "company": "한국산업기술진흥원",
-  "title": "[한국산업기술진흥원] 2026년 하반기 전문분야 신규직원 공개채용 공고",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-06T23:59:00+09:00",
-  "url": "https://www.kiat.or.kr",
-  "source": "알리오",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "alio-306473",
   "company": "중소벤처기업연구원",
   "title": "2026년도 제6차 중소벤처기업연구원 공개채용 공고",
@@ -74,7 +61,7 @@
   "deadline": "2026-11-20T23:59:00+09:00",
   "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=271539",
   "source": "알리오",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  }
 ]
