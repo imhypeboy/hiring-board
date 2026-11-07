@@ -28,7 +28,10 @@ export function toRepoPosting(id, doc) {
 
 export function toRepoRadar(doc) {
   if (!doc || typeof doc.lastRun !== 'string') throw new Error('radar.lastRun missing');
-  return { lastRun: doc.lastRun, source: String(doc.source ?? '') };
+  // 수집 쪽이 +09:00 같은 오프셋으로 적어도 같은 시각의 UTC(Z)로 맞춰요. 저장 형식은 UTC가 기준(data.test.ts).
+  const time = new Date(doc.lastRun);
+  if (Number.isNaN(time.getTime())) throw new Error(`radar.lastRun invalid: ${doc.lastRun}`);
+  return { lastRun: time.toISOString().replace('.000Z', 'Z'), source: String(doc.source ?? '') };
 }
 
 function main(dir) {
