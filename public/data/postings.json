@@ -26,19 +26,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-49965782",
-  "company": "Kim & Chang(김·장 법률사무소)",
-  "title": "IT 부문(개발, IT운영, IT지원, 정보보안) 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-10-01T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49965782",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-49978899",
   "company": "㈜풀링포레스트",
   "title": "[풀링포레스트] ERP 풀스택개발자 신입/경력직 채용",
@@ -113,7 +100,7 @@
   "deadline": null,
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50046413",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -139,7 +126,7 @@
   "deadline": "2026-11-27T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50056553",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -165,7 +152,7 @@
   "deadline": "2026-11-28T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50074808",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -529,7 +516,7 @@
   "deadline": "2026-12-21T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220573",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -607,7 +594,7 @@
   "deadline": "2026-11-27T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50259089",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -737,7 +724,7 @@
   "deadline": "2026-12-06T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50322137",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
