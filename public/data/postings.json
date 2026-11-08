@@ -113,7 +113,7 @@
   "deadline": null,
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50046413",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -139,7 +139,7 @@
   "deadline": "2026-11-27T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50056553",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -164,6 +164,19 @@
   "fit": "높음",
   "deadline": "2026-11-28T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50074808",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50097313",
+  "company": "㈜티사이언티픽",
+  "title": "인프라 서비스 운영 관제 채용 (신입/경력)",
+  "kind": "계약직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2026-12-01T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50097313",
   "source": "잡코리아",
   "isNew": true,
   "sample": false
@@ -325,6 +338,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50170932",
+  "company": "㈜지엔코",
+  "title": "[Thursday Island] ㈜지엔코 시스템부문 시스템보안운영팀 신입/경력 채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-13T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50170932",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50173320",
   "company": "㈜코리아인",
   "title": "[NICE평가정보/여의도] (UI/UX)웹서비스 기획 및 운영지원 담당자 채용",
@@ -372,19 +398,6 @@
   "fit": "높음",
   "deadline": "2026-11-13T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50182211",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50185442",
-  "company": "퍼포먼스바이TBWA",
-  "title": "[퍼포먼스바이TBWA] IT 인프라 운영 담당(신입·경력)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-01T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50185442",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -529,7 +542,7 @@
   "deadline": "2026-12-21T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220573",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -559,16 +572,16 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50242316",
-  "company": "KIS정보통신",
-  "title": "데이터센터 시스템 관리",
+  "id": "jobkorea-50243688",
+  "company": "㈜엔터아이티",
+  "title": "IT 보안솔루션 구축 및 기술지원 신입 채용",
   "kind": "정규직",
-  "career": "신입·경력",
+  "career": "신입",
   "fit": "높음",
-  "deadline": "2026-11-01T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50242316",
+  "deadline": "2026-12-25T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50243688",
   "source": "잡코리아",
-  "isNew": false,
+  "isNew": true,
   "sample": false
  },
  {
@@ -607,7 +620,7 @@
   "deadline": "2026-11-27T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50259089",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -660,6 +673,32 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50274144",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50281789",
+  "company": "㈜유호스트",
+  "title": "서버/네트워크 관제, 모니터링 정규직 채용(월 16일 근무/자격증 지원)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-23T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50281789",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50288602",
+  "company": "KCC정보통신",
+  "title": "[KCC정보통신] AX사업팀 신입/경력 채용 - Kaspersky 엔지니어",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-22T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50288602",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -728,6 +767,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50316440",
+  "company": "㈜유트론",
+  "title": "정보보안솔루션 엔지니어 채용(서울/대전/신입가능)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-06T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50316440",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50322137",
   "company": "㈜에이블짐정보",
   "title": "(신입/경력) 프론트엔드개발자 채용(정규직/프리랜서)",
@@ -737,19 +789,6 @@
   "deadline": "2026-12-06T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50322137",
   "source": "잡코리아",
-  "isNew": true,
-  "sample": false
- },
- {
-  "id": "manual-hanon",
-  "company": "한온시스템",
-  "title": "[26 하반기 신입] 사업기획·생산관리·SW개발",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-11-01T23:59:00+09:00",
-  "url": null,
-  "source": "1타면접(인스타)",
   "isNew": false,
   "sample": false
  },
@@ -806,6 +845,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55149463",
+  "company": "㈜세퍼드",
+  "title": "[정규직] 프론트엔드 / 리액트 / 경력(2년차 미만)·신입 채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55149463",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55251145",
   "company": "주식회사페이버",
   "title": "[개발팀] 네트워크 보안 개발자 채용 (신입/경력)",
@@ -829,6 +881,19 @@
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55297054",
   "source": "사람인",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55354633",
+  "company": "메가존클라우드㈜",
+  "title": "SW 개발자 (ServiceNow 솔루션) 채용 (신입/경력)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55354633",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
@@ -868,6 +933,45 @@
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55407337",
   "source": "사람인",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55484655",
+  "company": "브레인즈컴퍼니㈜",
+  "title": "프론트엔드 개발자",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-22T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55484655",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "saramin-55491003",
+  "company": "㈜안랩",
+  "title": "[안랩] 2026년 신입/경력 공개채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-29T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55491003",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "saramin-55508302",
+  "company": "셋어컨셉",
+  "title": "웹·앱 프로덕트 엔지니어 신입 채용",
+  "kind": "계약직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-06T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55508302",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
