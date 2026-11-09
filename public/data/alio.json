@@ -63,5 +63,18 @@
   "source": "알리오",
   "isNew": false,
   "sample": false
+ },
+ {
+  "id": "alio-306815",
+  "company": "해양수산과학기술진흥원",
+  "title": "2026년도 제4차 신규직원(개방형직위 및 청년인턴) 채용 공고",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "보통",
+  "deadline": "2026-11-25T23:59:00+09:00",
+  "url": "https://kimst.recruiter.co.kr/",
+  "source": "알리오",
+  "isNew": true,
+  "sample": false
  }
 ]
