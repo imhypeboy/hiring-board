@@ -26,19 +26,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-49932588",
-  "company": "㈜풀링포레스트",
-  "title": "[풀링포레스트] 제조·유통·건설 ERP Engineer 신입/경력직 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-05T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49932588",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-49960566",
   "company": "소프트캠프㈜",
   "title": "소프트캠프(주) 수시 채용 신입/경력 엔지니어",
@@ -218,19 +205,6 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50097313",
   "source": "잡코리아",
   "isNew": true,
-  "sample": false
- },
- {
-  "id": "jobkorea-50111979",
-  "company": "㈜디지털아이디어",
-  "title": "[디지털아이디어] IT 인프라 및 네트워크 관리 실무자 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-05T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50111979",
-  "source": "잡코리아",
-  "isNew": false,
   "sample": false
  },
  {
@@ -546,19 +520,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50211581",
-  "company": "시큐어트리㈜",
-  "title": "IT인프라 네트워크 보안 엔지니어 모집",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-10T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50211581",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50212013",
   "company": "㈜메타엠",
   "title": "[메타엠] 정보보안팀 담당자 채용",
@@ -595,6 +556,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50232471",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50240549",
+  "company": "동호에이치알㈜",
+  "title": "[영등포구] 기업 IT인프라 유지보수 및 운영 담당자 채용(영어가능자)",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2026-11-25T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50240549",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -754,6 +728,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50296896",
+  "company": "㈜이음텍",
+  "title": "경력 웹개발자 모집",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-13T17:00:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50296896",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50297198",
   "company": "㈜한국무역정보통신",
   "title": "2026년 한국무역정보통신 신규직원 모집",
@@ -832,6 +819,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50339286",
+  "company": "삼성메디슨㈜",
+  "title": "삼성메디슨 2026년 하반기 3급 신입사원 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-11-19T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50339286",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50343690",
   "company": "㈜경인양행",
   "title": "(주)경인양행 서울 IT운영 담당자 (신입/경력) 채용",
@@ -840,6 +840,19 @@
   "fit": "높음",
   "deadline": "2027-01-10T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50343690",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50344283",
+  "company": "시큐어트리㈜",
+  "title": "IT인프라 네트워크 보안 엔지니어 모집",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-11-30T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50344283",
   "source": "잡코리아",
   "isNew": true,
   "sample": false
@@ -858,6 +871,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50346221",
+  "company": "㈜펄어비스",
+  "title": "[겨울 인턴십] 엔지니어링-웹개발(백엔드)",
+  "kind": "인턴",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-11-22T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50346221",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "manual-hyundai-rotem",
   "company": "현대로템",
   "title": "[26 하반기 신입] SW개발·기계설계·사업기획",
@@ -865,19 +891,6 @@
   "career": "신입",
   "fit": "높음",
   "deadline": "2026-11-08T23:59:00+09:00",
-  "url": null,
-  "source": "1타면접(인스타)",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "manual-kawf",
-  "company": "한국예술인복지재단",
-  "title": "[26 하반기 신입] 행정·시스템운영·정보보안",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-11-05T23:59:00+09:00",
   "url": null,
   "source": "1타면접(인스타)",
   "isNew": false,
