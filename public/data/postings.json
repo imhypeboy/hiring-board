@@ -39,6 +39,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-49948038",
+  "company": "㈜하코그래픽솔루션",
+  "title": "랜더팜·서버·워크스테이션·스토리지 구축 엔지니어 채용(비개발직)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49948038",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-49965782",
   "company": "Kim & Chang(김·장 법률사무소)",
   "title": "IT 부문(개발, IT운영, IT지원, 정보보안) 채용",
@@ -156,6 +169,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50156603",
+  "company": "㈜온고테크",
+  "title": "IT인프라 (클라우드/AI 인프라 엔지니어) 채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-12T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50156603",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50212013",
   "company": "㈜메타엠",
   "title": "[메타엠] 정보보안팀 담당자 채용",
@@ -230,7 +256,7 @@
   "deadline": null,
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50235814",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -390,19 +416,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50302979",
-  "company": "㈜플레이웍스",
-  "title": "AI 및 라이브 기반 반려동물 양육 플랫폼 프론트엔드 개발자 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2027-01-03T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50302979",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50313855",
   "company": "㈜슈프리마",
   "title": "2027년 슈프리마 채용연계형 인턴십",
@@ -438,7 +451,7 @@
   "deadline": "2027-01-09T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50339705",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -659,7 +672,7 @@
   "deadline": null,
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55309630",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -737,7 +750,7 @@
   "deadline": "2026-12-02T23:59:00+09:00",
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55450659",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -801,19 +814,6 @@
   "fit": "높음",
   "deadline": "2026-11-30T23:59:00+09:00",
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55522414",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55559266",
-  "company": "(주)아이웍스",
-  "title": "[(주)아이웍스 서울] IT 인프라 시스템 엔지니어 신입,경력 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-31T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55559266",
   "source": "사람인",
   "isNew": false,
   "sample": false
@@ -893,7 +893,7 @@
   "deadline": "2026-12-20T23:59:00+09:00",
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55646471",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -932,7 +932,7 @@
   "deadline": "2026-12-26T23:59:00+09:00",
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55682686",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
