@@ -156,19 +156,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50161726",
-  "company": "㈜빅링크",
-  "title": "생성형 AI 빅데이터 마케팅 플랫폼 프론트엔드(React) 채용",
-  "kind": "정규직",
-  "career": "경력",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50161726",
-  "source": "잡코리아",
-  "isNew": true,
-  "sample": false
- },
- {
   "id": "jobkorea-50212013",
   "company": "㈜메타엠",
   "title": "[메타엠] 정보보안팀 담당자 채용",
@@ -217,7 +204,7 @@
   "deadline": "2026-12-21T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220573",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -231,6 +218,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50232471",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50235814",
+  "company": "㈜퓨처인테크",
+  "title": "IT인프라 시스템,미들웨어 운영 엔지니어",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50235814",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -399,7 +399,7 @@
   "deadline": "2027-01-03T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50302979",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -429,16 +429,16 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50339286",
-  "company": "삼성메디슨㈜",
-  "title": "삼성메디슨 2026년 하반기 3급 신입사원 채용",
-  "kind": "정규직",
+  "id": "jobkorea-50339705",
+  "company": "㈜에이피에스",
+  "title": "[APS] IT인프라 관리 담당 채용연계형 인턴채용",
+  "kind": "채용연계형 인턴",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-11-19T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50339286",
+  "deadline": "2027-01-09T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50339705",
   "source": "잡코리아",
-  "isNew": false,
+  "isNew": true,
   "sample": false
  },
  {
@@ -507,19 +507,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50347992",
-  "company": "㈜미디어로그 (LG그룹)",
-  "title": "S/W개발 채용연계형 인턴(신입) 채용",
-  "kind": "채용연계형 인턴",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50347992",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50365570",
   "company": "㈜넥스트그라운드",
   "title": "프론트엔드 개발자 (전환형 인턴)",
@@ -555,7 +542,7 @@
   "deadline": "2026-12-16T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50369864",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -620,7 +607,7 @@
   "deadline": "2026-12-23T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50414744",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -633,7 +620,7 @@
   "deadline": "2026-12-24T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50424668",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -660,6 +647,19 @@
   "url": "https://linkareer.com/activity/365947",
   "source": "링커리어",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55309630",
+  "company": "(주)비즈앤블럭",
+  "title": "솔루션사업팀 백업/가상화 엔지니어 신입사원 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55309630",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
@@ -725,6 +725,19 @@
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55429339",
   "source": "사람인",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55450659",
+  "company": "(주)무솔",
+  "title": "[신입/경력] 보안 솔루션 네트워크 인프라 엔지니어 채용",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2026-12-02T23:59:00+09:00",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55450659",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
@@ -871,6 +884,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55646471",
+  "company": "㈜피앤피시큐어",
+  "title": "[피앤피시큐어 및 관계사] 보안솔루션 기술 엔지니어 채용",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2026-12-20T23:59:00+09:00",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55646471",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55648168",
   "company": "(주)호스트365",
   "title": "IT인프라 엔지니어(서버,백업,네트워크 등) 채용 공고(신입)",
@@ -894,6 +920,19 @@
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55656244",
   "source": "사람인",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55682686",
+  "company": "(주)디노텍",
+  "title": "(주)디노텍 정보보안 솔루션 원격운영 엔지니어 (신입)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-26T23:59:00+09:00",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55682686",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
@@ -962,32 +1001,6 @@
   "sample": false
  },
  {
-  "id": "toss-kafka-engineer",
-  "company": "토스",
-  "title": "카프카 엔지니어 (Kafka Engineer)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://toss.im/career/job-detail?gh_jid=8210340003",
-  "source": "토스 채용페이지",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "toss-network-engineer",
-  "company": "토스",
-  "title": "네트워크 엔지니어 (Network Engineer)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://toss.im/career/job-detail?job_id=4071172003",
-  "source": "토스 채용페이지",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "toss-security-engineer",
   "company": "토스",
   "title": "보안 엔지니어 (Security Engineer)",
@@ -1022,19 +1035,6 @@
   "fit": "높음",
   "deadline": null,
   "url": "https://toss.im/career/job-detail?job_id=4071141003",
-  "source": "토스 채용페이지",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "toss-systems-engineer",
-  "company": "토스",
-  "title": "시스템 엔지니어 (Systems Engineer, GPU/가상화)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://toss.im/career/job-detail?job_id=7795677003",
   "source": "토스 채용페이지",
   "isNew": false,
   "sample": false
