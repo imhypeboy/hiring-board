@@ -11,5 +11,44 @@
   "source": "알리오",
   "isNew": false,
   "sample": false
+ },
+ {
+  "id": "alio-307618",
+  "company": "한국노인인력개발원",
+  "title": "2027년 한국노인인력개발원 정규직(일반신입, 고졸신입) 채용 공고",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "보통",
+  "deadline": "2026-12-14T23:59:00+09:00",
+  "url": "https://kordi1.applyin.co.kr",
+  "source": "알리오",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "alio-307595",
+  "company": "한국상하수도협회",
+  "title": "2026년 한국상하수도협회 제3차 신규직원(정규직) 채용공고",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-15T23:59:00+09:00",
+  "url": "https://kwwa.recruiter.co.kr/",
+  "source": "알리오",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "alio-307675",
+  "company": "국립중앙의료원",
+  "title": "기술직 6급 전산행정(정보보호팀) 채용 공고",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-16T23:59:00+09:00",
+  "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274151",
+  "source": "알리오",
+  "isNew": true,
+  "sample": false
  }
 ]
