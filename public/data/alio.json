@@ -22,7 +22,7 @@
   "deadline": "2026-12-14T23:59:00+09:00",
   "url": "https://kordi1.applyin.co.kr",
   "source": "알리오",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -34,6 +34,19 @@
   "fit": "높음",
   "deadline": "2026-12-15T23:59:00+09:00",
   "url": "https://kwwa.recruiter.co.kr/",
+  "source": "알리오",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "alio-307686",
+  "company": "한국문학번역원",
+  "title": "2027년도 제1차 한국문학번역원 NCS기반 공개채용 공고",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "보통",
+  "deadline": "2026-12-15T23:59:00+09:00",
+  "url": "https://ltikorea.recruiter.co.kr/career/home",
   "source": "알리오",
   "isNew": true,
   "sample": false
@@ -48,7 +61,7 @@
   "deadline": "2026-12-16T23:59:00+09:00",
   "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274151",
   "source": "알리오",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  }
 ]
