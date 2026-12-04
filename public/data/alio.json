@@ -63,5 +63,18 @@
   "source": "알리오",
   "isNew": false,
   "sample": false
+ },
+ {
+  "id": "alio-307853",
+  "company": "국악방송",
+  "title": "국악방송 직원 채용 공고",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-21T23:59:00+09:00",
+  "url": "https://www.igbf.kr/gugak_web/?sub_num=762&state=view&idx=332959",
+  "source": "알리오",
+  "isNew": true,
+  "sample": false
  }
 ]
