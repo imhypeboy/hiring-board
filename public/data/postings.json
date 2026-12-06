@@ -39,19 +39,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-49948038",
-  "company": "㈜하코그래픽솔루션",
-  "title": "랜더팜·서버·워크스테이션·스토리지 구축 엔지니어 채용(비개발직)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49948038",
-  "source": "잡코리아",
-  "isNew": true,
-  "sample": false
- },
- {
   "id": "jobkorea-49965782",
   "company": "Kim & Chang(김·장 법률사무소)",
   "title": "IT 부문(개발, IT운영, IT지원, 정보보안) 채용",
@@ -169,6 +156,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50143940",
+  "company": "에이쓰리시큐리티",
+  "title": "정보보안 컨설팅 채용 (신입, 경력)",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2026-12-11T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50143940",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50156603",
   "company": "㈜온고테크",
   "title": "IT인프라 (클라우드/AI 인프라 엔지니어) 채용",
@@ -177,32 +177,6 @@
   "fit": "높음",
   "deadline": "2026-12-12T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50156603",
-  "source": "잡코리아",
-  "isNew": true,
-  "sample": false
- },
- {
-  "id": "jobkorea-50212013",
-  "company": "㈜메타엠",
-  "title": "[메타엠] 정보보안팀 담당자 채용",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-11-20T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50212013",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50213783",
-  "company": "㈜디더블유솔루션스",
-  "title": "시스템엔지니어 및 서비스지원 채용 공고",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-11-20T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50213783",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -221,16 +195,16 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50220573",
-  "company": "㈜사이버다임",
-  "title": "DCS개발/운영지원본부 (신입/경력) 개발자 모집",
+  "id": "jobkorea-50230631",
+  "company": "아울시스템즈",
+  "title": "(주)아울시스템즈 기술지원팀 SE 신입 및 경력직 모집 공고",
   "kind": "정규직",
   "career": "신입·경력",
   "fit": "높음",
-  "deadline": "2026-12-21T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220573",
+  "deadline": "2026-12-06T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50230631",
   "source": "잡코리아",
-  "isNew": false,
+  "isNew": true,
   "sample": false
  },
  {
@@ -242,19 +216,6 @@
   "fit": "높음",
   "deadline": "2026-11-22T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50232471",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50235814",
-  "company": "㈜퓨처인테크",
-  "title": "IT인프라 시스템,미들웨어 운영 엔지니어",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50235814",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -296,6 +257,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50247929",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50249295",
+  "company": "메가존클라우드㈜",
+  "title": "클라우드 보안 솔루션 구축 전문가 모집 (AI/신입/경력)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50249295",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -416,6 +390,32 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50297413",
+  "company": "나우시큐리티",
+  "title": "정보보안분야(진단컨설팅,보안솔루션엔지니어) 신입/경력 채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-03T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50297413",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50297759",
+  "company": "㈜에스지시큐리티컨설팅",
+  "title": "[신입/경력] 정보보호컨설턴트 채용 (기술보안·관리보안)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-03T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50297759",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50313855",
   "company": "㈜슈프리마",
   "title": "2027년 슈프리마 채용연계형 인턴십",
@@ -429,6 +429,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50317774",
+  "company": "메가존클라우드㈜",
+  "title": "클라우드 보안 엔지니어 (신입 지원 가능)",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50317774",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50331784",
   "company": "㈜엘아이지아큐버",
   "title": "[LIG그룹 계열사] LIG Accuver 서버 SW 프론트엔드 개발자 채용",
@@ -437,19 +450,6 @@
   "fit": "높음",
   "deadline": "2026-11-23T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50331784",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50339705",
-  "company": "㈜에이피에스",
-  "title": "[APS] IT인프라 관리 담당 채용연계형 인턴채용",
-  "kind": "채용연계형 인턴",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2027-01-09T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50339705",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -572,6 +572,32 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50379019",
+  "company": "㈜쓰리에이치에스",
+  "title": "[신입] IT 인프라 솔루션 엔지니어 모집",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-17T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50379019",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50382694",
+  "company": "KCC정보통신",
+  "title": "[KCC정보통신] 2026년 하반기 공개채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-07T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50382694",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50394279",
   "company": "노아에이티에스㈜",
   "title": "2027년 공채 16기 신입사원 채용(개발자, 컨설턴트)",
@@ -598,6 +624,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50399716",
+  "company": "㈜다담리테일",
+  "title": "[유맥ITC] SI 및 SM 풀스택 개발자 (신입) 서울근무",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-19T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50399716",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50406901",
   "company": "네이버웹툰",
   "title": "[2027 상반기 채용연계형 인턴십] 백엔드 서버 개발",
@@ -611,29 +650,55 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50414744",
-  "company": "주식회사니즈페이",
-  "title": "풀스택 개발자 모집(신입)",
+  "id": "jobkorea-50407490",
+  "company": "시큐와우㈜",
+  "title": "[시큐와우] 관리보안(정보보호)컨설팅 인재채용(신입/경력)",
   "kind": "정규직",
-  "career": "신입",
+  "career": "신입·경력",
   "fit": "높음",
-  "deadline": "2026-12-23T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50414744",
+  "deadline": "2026-12-20T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50407490",
   "source": "잡코리아",
-  "isNew": false,
+  "isNew": true,
   "sample": false
  },
  {
-  "id": "jobkorea-50424668",
-  "company": "㈜지구소프트",
-  "title": "Java 웹 개발자 신입/경력 계약직 채용",
-  "kind": "계약직",
+  "id": "jobkorea-50412879",
+  "company": "㈜유호스트",
+  "title": "[정규직] 클라우드 시스템 모니터링, 관제 담당(교대근무)",
+  "kind": "정규직",
   "career": "신입·경력",
   "fit": "높음",
-  "deadline": "2026-12-24T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50424668",
+  "deadline": "2026-12-14T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50412879",
   "source": "잡코리아",
-  "isNew": false,
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50424860",
+  "company": "㈜브이씨 (보이스캐디)",
+  "title": "[코스닥상장사] (주)브이씨 Front-End 개발자 채용(신입)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-15T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50424860",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50437981",
+  "company": "㈜흰곰",
+  "title": "[주식회사 흰곰] AI 바이브코딩 프론트엔드 개발자 (신입 - 3년 이하)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-13T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50437981",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -659,19 +724,6 @@
   "deadline": "2026-11-29T23:59:00+09:00",
   "url": "https://linkareer.com/activity/365947",
   "source": "링커리어",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55309630",
-  "company": "(주)비즈앤블럭",
-  "title": "솔루션사업팀 백업/가상화 엔지니어 신입사원 채용",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": null,
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55309630",
-  "source": "사람인",
   "isNew": false,
   "sample": false
  },
@@ -871,19 +923,6 @@
   "sample": false
  },
  {
-  "id": "saramin-55644971",
-  "company": "(주)에이에스티글로벌",
-  "title": "인프라 서비스 엔지니어 채용 (신입 가능)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-23T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55644971",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "saramin-55646471",
   "company": "㈜피앤피시큐어",
   "title": "[피앤피시큐어 및 관계사] 보안솔루션 기술 엔지니어 채용",
@@ -892,45 +931,6 @@
   "fit": "높음",
   "deadline": "2026-12-20T23:59:00+09:00",
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55646471",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55648168",
-  "company": "(주)호스트365",
-  "title": "IT인프라 엔지니어(서버,백업,네트워크 등) 채용 공고(신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-22T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55648168",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55656244",
-  "company": "(주)코레이즈홀딩스",
-  "title": "[코레이즈] 서버 인프라 엔지니어(신입) 채용",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-24T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55656244",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55682686",
-  "company": "(주)디노텍",
-  "title": "(주)디노텍 정보보안 솔루션 원격운영 엔지니어 (신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-26T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?view_type=list&rec_idx=55682686",
   "source": "사람인",
   "isNew": false,
   "sample": false
