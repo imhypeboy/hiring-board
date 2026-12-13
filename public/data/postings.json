@@ -9,7 +9,7 @@
   "deadline": null,
   "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/561647",
   "source": "캐치",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -893,6 +893,19 @@
   "deadline": "2026-12-20T23:59:00+09:00",
   "url": "https://www.skshieldusapply.com/ko/o/183114",
   "source": "SK쉴더스 공식 채용페이지",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "toss-aiops-platform-engineer",
+  "company": "토스",
+  "title": "AIOps Platform Engineer",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://toss.im/career/job-detail?job_id=7702581003",
+  "source": "토스 채용페이지",
   "isNew": true,
   "sample": false
  },
