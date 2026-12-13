@@ -1,0 +1,69 @@
+name: Collection fallback at 08:00 KST
+
+on:
+  schedule:
+    - cron: '0 23 * * *' # 08:00 KST the following day
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check conditions without starting collection
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: collection-fallback-0800
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Check today’s data and collector runs
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+
+          const api = (path, args = []) => execFileSync('gh', ['api', path, ...args], {
+            encoding: 'utf8',
+            timeout: 30000,
+          });
+          const repo = process.env.GITHUB_REPOSITORY;
+          const branch = process.env.BASE_BRANCH;
+          const workflow = `repos/${repo}/actions/workflows/alio.yml`;
+          const seoul = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Seoul'});
+          const today = seoul.format(new Date());
+          const contents = `repos/${repo}/contents/public/data/alio-meta.json?ref=${encodeURIComponent(branch)}`;
+          const entry = JSON.parse(api(contents));
+          if (entry.encoding !== 'base64') throw new Error('Unexpected metadata encoding');
+          const data = JSON.parse(Buffer.from(entry.content, 'base64').toString('utf8'));
+          const timestamps = [data.lastRun];
+          const fresh = timestamps.some(value => {
+            if (typeof value !== 'string') return false;
+            const time = Date.parse(value);
+            return Number.isFinite(time) && seoul.format(time) === today;
+          });
+
+          if (fresh) {
+            console.log(`Already refreshed on ${today} KST`);
+          } else {
+            const {workflow_runs: runs} = JSON.parse(api(`${workflow}/runs?per_page=50&branch=${encodeURIComponent(branch)}`));
+            if (runs.some(run => run.status !== 'completed')) {
+              console.log('A collection run is already active or waiting');
+            } else if (process.env.DRY_RUN === 'true') {
+              console.log('Dry run: would dispatch collection');
+            } else {
+              api(`${workflow}/dispatches`, ['--method', 'POST', '-f', `ref=${branch}`]);
+              console.log(`Dispatched collection for ${today} KST`);
+            }
+          }
+          NODE
