@@ -1,5 +1,57 @@
 [
  {
+  "id": "lotte-22001982",
+  "company": "롯데이노베이트",
+  "title": "2026년 12월 롯데이노베이트 신입사원 채용 일반전형",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-14T18:00:00+09:00",
+  "url": "https://recruit.lotte.co.kr/apply/announcement/detail/22001982",
+  "source": "롯데그룹 채용",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50357843",
+  "company": "㈜아이웍스",
+  "title": "[(주)아이웍스 서울] IT 인프라 시스템 엔지니어 신입 및 경력 채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-31T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50357843",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "linkareer-369979",
+  "company": "미쓰이스미토모해상화재보험",
+  "title": "IT팀 채용연계형 인턴사원 채용",
+  "kind": "채용연계형 인턴",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-31T23:59:00+09:00",
+  "url": "https://linkareer.com/activity/369979",
+  "source": "링커리어",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50430889",
+  "company": "디쎈",
+  "title": "[신입] 서버 및 스토리지 기술 지원 엔지니어",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-10T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50430889",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "catch-582539",
   "company": "삼일회계법인(PwC)",
   "title": "AX Node Backend Engineer (AI-Native Application & Platform)",
@@ -47,32 +99,6 @@
   "fit": "높음",
   "deadline": "2026-10-01T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49965782",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50044080",
-  "company": "에이앤유디자인그룹건축사사무소㈜",
-  "title": "[ANU] IT 인프라 및 ERP 개발·운영 담당자 채용",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-11-22T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50044080",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50044317",
-  "company": "제이이노텍",
-  "title": "CIM SW engineer 신입/경력(서울/천안)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-11-22T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50044317",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -182,19 +208,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50220033",
-  "company": "㈜클라우드시스템즈",
-  "title": "신입 VMware 인프라 가상화엔지니어 채용",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-11-21T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220033",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50230631",
   "company": "아울시스템즈",
   "title": "(주)아울시스템즈 기술지원팀 SE 신입 및 경력직 모집 공고",
@@ -205,19 +218,6 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50230631",
   "source": "잡코리아",
   "isNew": true,
-  "sample": false
- },
- {
-  "id": "jobkorea-50232471",
-  "company": "㈜집현전소프트",
-  "title": "2026년 공공사업 신입 SW 개발자 모집 공고",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-11-22T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50232471",
-  "source": "잡코리아",
-  "isNew": false,
   "sample": false
  },
  {
