@@ -1,96 +1,51 @@
-import { WD, fmtToday } from '../lib/date';
+import { dayNum, WD, fmtToday } from '../lib/date';
 import { headline, type RailDay } from '../lib/rail';
 import { SOON } from '../lib/stages';
+import type { LoadState } from '../hooks/useBoardData';
 
-const MAX_BARS = 6;
-
-function Headline({ days, ready }: { days: RailDay[]; ready: boolean }) {
-  if (!ready) return <>마감 일정을 불러오고 있어요</>;
+export function Hero({ now, days, state, onSoon }: {
+  now: Date; days: RailDay[]; state: LoadState; onSoon: () => void;
+}) {
   const h = headline(days);
-  if (h.kind === 'soon')
-    return (
-      <>
-        3일 안에 <em className="num">{h.n}건</em>이 마감돼요
-      </>
-    );
-  if (h.kind === 'week')
-    return (
-      <>
-        이번 주 마감 <em className="num">{h.n}건</em>, 급한 건 없어요
-      </>
-    );
-  return <>2주 안에 잡힌 마감이 없어요</>;
-}
-
-/** 첫 화면의 답: 오늘 날짜와 "3일 안에 N건". 패널로 감싸지 않고 페이지 위에 바로 둬요 */
-export function Hero({ now, days, ready, highFit }: { now: Date; days: RailDay[]; ready: boolean; highFit: number | null }) {
+  const end = days[SOON]!.date;
   return (
     <section className="hero" aria-labelledby="heroLine">
-      <p className="hero-date">
-        2026 하반기 신입 공채 · <span className="num">{fmtToday(now)}</span>
-      </p>
+      <p className="hero-date">신입 · IT 채용공고　{fmtToday(now)}</p>
       <h2 className="hero-line" id="heroLine">
-        <Headline days={days} ready={ready} />
+        {state === 'error' ? '마감 일정을 확인할 수 없어요'
+          : state === 'loading' ? '마감 일정을 불러오고 있어요'
+          : h.kind === 'none' ? '2주 안에 잡힌 마감이 없어요'
+          : <>{h.kind === 'soon' ? `${end.m}월 ${end.d}일까지` : h.kind === 'week' ? '7일 안에' : '2주 안에'} <em className="num">{h.n}건</em>이 마감돼요</>}
       </h2>
-      {highFit !== null && <p className="hero-sub">적합도 높은 공고 {highFit}건을 마감 순으로 모았어요</p>}
+      {state === 'ready' && h.kind === 'soon' && (
+        <div className="hero-sub">
+          <span>오늘 {days[0]!.post}건 · 내일 {days[1]!.post}건</span>
+          <button type="button" onClick={onSoon}>임박 {h.n}건 모두 보기</button>
+        </div>
+      )}
     </section>
   );
 }
 
-/** 앞으로 14일 마감 흐름. 3일 안은 진하게, 그 뒤는 옅게 (색 대신 진하기로 구분) */
-export function DeadlineRail({ days }: { days: RailDay[] }) {
-  const hasApps = days.some((d) => d.app > 0);
+export function DeadlineRail({days, now, onDay}: {
+  days: RailDay[]; now: Date; onDay: (day: number) => void;
+}) {
   return (
-    <section className="section" aria-labelledby="railTitle">
+    <section className="tile rail-tile" aria-labelledby="railTitle">
       <div className="section-head">
-        <h2 id="railTitle">2주 마감 흐름</h2>
+        <h2 id="railTitle">2주 마감 일정</h2>
+        <span className="section-meta">날짜별 공고 보기</span>
       </div>
-      <div className="tile rail-tile">
-        <div className="rail-wrap">
-          <div className="rail" role="list" aria-label="앞으로 14일의 마감과 일정">
-            {days.map((c) => {
-              const { i, date: p } = c;
-              const n = c.post + c.app;
-              const hot = i <= SOON;
-              const label = `${p.m}월 ${p.d}일 ${WD[p.w]}요일${i === 0 ? ' 오늘' : ''}, 공고 마감 ${c.post}건, 내 일정 ${c.app}건`;
-              return (
-                <div
-                  key={i}
-                  className={`rday${i === 0 ? ' today' : ''}${p.w === 0 || p.w === 6 ? ' wk' : ''}`}
-                  role="listitem"
-                  aria-label={label}
-                >
-                  <span className="dw">{i === 0 ? '오늘' : WD[p.w]}</span>
-                  <span className="dn num">{p.d}</span>
-                  <span className="bars" aria-hidden="true">
-                    {Array.from({ length: Math.min(n, MAX_BARS) }, (_, k) => (
-                      <i key={k} className={k < c.app ? 'a' : hot ? 'h' : ''} />
-                    ))}
-                    {n > MAX_BARS && <i className="more" />}
-                  </span>
-                  <span className={`dc num${n ? '' : ' zero'}`} aria-hidden="true">
-                    {n || '·'}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div className="legend" aria-hidden="true">
-          <span>
-            <i className="h" />
-            3일 안 마감
-          </span>
-          <span>
-            <i />
-            그 뒤 마감
-          </span>
-          {hasApps && (
-            <span>
-              <i className="a" />내 지원 일정
-            </span>
-          )}
-        </div>
+      <div className="rail">
+        {days.map(({i, date, post}) => (
+          <button key={i} className={`rday${i === 0 ? ' today' : ''}`} type="button"
+            aria-label={`${date.m}월 ${date.d}일 ${WD[date.w]}요일 마감 ${post}건`}
+            disabled={!post} onClick={() => onDay(dayNum(now) + i)}>
+            <span className="dw">{i === 0 ? '오늘' : WD[date.w]}</span>
+            <span className="dn num">{date.d}</span>
+            <span className="dc num">{post || '–'}</span>
+          </button>
+        ))}
       </div>
     </section>
   );

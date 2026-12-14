@@ -175,7 +175,7 @@ npm run build      # dist/
 - `useReadSet`: 알림 읽음 상태 `localStorage['board-read']` (최근 400개)
 
 ### 5.3 `components/`
-- `Header`(텍스트 로고 + `ThemeToggle` + 알림 버튼, 상단 고정), `SeasonPanel`(`Hero` 헤드라인, `DeadlineRail` 2주 마감 흐름), `AgendaList`(급한 마감 벤토: 오늘 큰 카드 + 다음 날 작은 카드), `PostFeed`(`SearchBox`·`FilterChips`·`PostCard` 3열 격자), `NotificationSheet`
+- `Header`(테마와 알림), `PostFeed`(검색, 복합 필터, 브라우저별 저장), `SeasonPanel`(마감 요약과 2주 날짜 버튼), `AgendaList`(가장 가까운 마감 3건), `NotificationSheet`
 - `Sheet`: 바텀시트 모달 공통 — 포커스 트랩, ESC·바깥 클릭 닫기, 배경 스크롤 잠금, 닫힐 때 포커스 복귀
 - `Toast`: `ToastProvider` + `useToast()`
 
@@ -197,7 +197,7 @@ npm run build      # dist/
   - `<html data-theme>`가 항상 붙으므로 실제로는 `prefers-color-scheme`보다 시간대 규칙이 우선함
 - **폰트**: Pretendard(본문·숫자). 숫자는 `.num` 클래스로 `tabular-nums`
 - **강조 원칙** (ADR 0002): 강조는 더하지 않고 주변을 덜어서 만든다. 흰 페이지 + 회색 타일(`--surface`), 테두리·그림자 없음, 섹션은 카드로 감싸지 않고 큰 제목만. 글자는 무채색 3단계(`--ink`/`--sub`/`--muted`) + 임박 색 `--hot` 하나. 진한 면(`--feature`)은 "오늘 마감" 카드 하나에만
-  - 예외 하나: 새 공고 알약만 포트폴리오와 같은 브랜드 색 `--brand`(#f16b46)를 **유리(반투명 + 배경 흐림)**로 씀. 꽉 찬 주황 면은 임박(`--hot`)과 헷갈리므로 쓰지 않음
+  - 신규 건수는 검색창 옆에 표시하고 본문을 덮지 않음. 검색 조건은 `lib/explore.ts`에서 해시로 직렬화하고, 저장한 공고 ID는 `board.saved.v1`에만 둠
 - **클래스 이름**: 전역 CSS라 범위가 겹칠 수 있음. 새 클래스는 컴포넌트 접두사를 붙일 것 (예: `.pcard-*`, `.bento-*`, `.feed-more`)
 - **반응형**: 기본 모바일 1열, `min-width:1024px`에서 2열. 좌우 여백 16px, 가로 스크롤 없음
 - **접근성**: 버튼은 `<button>`, 링크는 `<a>`. 아이콘 버튼은 `aria-label`. 모달은 `role="dialog" aria-modal="true"`. 터치 영역 최소 40px. `prefers-reduced-motion` 존중

@@ -1,11 +1,17 @@
-import { useMemo, useState } from 'react';
+import { Hero, DeadlineRail } from "./SeasonPanel";
+import { AgendaList } from "./AgendaList";
+import { useToast } from "./Toast";
+import type { RailDay } from "../lib/rail";
+import type { AgendaSplit } from "../lib/agenda";
+import { explore, facets, initial, parseSearch, searchHash, scopes, type Search } from "../lib/explore";
+import { useMemo, useState, useEffect, useRef } from 'react';
 import type { LoadState } from '../hooks/useBoardData';
 import type { Application, Posting } from '../types';
-import { dday, fmtDate } from '../lib/date';
+import { dday, fmtDate, DAY_MS } from '../lib/date';
 import { sourceNotices, sourceStamp, type SourceLoad } from '../lib/sources';
-import { POST_FILTERS, PAGE, alreadyApplied, selectPosts, type PostFilter } from '../lib/posts';
+import { POST_FILTERS, PAGE, alreadyApplied, summarizeFresh } from '../lib/posts';
 import { EXTERNAL, safeUrl } from '../lib/safe';
-import { ArrowIcon, SearchIcon } from './Icons';
+import { SearchIcon } from './Icons';
 
 interface Props {
   posts: Posting[];
@@ -14,9 +20,8 @@ interface Props {
   state: LoadState;
   onReload: () => void;
   now: Date;
-  /** 필터는 Board가 가져요. 새 공고 카드에서 "새로 들어온" 필터로 바꿀 수 있게 */
-  filter: PostFilter;
-  onFilterChange: (f: PostFilter) => void;
+  days: RailDay[];
+  split: AgendaSplit;
 }
 
 function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
@@ -36,140 +41,139 @@ function SearchBox({ value, onChange }: { value: string; onChange: (v: string) =
   );
 }
 
-function FilterChips({ value, onChange }: { value: PostFilter; onChange: (v: PostFilter) => void }) {
-  return (
-    <div className="filters" role="group" aria-label="공고 필터">
-      {POST_FILTERS.map((f) => (
-        <button
-          key={f.key}
-          className="fchip"
-          type="button"
-          aria-pressed={value === f.key}
-          onClick={() => onChange(f.key)}
-        >
-          {f.label}
-        </button>
-      ))}
-    </div>
-  );
-}
+const storageKey = 'board.saved.v1';
+const labels = Object.fromEntries(POST_FILTERS.map(f => [f.key, f.label]));
 
-/** 공고 카드. 카드 전체가 원문 링크라서 작은 버튼을 찾을 필요가 없어요 */
-function PostCard({ p, apps, now }: { p: Posting; apps: Application[]; now: Date }) {
+function PostCard({p, apps, now, saved, toggle}: {
+  p: Posting; apps: Application[]; now: Date; saved: boolean; toggle: () => void;
+}) {
   const dd = dday(p.deadline, now);
   const url = p.sample ? null : safeUrl(p.url);
-  const already = alreadyApplied(p, apps);
-  // 색은 하루 안에 마감되는 공고에만
-  const urgent = !!dd && dd.diff <= 1;
-  const meta = [p.source, p.kind, p.career, p.fit && `적합도 ${p.fit}`].filter(Boolean).join(' · ');
-  const body = (
-    <>
-      <span className="pcard-meta">
-        {p.isNew && <b className="pcard-new">신규 </b>}
-        {meta}
+  const meta = [p.source, p.kind, p.career].filter(Boolean).join(' · ');
+  const body = <>
+    <span className="pcard-co">{p.company}</span>
+    <span className="pcard-title">{p.title}</span>
+    <span className="pcard-meta">
+      {p.isNew && <b className="pcard-new">신규 · </b>}{meta}
+      {alreadyApplied(p, apps) && <span className="pcard-applied"> · 이미 지원한 회사</span>}
+    </span>
+    <span className="pcard-foot">
+      <span className="pcard-dd num">
+        <b className={dd && dd.diff <= 1 ? 'hot' : ''}>{dd?.diff === 0 ? '오늘 마감' : dd?.txt ?? '상시'}</b>
+        {dd && <span>{fmtDate(p.deadline)}</span>}
       </span>
-      <span className="pcard-title">{p.title}</span>
-      <span className="pcard-co">
-        {p.company}
-        {already && <span className="pcard-applied"> · 이미 지원한 회사</span>}
-      </span>
-      <span className="pcard-foot">
-        <span className="pcard-dd num">
-          <b className={urgent ? 'hot' : ''}>{dd ? dd.txt : '상시'}</b>
-          {p.deadline && <span>{fmtDate(p.deadline)}</span>}
-        </span>
-        {url && (
-          <span className="pcard-open">
-            원문 보기
-            <ArrowIcon />
-          </span>
-        )}
-      </span>
-    </>
-  );
-  return url ? (
-    <a className="pcard" href={url} {...EXTERNAL} aria-label={`${p.company} ${p.title}, ${dd ? dd.txt : '상시채용'}, 원문 보기 (새 창)`}>
-      {body}
-    </a>
-  ) : (
-    <div className="pcard">{body}</div>
+      {url && <span className="pcard-open">원문 보기</span>}
+    </span>
+  </>;
+  return (
+    <article className="posting">
+      {url ? <a className="pcard" href={url} {...EXTERNAL}>{body}</a> : <div className="pcard">{body}</div>}
+      <button type="button" className="bookmark" aria-label={p.company + ' ' + p.title + ' 저장'} aria-pressed={saved} onClick={toggle}>
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+          <path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4z" />
+        </svg>
+      </button>
+    </article>
   );
 }
 
-export function PostFeed({ posts, apps, sources, state, now, filter, onFilterChange, onReload }: Props) {
-  const [query, setQuery] = useState('');
+export function PostFeed({ posts, apps, sources, state, now, days, split, onReload }: Props) {
+  const [search, setSearch] = useState(initial);
+  const [saved, setSaved] = useState(new Set<string>());
+  const [expanded, setExpanded] = useState(false);
   const [showAll, setShowAll] = useState(false);
-
-  const list = useMemo(() => selectPosts(posts, filter, query, now), [posts, filter, query, now]);
+  const tools = useRef<HTMLDivElement>(null);
+  const toast = useToast();
+  useEffect(() => {
+    const read = () => {
+      setSearch(parseSearch(location.hash));
+      setShowAll(false);
+      setExpanded(false);
+    };
+    read();
+    window.addEventListener('hashchange', read);
+    try {
+      const ids: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+      if (Array.isArray(ids)) setSaved(new Set(ids.filter(id => typeof id === 'string')));
+    } catch { /* 저장소가 차단돼도 검색할 수 있어요 */ }
+    return () => window.removeEventListener('hashchange', read);
+  }, []);
+  function toggle(id: string) {
+    const next = new Set(saved);
+    if (!next.delete(id)) next.add(id);
+    setSaved(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...next]));
+      toast(next.has(id) ? '이 브라우저에 저장했어요' : '저장을 해제했어요');
+    } catch { toast('저장소가 차단돼 이 화면에서만 유지돼요'); }
+  }
+  function update(next: Search, jump = false) {
+    setSearch(next);
+    setShowAll(false);
+    const hash = searchHash(next);
+    try {
+      history.replaceState(history.state, '', location.pathname + location.search + (hash ? '#' + hash : ''));
+    } catch { /* 브라우저의 주소 변경 횟수 제한 */ }
+    if (jump) {
+      setExpanded(false);
+      tools.current?.focus({ preventScroll: true });
+      tools.current?.scrollIntoView({block: 'start'});
+    }
+  }
+  const { q, filters, day, scope } = search;
+  const list = useMemo(() => explore(posts, search, saved, now), [posts, search, saved, now]);
   const shown = showAll ? list : list.slice(0, PAGE);
-  const filtered = filter !== 'all' || query.trim() !== '';
-  const notices = useMemo(() => sourceNotices(sources, now), [sources, now]);
-
-  let body;
-  if (state === 'loading') body = <div className="empty">불러오는 중…</div>;
-  else if (state === 'error')
-    body = (
-      <div className="empty">
-        공고를 불러오지 못했어요.{' '}
-        <button className="feed-retry" type="button" onClick={onReload}>
-          다시 시도
+  const filtered = scope !== 'all' || !!q.trim() || !!filters.length || day !== null;
+  const notices = sourceNotices(sources, now);
+  const onDay = (day: number) => update({...initial, day}, true);
+  const names = {all: '전체', fresh: '신규 ' + summarizeFresh(posts, now).count, soon: '마감 임박', saved: '저장'};
+  if (state !== 'ready') return <>
+    <Hero now={now} days={days} state={state} onSoon={() => {}} />
+    {state === 'error' && <div className="feed-notice" role="alert">공고를 불러오지 못했어요.
+      <button type="button" className="feed-retry" onClick={onReload}>다시 시도</button>
+    </div>}
+  </>;
+  return <>
+    <Hero now={now} days={days} state={state} onSoon={() => update({...initial, scope:'soon'}, true)} />
+    {notices.length > 0 && <div className="feed-notice" role="status">
+      {notices.map(n => <p key={n}>{n}</p>)}
+      {sources.some(s => !s.ok) && <button type="button" className="feed-retry" onClick={onReload}>다시 시도</button>}
+    </div>}
+    <div className="feed-tools" ref={tools} tabIndex={-1}>
+      <SearchBox value={q} onChange={q => update({...search,q})} />
+      <div className="filters" role="group" aria-label="공고 보기">
+        {scopes.map(s => <button type="button" className="fchip" key={s} aria-pressed={scope === s && day === null}
+          onClick={() => {setExpanded(false); update({...initial, scope:s});}}>{names[s]}</button>)}
+        <button type="button" className="fchip options" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          필터{filters.length ? ' ' + filters.length : ''}
         </button>
       </div>
-    );
-  else if (!list.length) body = <div className="empty">{filtered ? '조건에 맞는 공고가 없어요' : '마감 전인 공고가 없어요'}</div>;
-  else
-    body = (
-      <>
-        <div className="pgrid">
-          {shown.map((p) => (
-            <PostCard key={p.id} p={p} apps={apps} now={now} />
-          ))}
-        </div>
-        {list.length > PAGE && (
-          <button className="feed-more" type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
-            {showAll ? '접기' : `${list.length - PAGE}건 더 보기`}
-          </button>
-        )}
-      </>
-    );
-
-  return (
+      {(expanded || filters.length > 0 || day !== null) && <div className="filters facets" role="group" aria-label="상세 조건">
+        {day !== null && <button className="fchip" type="button" aria-pressed="true" onClick={() => update({...search, day:null})}>{fmtDate(new Date(day * DAY_MS), false)} 마감 ×</button>}
+        {facets.map(f => {
+          const active = filters.includes(f);
+          return (expanded || active) && <button className="fchip" type="button" key={f} aria-pressed={active}
+            onClick={() => update({...search,filters:active ? filters.filter(v => v !== f) : [...filters,f]})}>{labels[f]}</button>;
+        })}
+      </div>}
+    </div>
+    {!filtered && <div className="dashboard">
+      <AgendaList split={split} now={now} onDay={onDay}/>
+      <DeadlineRail days={days} now={now} onDay={onDay}/>
+    </div>}
     <section className="section" aria-labelledby="poTitle">
       <div className="section-head">
-        <h2 id="poTitle">채용공고</h2>
-        <span className="section-meta">
-          {[sourceStamp(sources), '마감 빠른 순'].filter(Boolean).join(' · ')}
-        </span>
+        <h2 id="poTitle" aria-live="polite">{filtered ? '검색 결과' : '채용공고'} {list.length}건</h2>
+        {filtered && <button type="button" className="feed-retry" onClick={() => {setExpanded(false); update(initial);}}>조건 초기화</button>}
+        <span className="section-meta">{[sourceStamp(sources), '마감 빠른 순'].filter(Boolean).join(' · ')}</span>
       </div>
-      {state === 'ready' && notices.length > 0 && (
-        <div className="feed-notice" role="status">
-          {notices.map((n) => (
-            <p key={n}>{n}</p>
-          ))}
-          {sources.some((s) => !s.ok) && (
-            <button className="feed-retry" type="button" onClick={onReload}>
-              다시 시도
-            </button>
-          )}
-        </div>
-      )}
-      <div className="feed-tools">
-        <SearchBox
-          value={query}
-          onChange={(v) => {
-            setQuery(v);
-            setShowAll(false);
-          }}
-        />
-        <FilterChips
-          value={filter}
-          onChange={(f) => {
-            onFilterChange(f);
-            setShowAll(false);
-          }}
-        />
+      {!list.length && <div className="empty">{scope === 'saved' && saved.size === 0 ? '공고의 북마크를 누르면 이 브라우저에 저장돼요' : filtered ? '조건에 맞는 공고가 없어요' : '마감 전인 공고가 없어요'}</div>}
+      <div className="pgrid">
+        {shown.map(p => <PostCard key={p.id} p={p} apps={apps} now={now} saved={saved.has(p.id)} toggle={() => toggle(p.id)}/>)}
       </div>
-      {body}
+      {list.length > PAGE && <button className="feed-more" type="button" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>
+        {showAll ? '접기' : list.length - PAGE + '건 더 보기'}
+      </button>}
     </section>
-  );
+  </>;
 }

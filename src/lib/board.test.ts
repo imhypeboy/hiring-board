@@ -1,3 +1,5 @@
+import { explore, initial, parseSearch, searchHash } from "./explore";
+import { dayNum } from "./date";
 import { describe, expect, it } from 'vitest';
 import type { Application, Posting } from '../types';
 import { agendaItems, groupByDay, splitAgenda } from './agenda';
@@ -130,5 +132,34 @@ describe('알림', () => {
   it('하루 남으면 ID가 바뀌어 다시 안 읽음이 돼요', () => {
     const later = new Date('2026-11-01T10:00:00+09:00');
     expect(buildNotifs([], posts, later)[0]).toMatchObject({ id: 'post:a:d1', cls: 'n-red' });
+  });
+});
+
+describe('마감 탐색', () => {
+  it('마감 시각이 되면 목록과 일정에서 동시에 빠진다', () => {
+    const data = [post({deadline: now.toISOString()})];
+    expect(explore(data, initial, new Set(), now)).toHaveLength(0);
+    expect(buildRail([], data, now)[0]?.post).toBe(0);
+  });
+  it('두 번째 주에만 마감이 있어도 헤드라인에 표시한다', () => {
+    const data = [post({deadline:'2026-11-07T00:00:00+09:00'})];
+    expect(headline(buildRail([], data, now))).toEqual({kind:'fortnight', n:1});
+  });
+  it('선택한 날짜와 임박 건수가 일정과 일치한다', () => {
+    const days = buildRail([], posts, now);
+    expect(explore(posts, {...initial, day:dayNum(now)+2}, new Set(), now)).toHaveLength(days[2]!.post);
+    expect(explore(posts, {...initial, scope:'soon'}, new Set(), now)).toHaveLength(2);
+  });
+  it('저장한 공고 중 마감 전인 것만 찾는다', () => {
+    expect(explore(posts, {...initial, scope:'saved'}, new Set(['b','d']), now).map(p => p.id)).toEqual(['b']);
+  });
+  it('신규와 상세 조건을 조합한다', () => {
+    const extra = post({source:'알리오', kind:'인턴', isNew:true});
+    expect(explore([...posts,extra], {...initial, scope:'fresh', filters:['public','intern']}, new Set(), now)).toEqual([extra]);
+  });
+  it('한글 검색어와 조건을 주소에서 복원한다', () => {
+    const value = {...initial, q:'서울 & IT', day:dayNum(now)};
+    expect(parseSearch('#'+searchHash(value))).toEqual(value);
+    expect(parseSearch('#day=NaN&filter=wrong&view=abc')).toEqual(initial);
   });
 });

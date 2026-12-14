@@ -6,7 +6,7 @@ export type PostFilter = 'all' | 'fresh' | 'high' | 'new' | 'intern' | 'public';
 export const POST_FILTERS: { key: PostFilter; label: string }[] = [
   { key: 'all', label: '전체' },
   { key: 'fresh', label: '새로 들어온' },
-  { key: 'high', label: '적합도 높음' },
+  { key: 'high', label: '개발·IT' },
   { key: 'new', label: '신입' },
   { key: 'intern', label: '인턴' },
   { key: 'public', label: '공공기관' },
@@ -53,7 +53,7 @@ export function alreadyApplied(p: Posting, apps: Application[]): boolean {
   });
 }
 
-/** 플로팅 카드용 요약: 마감 전인 새 공고 수와 그중 적합도 높은 수 */
+/** 신규 필터용 요약: 마감 전인 새 공고 수와 그중 적합도 높은 수 */
 export function summarizeFresh(posts: Posting[], now: Date): { count: number; highFit: number } {
   const fresh = posts.filter((p) => p.isNew && isLive(p, now));
   return { count: fresh.length, highFit: fresh.filter((p) => p.fit === '높음').length };
