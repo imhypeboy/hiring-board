@@ -45,7 +45,7 @@
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-16T00:00:00+09:00",
+  "deadline": "2026-12-15T09:00:00+09:00",
   "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/585268",
   "source": "캐치",
   "isNew": false,
@@ -104,6 +104,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50192916",
+  "company": "넥슨코리아",
+  "title": "[AI본부] 웹 프론트엔드 엔지니어 (인턴)",
+  "kind": "인턴",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50192916",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50220573",
   "company": "㈜사이버다임",
   "title": "DCS개발/운영지원본부 (신입/경력) 개발자 모집",
@@ -114,6 +127,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220573",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50299551",
+  "company": "넛지헬스케어㈜",
+  "title": "[킬로] 프론트엔드개발 산업기능요원 모집",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": "2027-01-02T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50299551",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -182,6 +208,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50369864",
+  "company": "㈜아이티네이드",
+  "title": "프론트엔드 / 백엔드, Java·JSP, Ajax 外 (신입 채용)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-16T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50369864",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50373927",
   "company": "㈜뉴로코어",
   "title": "[뉴로코어] Solution Operations Engineer(운영)",
@@ -201,7 +240,7 @@
   "kind": "정규직",
   "career": "신입·경력",
   "fit": "높음",
-  "deadline": "2026-12-14T23:59:00+09:00",
+  "deadline": "2026-12-17T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50379019",
   "source": "잡코리아",
   "isNew": false,
@@ -257,19 +296,6 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50424860",
   "source": "잡코리아",
   "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50430889",
-  "company": "디쎈",
-  "title": "[신입] 서버 및 스토리지 기술 지원 엔지니어",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2027-01-10T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50430889",
-  "source": "잡코리아",
-  "isNew": true,
   "sample": false
  },
  {
@@ -351,6 +377,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50469675",
+  "company": "㈜웅진",
+  "title": "[신입] 2027년 상반기 채용연계형 인턴(Cloud Architect)",
+  "kind": "채용연계형 인턴",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-15T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50469675",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50473711",
   "company": "㈜메타코어글로벌",
   "title": "SI/SM 프로젝트 신입/경력 JAVA 개발자 채용 공고",
@@ -400,6 +439,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50487974",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50488035",
+  "company": "㈜진인프라",
+  "title": "클라우드 엔지니어 신입 및 경력 직원 채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-07T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50488035",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -595,19 +647,6 @@
   "url": "https://kakaobank.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274032",
   "source": "카카오뱅크 공식 채용 사이트",
   "isNew": false,
-  "sample": false
- },
- {
-  "id": "linkareer-369979",
-  "company": "미쓰이스미토모해상화재보험",
-  "title": "IT팀 채용연계형 인턴사원 채용",
-  "kind": "채용연계형 인턴",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-31T23:59:00+09:00",
-  "url": "https://linkareer.com/activity/369979",
-  "source": "링커리어",
-  "isNew": true,
   "sample": false
  },
  {
