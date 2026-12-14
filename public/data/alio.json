@@ -63,5 +63,18 @@
   "source": "알리오",
   "isNew": false,
   "sample": false
+ },
+ {
+  "id": "alio-308017",
+  "company": "재단법인 한국장기조직기증원",
+  "title": "(재)한국장기조직기증원 2026년 제5차 공개채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-28T23:59:00+09:00",
+  "url": "https://koda1458.recruiter.co.kr",
+  "source": "알리오",
+  "isNew": true,
+  "sample": false
  }
 ]
