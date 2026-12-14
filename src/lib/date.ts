@@ -54,7 +54,7 @@ export function dday(iso: string | Date | null | undefined, now: Date = new Date
   const d = toDate(iso);
   if (!d) return null;
   const diff = dayNum(d) - dayNum(now);
-  const past = d < now;
+  const past = d <= now;
   const cls: DdayClass = past ? 'past' : diff <= 3 ? 'hot' : diff <= 7 ? 'near' : 'far';
   const txt = past ? (diff === 0 ? '오늘 마감됨' : 'D+' + -diff) : diff === 0 ? 'D-DAY' : 'D-' + diff;
   return { diff, past, cls, txt };

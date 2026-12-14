@@ -35,14 +35,15 @@ export function buildRail(apps: Application[], posts: Posting[], now: Date): Rai
   return days;
 }
 
-export type Headline = { kind: 'soon'; n: number } | { kind: 'week'; n: number } | { kind: 'none' };
+export type Headline = { kind: 'soon'; n: number } | { kind: 'week'; n: number } | { kind: 'fortnight'; n: number } | { kind: 'none' };
 
-/** 시즌 패널 헤드라인: 3일 안 → 이번 주 → 없음 순 */
+/** 시즌 패널 헤드라인: 3일 안 → 7일 → 14일 → 없음 순 */
 export function headline(days: RailDay[]): Headline {
   const sum = (to: number) => days.slice(0, to).reduce((s, c) => s + c.post + c.app, 0);
   const soon = sum(SOON + 1);
   if (soon) return { kind: 'soon', n: soon };
   const wk = sum(7);
   if (wk) return { kind: 'week', n: wk };
-  return { kind: 'none' };
+  const total = sum(RAIL_DAYS);
+  return total ? { kind: 'fortnight', n: total } : { kind: 'none' };
 }

@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { evBadge, groupByDay, type AgendaGroup, type AgendaItem, type AgendaSplit, type AppItem } from '../lib/agenda';
-import { fmtDate, kp, pad } from '../lib/date';
+import { evBadge, groupByDay, type AgendaItem, type AgendaSplit, type AppItem } from '../lib/agenda';
+import { dayNum, fmtDate, kp, pad } from '../lib/date';
 import { EXTERNAL, safeUrl } from '../lib/safe';
 import { EV } from '../lib/stages';
 
 interface Props {
   split: AgendaSplit;
-  ready: boolean;
+  onDay: (day: number) => void;
   now: Date;
 }
 
@@ -75,23 +75,19 @@ function ItemShell({ url, className, children }: { url: string | null; className
   );
 }
 
-const MAIN_ROWS = 5;
-const SIDE_CARDS = 3;
-
-/** 가장 급한 날 = 큰 진한 카드. 진한 면은 페이지에서 이 카드 하나에만 써요 */
-function MainCard({ group }: { group: AgendaGroup }) {
-  const [all, setAll] = useState(false);
-  const rows = all ? group.items : group.items.slice(0, MAIN_ROWS);
-  const rest = group.items.length - MAIN_ROWS;
+export function AgendaList({ split, onDay, now }: Props) {
+  const [first] = groupByDay(split.list.filter(x => x.kind === "post"), now);
+  if (!first) return split.feature ? <FeatureCard x={split.feature} now={now} /> : null;
+  const date = dayNum(first.items[0]!.when);
   return (
-    <div className="bento-main">
-      <p className="bento-label">{group.label} 마감</p>
-      <p className="bento-count num">
-        {group.items.length}
-        <small>건</small>
-      </p>
+    <section className="bento-main" aria-labelledby="agTitle">
+      {split.feature && <FeatureCard x={split.feature} now={now} />}
+      <div className="section-head">
+        <h2 id="agTitle">{first.label} 마감 <span className="bento-label">{first.items.length}건</span></h2>
+        <button type="button" className="bento-more" onClick={() => onDay(date)}>모두 보기</button>
+      </div>
       <ul className="bento-list">
-        {rows.map((x) => {
+        {first.items.slice(0, 3).map(x => {
           const d = describe(x);
           return (
             <li key={itemKey(x)}>
@@ -104,56 +100,6 @@ function MainCard({ group }: { group: AgendaGroup }) {
           );
         })}
       </ul>
-      {rest > 0 && (
-        <button className="bento-more" type="button" onClick={() => setAll((v) => !v)} aria-expanded={all}>
-          {all ? '접기' : `${rest}건 더 보기`}
-        </button>
-      )}
-    </div>
-  );
-}
-
-/** 그다음 날들 = 작은 회색 카드 */
-function SideCard({ x, label }: { x: AgendaItem; label: string }) {
-  const d = describe(x);
-  return (
-    <ItemShell url={d.url} className="bento-card">
-      <span className="bc-label">{label} 마감</span>
-      <span className="bc-title">{d.title}</span>
-      <span className="bc-meta num">
-        {d.company} · {timeOf(x.when)}
-      </span>
-    </ItemShell>
-  );
-}
-
-export function AgendaList({ split, ready, now }: Props) {
-  const { feature, list } = split;
-  const groups = groupByDay(list, now);
-  const [first, ...others] = groups;
-  const side = others.flatMap((g) => g.items.map((x) => ({ x, label: g.label }))).slice(0, SIDE_CARDS);
-  return (
-    <section className="section" aria-labelledby="agTitle">
-      <div className="section-head">
-        <h2 id="agTitle">급한 마감</h2>
-      </div>
-      {feature && <FeatureCard x={feature} now={now} />}
-      {!ready ? (
-        <div className="empty">불러오는 중…</div>
-      ) : first ? (
-        <div className={`bento${side.length ? '' : ' solo'}`}>
-          <MainCard group={first} />
-          {side.length > 0 && (
-            <div className="bento-side">
-              {side.map(({ x, label }) => (
-                <SideCard key={itemKey(x)} x={x} label={label} />
-              ))}
-            </div>
-          )}
-        </div>
-      ) : (
-        !feature && <p className="empty">다가오는 마감이 없어요.</p>
-      )}
     </section>
   );
 }
