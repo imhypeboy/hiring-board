@@ -235,3 +235,16 @@ a.pcard:hover .pcard-open{color:var(--ink)}
   .hero-sub button{font-size:13px;padding:0 8px}
   .dashboard h2{font-size:18px}
 }
+
+/* 조건 검색: 운영 피드 아래에 열리는 보드 입력 패널 */
+.criteria-panel { display:grid; gap:var(--s3); min-width:0; padding:var(--s4); margin-top:var(--s2); background:var(--surface); border-radius:var(--r-md); }
+.criteria-panel > p, .criteria-pending > p { color:var(--sub); font-size:14px; }
+.criteria-form { display:grid; gap:var(--s1); }
+.criteria-input-row { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:var(--s2); }
+.criteria-input-row input, .criteria-selects select { min-width:0; width:100%; min-height:44px; border:1px solid var(--muted); border-radius:var(--r-sm); padding:0 10px; background:var(--bg); }
+.criteria-input-row button { padding-inline:12px; white-space:nowrap; }
+.criteria-selects { display:grid; gap:var(--s2); grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
+.criteria-selects label, .criteria-form > label { display:grid; gap:var(--s1); min-width:0; font-size:14px; font-weight:600; }
+.criteria-chips { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s2); font-size:14px; }
+.criteria-panel .btn.secondary { background:var(--bg); justify-self:start; }
+.criteria-pending { padding:var(--s3); background:var(--warn-soft); border-radius:var(--r-sm); display:grid; gap:var(--s2); }

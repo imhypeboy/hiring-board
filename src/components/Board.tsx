@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Header } from './Header';
 import { NotificationSheet } from './NotificationSheet';
@@ -56,11 +55,6 @@ function App() {
         onToggleTheme={toggle}
       />
       <main className="wrap">
-        <nav aria-label="공채 보드 실험 기능">
-          <Link href="/evidence-search" prefetch={false} className="btn secondary small">
-            근거 검색 실험 <span className="badge b-near">가상 공고</span>
-          </Link>
-        </nav>
         <PostFeed
           posts={posts}
           apps={apps}
