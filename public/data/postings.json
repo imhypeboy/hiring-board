@@ -26,6 +26,19 @@
   "sample": false
  },
  {
+  "id": "catch-577967",
+  "company": "에프앤에프(F&F)",
+  "title": "디지털본부 Java/Spring 백엔드 개발 (ERP/AI시스템) 신입/경력직 채용",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-30T09:00:00+09:00",
+  "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/577967",
+  "source": "캐치",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "catch-584562",
   "company": "하나금융티아이",
   "title": "[하나금융TI] 2027년 상반기 신입공채 (금융 보안 전문가 채용)",
@@ -34,19 +47,6 @@
   "fit": "높음",
   "deadline": "2026-12-13T09:00:00+09:00",
   "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/584562",
-  "source": "캐치",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "catch-585268",
-  "company": "윈스테크넷",
-  "title": "2026년 12월 월간채용 (신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-15T09:00:00+09:00",
-  "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/585268",
   "source": "캐치",
   "isNew": false,
   "sample": false
@@ -62,6 +62,123 @@
   "url": "https://careers.daangn.com/jobs/role/6081125003/",
   "source": "당근 공식 채용페이지",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107416",
+  "company": "롯데이노베이트(롯데그룹)",
+  "title": "3·6·9·12 예측가능한 채용(12월) - 보안/인프라/웹서비스개발 외",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-18T04:00:00+09:00",
+  "url": "https://jasoseol.com/recruit/107416",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107496",
+  "company": "한국신용정보원",
+  "title": "2027년도 상반기 직원 채용 - IT보안",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-20T21:00:00+09:00",
+  "url": "https://jasoseol.com/recruit/107496",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107521",
+  "company": "뱅크웨어글로벌",
+  "title": "2027년 상반기 대졸신입 수시채용 - 금융SW 제품 개발자 외",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-20T09:59:00+09:00",
+  "url": "https://jasoseol.com/recruit/107521",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107561",
+  "company": "kt p&m",
+  "title": "2027년 상반기 신입사원 채용 - IT 정보보안",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-21T09:59:00+09:00",
+  "url": "https://jasoseol.com/recruit/107561",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107582",
+  "company": "손해보험협회",
+  "title": "2027년 상반기 신입직원 채용 - 정보보호 부문, IT개발 부문",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-20T09:59:00+09:00",
+  "url": "https://jasoseol.com/recruit/107582",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107606",
+  "company": "한국펀드파트너스(구 미래에셋펀드서비스)",
+  "title": "2027년 상반기 신입/경력사원 모집 - SW 엔지니어",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-27T09:59:00+09:00",
+  "url": "https://jasoseol.com/recruit/107606",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107612",
+  "company": "건설산업정보원",
+  "title": "시스템운영본부 신입 연구원 채용공고 - 정보시스템 운영·관리/정보화사업 기획",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-22T09:59:00+09:00",
+  "url": "https://jasoseol.com/recruit/107612",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107621",
+  "company": "아주대학교",
+  "title": "2027학년도 정규직원 채용 공고 - 일반직(ICT 정보통신 기술보안)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-21T01:00:00+09:00",
+  "url": "https://jasoseol.com/recruit/107621",
+  "source": "자소설닷컴",
+  "isNew": true,
+  "sample": false
+ },
+ {
+  "id": "jasoseol-107646",
+  "company": "인하공업전문대학",
+  "title": "신규 행정직원 채용공고(신입/경력) - 전산/IT(신입)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-31T09:59:00+09:00",
+  "url": "https://jasoseol.com/recruit/107646",
+  "source": "자소설닷컴",
+  "isNew": true,
   "sample": false
  },
  {
@@ -208,6 +325,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50369864",
+  "company": "㈜아이티네이드",
+  "title": "프론트엔드 / 백엔드, Java·JSP, Ajax 外 (신입 채용)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-16T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50369864",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50373927",
   "company": "㈜뉴로코어",
   "title": "[뉴로코어] Solution Operations Engineer(운영)",
@@ -227,7 +357,7 @@
   "kind": "정규직",
   "career": "신입·경력",
   "fit": "높음",
-  "deadline": "2026-12-14T23:59:00+09:00",
+  "deadline": "2026-12-17T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50379019",
   "source": "잡코리아",
   "isNew": false,
@@ -268,32 +398,6 @@
   "fit": "높음",
   "deadline": "2026-12-14T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50412879",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50424860",
-  "company": "㈜브이씨 (보이스캐디)",
-  "title": "[코스닥상장사] (주)브이씨 Front-End 개발자 채용(신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-15T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50424860",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50430889",
-  "company": "디쎈",
-  "title": "[신입] 서버 및 스토리지 기술 지원 엔지니어",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2027-01-10T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50430889",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -377,19 +481,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50469675",
-  "company": "㈜웅진",
-  "title": "[신입] 2027년 상반기 채용연계형 인턴(Cloud Architect)",
-  "kind": "채용연계형 인턴",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-15T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50469675",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50473711",
   "company": "㈜메타코어글로벌",
   "title": "SI/SM 프로젝트 신입/경력 JAVA 개발자 채용 공고",
@@ -400,19 +491,6 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50473711",
   "source": "잡코리아",
   "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50473897",
-  "company": "테크빌교육㈜",
-  "title": "AX개발팀 신입사원 모집",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-12-31T23:59:00+09:00",
-  "url": "https://m.jobkorea.co.kr/Recruit/GI_Read/50473897?sc=640",
-  "source": "잡코리아",
-  "isNew": true,
   "sample": false
  },
  {
@@ -650,32 +728,6 @@
   "sample": false
  },
  {
-  "id": "linkareer-369979",
-  "company": "미쓰이스미토모해상화재보험",
-  "title": "IT팀 채용연계형 인턴사원 채용",
-  "kind": "채용연계형 인턴",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-31T23:59:00+09:00",
-  "url": "https://linkareer.com/activity/369979",
-  "source": "링커리어",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "naverlabs-robotics-frontend",
-  "company": "네이버랩스(주)",
-  "title": "[네이버랩스] 상시 인재풀 (Robotics - Frontend Engineer)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-12-15T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=54570732",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "saramin-52783795",
   "company": "(주)코난테크놀로지",
   "title": "2026년 각부문 신입 및 경력 채용",
@@ -741,19 +793,6 @@
   "sample": false
  },
  {
-  "id": "saramin-55566587",
-  "company": "(주)파이오링크",
-  "title": "ADC 및 IT인프라 상품운영관리 (신입 PM)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-15T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55566587",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "saramin-55603983",
   "company": "(주)에디톨로지",
   "title": "AI코딩·프론트엔드 신입 / 백엔드·풀스택 경력 개발자",
@@ -801,32 +840,6 @@
   "fit": "높음",
   "deadline": "2026-12-22T23:59:00+09:00",
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55648168",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55677005",
-  "company": "캐논코리아",
-  "title": "2026년 12월 캐논코리아 신입사원 채용 인턴전형(채용연계형)",
-  "kind": "채용연계형 인턴",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-15T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55677005",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "saramin-55678263",
-  "company": "(주)앨리스프로",
-  "title": "프론트엔드 개발자",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-12-14T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55678263",
   "source": "사람인",
   "isNew": false,
   "sample": false
@@ -957,19 +970,6 @@
   "fit": "높음",
   "deadline": null,
   "url": "https://toss.im/career/job-detail?job_id=4071101003",
-  "source": "토스 채용페이지",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "toss-infra-intensive-dec",
-  "company": "토스뱅크",
-  "title": "토스뱅크 인프라 전직군 집중 채용 (12/1~12/14)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-12-14T23:59:00+09:00",
-  "url": "https://toss.im/career/job-detail?gh_jid=8209047003",
   "source": "토스 채용페이지",
   "isNew": false,
   "sample": false
