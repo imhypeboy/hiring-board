@@ -12,6 +12,8 @@ import { sourceNotices, sourceStamp, type SourceLoad } from '../lib/sources';
 import { POST_FILTERS, PAGE, alreadyApplied, summarizeFresh } from '../lib/posts';
 import { EXTERNAL, safeUrl } from '../lib/safe';
 import { SearchIcon } from './Icons';
+import { BoardCriteria } from './BoardCriteria';
+import { confirmedDeadline, EMPTY_CRITERIA, filterBoardCriteria, hasCriteria, type BoardCriteria as Criteria } from '../lib/board-criteria';
 
 interface Props {
   posts: Posting[];
@@ -44,10 +46,11 @@ function SearchBox({ value, onChange }: { value: string; onChange: (v: string) =
 const storageKey = 'board.saved.v1';
 const labels = Object.fromEntries(POST_FILTERS.map(f => [f.key, f.label]));
 
-function PostCard({p, apps, now, saved, toggle}: {
-  p: Posting; apps: Application[]; now: Date; saved: boolean; toggle: () => void;
+function PostCard({p, apps, now, saved, toggle, criteriaActive}: {
+  p: Posting; apps: Application[]; now: Date; saved: boolean; toggle: () => void; criteriaActive: boolean;
 }) {
-  const dd = dday(p.deadline, now);
+  const deadline = criteriaActive ? confirmedDeadline(p.deadline) : p.deadline;
+  const dd = dday(deadline, now);
   const url = p.sample ? null : safeUrl(p.url);
   const meta = [p.source, p.kind, p.career].filter(Boolean).join(' · ');
   const body = <>
@@ -59,8 +62,8 @@ function PostCard({p, apps, now, saved, toggle}: {
     </span>
     <span className="pcard-foot">
       <span className="pcard-dd num">
-        <b className={dd && dd.diff <= 1 ? 'hot' : ''}>{dd?.diff === 0 ? '오늘 마감' : dd?.txt ?? '상시'}</b>
-        {dd && <span>{fmtDate(p.deadline)}</span>}
+        <b className={dd && dd.diff <= 1 ? 'hot' : ''}>{dd?.diff === 0 ? '오늘 마감' : dd?.txt ?? (criteriaActive ? '마감 미확인' : '상시')}</b>
+        {dd && <span>{fmtDate(deadline)}</span>}
       </span>
       {url && <span className="pcard-open">원문 보기</span>}
     </span>
@@ -82,6 +85,15 @@ export function PostFeed({ posts, apps, sources, state, now, days, split, onRelo
   const [saved, setSaved] = useState(new Set<string>());
   const [expanded, setExpanded] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [criteria, setCriteria] = useState<Criteria>(EMPTY_CRITERIA);
+  const [conditionsOpen, setConditionsOpen] = useState(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('search') === 'conditions') setConditionsOpen(true);
+  }, []);
+  function changeCriteria(next: Criteria) {
+    setCriteria(next);
+    setShowAll(false);
+  }
   const tools = useRef<HTMLDivElement>(null);
   const toast = useToast();
   useEffect(() => {
@@ -121,7 +133,9 @@ export function PostFeed({ posts, apps, sources, state, now, days, split, onRelo
     }
   }
   const { q, filters, day, scope } = search;
-  const list = useMemo(() => explore(posts, search, saved, now), [posts, search, saved, now]);
+  const criteriaActive = hasCriteria(criteria);
+  const ordinary = useMemo(() => explore(posts, search, saved, now), [posts, search, saved, now]);
+  const list = useMemo(() => criteriaActive ? filterBoardCriteria(ordinary, criteria, now) : ordinary, [ordinary, criteria, criteriaActive, now]);
   const shown = showAll ? list : list.slice(0, PAGE);
   const filtered = scope !== 'all' || !!q.trim() || !!filters.length || day !== null;
   const notices = sourceNotices(sources, now);
@@ -157,19 +171,21 @@ export function PostFeed({ posts, apps, sources, state, now, days, split, onRelo
         })}
       </div>}
     </div>
-    {!filtered && <div className="dashboard">
+    <BoardCriteria value={criteria} onChange={changeCriteria} opened={conditionsOpen}
+      onToggle={() => { setConditionsOpen(!conditionsOpen); if (conditionsOpen) changeCriteria(EMPTY_CRITERIA); }} />
+    {!filtered && !criteriaActive && <div className="dashboard">
       <AgendaList split={split} now={now} onDay={onDay}/>
       <DeadlineRail days={days} now={now} onDay={onDay}/>
     </div>}
     <section className="section" aria-labelledby="poTitle">
       <div className="section-head">
-        <h2 id="poTitle" aria-live="polite">{filtered ? '검색 결과' : '채용공고'} {list.length}건</h2>
+        <h2 id="poTitle" aria-live="polite">{criteria.pending.length ? '조건 확인 필요' : (criteriaActive ? '조건 검색 결과' : filtered ? '검색 결과' : '채용공고') + ' ' + list.length + '건'}</h2>
         {filtered && <button type="button" className="feed-retry" onClick={() => {setExpanded(false); update(initial);}}>조건 초기화</button>}
         <span className="section-meta">{[sourceStamp(sources), '마감 빠른 순'].filter(Boolean).join(' · ')}</span>
       </div>
-      {!list.length && <div className="empty">{scope === 'saved' && saved.size === 0 ? '공고의 북마크를 누르면 이 브라우저에 저장돼요' : filtered ? '조건에 맞는 공고가 없어요' : '마감 전인 공고가 없어요'}</div>}
+      {!list.length && <div className="empty">{criteria.pending.length ? '위에서 검색 조건을 수정해 주세요.' : criteriaActive ? '제목·분류가 일치하는 공고가 없어요. 키워드나 분류를 바꿔 보세요.' : scope === 'saved' && saved.size === 0 ? '공고의 북마크를 누르면 이 브라우저에 저장돼요' : filtered ? '조건에 맞는 공고가 없어요' : '마감 전인 공고가 없어요'}</div>}
       <div className="pgrid">
-        {shown.map(p => <PostCard key={p.id} p={p} apps={apps} now={now} saved={saved.has(p.id)} toggle={() => toggle(p.id)}/>)}
+        {shown.map(p => <PostCard key={p.id} p={p} apps={apps} now={now} saved={saved.has(p.id)} toggle={() => toggle(p.id)} criteriaActive={criteriaActive}/>)}
       </div>
       {list.length > PAGE && <button className="feed-more" type="button" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>
         {showAll ? '접기' : list.length - PAGE + '건 더 보기'}
