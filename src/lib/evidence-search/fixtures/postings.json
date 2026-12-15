@@ -1,0 +1,591 @@
+{
+  "dataset": "fictional",
+  "as_of": "2026-12-15T20:00:00+09:00",
+  "snapshot_at": "2026-12-15T19:50:00+09:00",
+  "items": [
+    {
+      "id": "demo-01",
+      "title": "주문 서비스 프론트엔드 전환형 인턴",
+      "company": "유리숲 스튜디오",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 강남구입니다.",
+          "value": "서울 강남구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다.",
+          "value": true
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "React, TypeScript 사용 경험 필수.",
+          "value": [
+            "React",
+            "TypeScript"
+          ]
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "React로 고객 주문 화면을 구현하고 접근성을 점검합니다.",
+          "value": [
+            "React"
+          ]
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "접수 중입니다.",
+          "value": "open_confirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 23:59:00 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T23:59:00+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 강남구입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다. 전환을 보장하지 않습니다.",
+        "필수 요건": "React, TypeScript 사용 경험 필수.",
+        "주요 업무": "React로 고객 주문 화면을 구현하고 접근성을 점검합니다.",
+        "우대 사항": "사용자 인터뷰 경험 우대.",
+        "접수 상태": "접수 중입니다.",
+        "접수 마감": "2026-12-15 23:59:00 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "팀 일정에 따라 유연근무를 운영합니다."
+      }
+    },
+    {
+      "id": "demo-02",
+      "title": "배송 서비스 프론트엔드 전환형 인턴",
+      "company": "밤색우편함",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 강남구입니다.",
+          "value": "서울 강남구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다.",
+          "value": true
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "JavaScript 사용 경험 필수.",
+          "value": []
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "Vue로 고객 배송 조회 화면을 구현합니다.",
+          "value": []
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "접수 중입니다.",
+          "value": "open_confirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 20:59:59 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T20:59:59+09:00"
+        },
+        "remote_min": {
+          "section": "근무 방식",
+          "quote": "주 2일 재택을 보장합니다.",
+          "value": 2
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 강남구입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다. 전환을 보장하지 않습니다.",
+        "필수 요건": "JavaScript 사용 경험 필수.",
+        "주요 업무": "Vue로 고객 배송 조회 화면을 구현합니다.",
+        "우대 사항": "React 경험 우대.",
+        "접수 상태": "접수 중입니다.",
+        "접수 마감": "2026-12-15 20:59:59 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "주 2일 재택을 보장합니다."
+      }
+    },
+    {
+      "id": "demo-03",
+      "title": "교육 플랫폼 프론트엔드",
+      "company": "초록계단 연구소",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 성동구입니다.",
+          "value": "서울 성동구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "정규직 채용입니다.",
+          "value": false
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "TypeScript 사용 경험 필수.",
+          "value": [
+            "TypeScript"
+          ]
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "React로 수강 고객 화면을 개발합니다.",
+          "value": [
+            "React"
+          ]
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "접수 중입니다.",
+          "value": "open_confirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 21:00:00 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T21:00:00+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 성동구입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "정규직 채용입니다.",
+        "필수 요건": "TypeScript 사용 경험 필수.",
+        "주요 업무": "React로 수강 고객 화면을 개발합니다.",
+        "우대 사항": "교육 서비스 경험 우대.",
+        "접수 상태": "접수 중입니다.",
+        "접수 마감": "2026-12-15 21:00:00 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "재택은 수습 종료 후 팀별 협의입니다."
+      }
+    },
+    {
+      "id": "demo-04",
+      "title": "예약 서비스 프론트엔드",
+      "company": "소다나무 컴퍼니",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "closed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 강남구입니다.",
+          "value": "서울 강남구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "관련 경력 3년 이상 필수.",
+          "value": "경력"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "정규직 채용입니다.",
+          "value": false
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "React 사용 경험 필수.",
+          "value": [
+            "React"
+          ]
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "React로 고객 예약 화면을 개선합니다.",
+          "value": [
+            "React"
+          ]
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "지원서 접수가 조기 종료됐습니다.",
+          "value": "closed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 23:00:00 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T23:00:00+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 강남구입니다.",
+        "지원 자격": "관련 경력 3년 이상 필수.",
+        "고용 형태": "정규직 채용입니다.",
+        "필수 요건": "React 사용 경험 필수.",
+        "주요 업무": "React로 고객 예약 화면을 개선합니다.",
+        "우대 사항": "통합 테스트 경험 우대.",
+        "접수 상태": "지원서 접수가 조기 종료됐습니다.",
+        "접수 마감": "2026-12-15 23:00:00 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "재택 일수는 명시하지 않습니다."
+      }
+    },
+    {
+      "id": "demo-05",
+      "title": "지도 서비스 전환형 인턴",
+      "company": "구름항로",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 경기 성남시입니다.",
+          "value": "경기 성남시"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다.",
+          "value": true
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "React 사용 경험 필수.",
+          "value": [
+            "React"
+          ]
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "React로 고객 지도 탐색 화면을 구현합니다.",
+          "value": [
+            "React"
+          ]
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "접수 중입니다.",
+          "value": "open_confirmed"
+        },
+        "remote_min": {
+          "section": "근무 방식",
+          "quote": "주 2일 재택을 보장합니다.",
+          "value": 2
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 경기 성남시입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다. 전환을 보장하지 않습니다.",
+        "필수 요건": "React 사용 경험 필수.",
+        "주요 업무": "React로 고객 지도 탐색 화면을 구현합니다.",
+        "우대 사항": "지도 시각화 경험 우대.",
+        "접수 상태": "접수 중입니다.",
+        "접수 마감": "정확한 접수 마감 시각은 명시하지 않습니다.",
+        "근무 방식": "주 2일 재택을 보장합니다."
+      }
+    },
+    {
+      "id": "demo-06",
+      "title": "사내 운영 도구 프론트엔드",
+      "company": "단추정원",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 종로구입니다.",
+          "value": "서울 종로구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "정규직 채용입니다.",
+          "value": false
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "React 사용 경험 필수.",
+          "value": [
+            "React"
+          ]
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "React로 사내 운영 담당자 전용 화면을 구현합니다.",
+          "value": []
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "접수 중입니다.",
+          "value": "open_confirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 21:30:00 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T21:30:00+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 종로구입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "정규직 채용입니다.",
+        "필수 요건": "React 사용 경험 필수.",
+        "주요 업무": "React로 사내 운영 담당자 전용 화면을 구현합니다.",
+        "우대 사항": "B2B 어드민 경험 우대.",
+        "접수 상태": "접수 중입니다.",
+        "접수 마감": "2026-12-15 21:30:00 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "탄력 근무를 운영합니다."
+      }
+    },
+    {
+      "id": "demo-07",
+      "title": "재고 화면 전환형 인턴",
+      "company": "낮달실험실",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "unconfirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 송파구입니다.",
+          "value": "서울 송파구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다.",
+          "value": true
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "JavaScript 사용 경험 필수.",
+          "value": []
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "Svelte로 내부 재고 운영 화면을 개발합니다.",
+          "value": []
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "조기 종료 가능성이 있으며 현재 접수 상태는 확인되지 않았습니다.",
+          "value": "unconfirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 23:00:00 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T23:00:00+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 송파구입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다. 전환을 보장하지 않습니다.",
+        "필수 요건": "JavaScript 사용 경험 필수.",
+        "주요 업무": "Svelte로 내부 재고 운영 화면을 개발합니다.",
+        "우대 사항": "React 경험 우대.",
+        "접수 상태": "조기 종료 가능성이 있으며 현재 접수 상태는 확인되지 않았습니다.",
+        "접수 마감": "2026-12-15 23:00:00 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "재택 일수는 명시하지 않습니다.",
+        "회사 소개": "본사 주소는 서울 강남구입니다."
+      }
+    },
+    {
+      "id": "demo-08",
+      "title": "고객 멤버십 전환형 인턴",
+      "company": "포개문방구",
+      "checked_at": "2026-12-15T19:50:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 강남구입니다.",
+          "value": "서울 강남구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다.",
+          "value": true
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "React 사용 경험 필수.",
+          "value": [
+            "React"
+          ]
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "React로 고객 멤버십 화면을 개발합니다.",
+          "value": [
+            "React"
+          ]
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "마감 발표 전에 접수 중임을 확인했습니다.",
+          "value": "open_confirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 19:59:59 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T19:59:59+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 강남구입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "3개월 인턴 종료 후 정규직 전환 평가를 진행합니다. 전환을 보장하지 않습니다.",
+        "필수 요건": "React 사용 경험 필수.",
+        "주요 업무": "React로 고객 멤버십 화면을 개발합니다.",
+        "우대 사항": "멤버십 서비스 경험 우대.",
+        "접수 상태": "마감 발표 전에 접수 중임을 확인했습니다.",
+        "접수 마감": "2026-12-15 19:59:59 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "재택은 협의 사항입니다."
+      }
+    },
+    {
+      "id": "demo-09",
+      "title": "운영 데이터 시각화 개발자",
+      "company": "흰모래 시계",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 마포구입니다.",
+          "value": "서울 마포구"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "정규직 채용입니다.",
+          "value": false
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "HTML, CSS 사용 경험 필수.",
+          "value": []
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "Vue로 내부 이용 통계 화면을 구현합니다.",
+          "value": []
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "접수 중입니다.",
+          "value": "open_confirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 21:01:00 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T21:01:00+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 마포구입니다.",
+        "지원 자격": "지원 경력 구분은 명시하지 않습니다.",
+        "고용 형태": "정규직 채용입니다.",
+        "필수 요건": "HTML, CSS 사용 경험 필수.",
+        "주요 업무": "Vue로 내부 이용 통계 화면을 구현합니다.",
+        "우대 사항": "React 또는 시각화 경험 우대.",
+        "접수 상태": "접수 중입니다.",
+        "접수 마감": "2026-12-15 21:01:00 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "필요시 재택을 신청할 수 있습니다."
+      }
+    },
+    {
+      "id": "demo-10",
+      "title": "고객 피드백 프론트엔드",
+      "company": "종이별 공방",
+      "checked_at": "2026-12-15T19:45:00+09:00",
+      "source": "직접 작성한 가상 공고",
+      "admission_state": "open_confirmed",
+      "facts": {
+        "location": {
+          "section": "근무지",
+          "quote": "실제 근무지는 서울 영등포구입니다.",
+          "value": "서울 영등포구"
+        },
+        "career": {
+          "section": "지원 자격",
+          "quote": "신입 지원 가능.",
+          "value": "신입"
+        },
+        "conversion": {
+          "section": "고용 형태",
+          "quote": "정규직 채용입니다.",
+          "value": false
+        },
+        "skill_required": {
+          "section": "필수 요건",
+          "quote": "Svelte 사용 경험 필수.",
+          "value": []
+        },
+        "skill_customer": {
+          "section": "주요 업무",
+          "quote": "Svelte로 고객 피드백 대시보드를 개발합니다.",
+          "value": []
+        },
+        "status": {
+          "section": "접수 상태",
+          "quote": "접수 중입니다.",
+          "value": "open_confirmed"
+        },
+        "deadline": {
+          "section": "접수 마감",
+          "quote": "2026-12-15 20:59:00 KST부터 접수를 받지 않습니다.",
+          "value": "2026-12-15T20:59:00+09:00"
+        }
+      },
+      "sections": {
+        "근무지": "실제 근무지는 서울 영등포구입니다.",
+        "지원 자격": "신입 지원 가능.",
+        "고용 형태": "정규직 채용입니다.",
+        "필수 요건": "Svelte 사용 경험 필수.",
+        "주요 업무": "Svelte로 고객 피드백 대시보드를 개발합니다.",
+        "우대 사항": "React 경험 우대.",
+        "접수 상태": "접수 중입니다.",
+        "접수 마감": "2026-12-15 20:59:00 KST부터 접수를 받지 않습니다.",
+        "근무 방식": "재택은 근무 계약에 포함하지 않습니다."
+      }
+    }
+  ]
+}

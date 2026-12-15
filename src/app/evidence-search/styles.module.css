@@ -1,0 +1,26 @@
+.main { max-width: 900px; margin: 0 auto; padding: 24px 16px calc(56px + env(safe-area-inset-bottom)); display: grid; gap: 24px; }
+.intro { display: grid; gap: 8px; justify-items: start; }
+.intro h1 { font-size: clamp(27px, 6vw, 44px); line-height: 1.2; letter-spacing: -.04em; }
+.intro p, .card p { color: var(--sub); }
+.badge { background: var(--warn-soft); color: var(--ink); padding: 4px 10px; font-size: 13px; font-weight: 700; border-radius: 9px; }
+.note { font-size: 14px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; justify-self: start; font-size: 14px; font-weight: 700; text-underline-offset: 3px; }
+.formPane { padding: clamp(16px, 4vw, 24px); background: var(--surface); border-radius: var(--r-lg); display: grid; gap: 12px; }
+.label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.inputRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
+.inputRow button { padding-inline: clamp(8px, 3vw, 18px); white-space: nowrap; }
+.input { min-width: 0; min-height: 48px; border-radius: var(--r-md); border: 1px solid var(--muted); background: var(--bg); padding: 8px 12px; }
+.examples, .conditions { display: flex; flex-wrap: wrap; gap: 8px; }
+.examples button { background: var(--bg); min-height: 44px; text-align: left; }
+.conditions, .evidence { padding: 0; margin: 0; list-style: none; }
+.results { display: grid; gap: 12px; }
+.notice { min-height: 44px; padding: 10px 12px; border-radius: 12px; background: var(--surface); color: var(--sub); font-size: 14px; }
+.cards { display: grid; gap: 12px; }
+.card { padding: 16px; border-radius: var(--r-md); background: var(--surface); min-width: 0; }
+.cardHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cardHead p, .meta { color: var(--muted); font-size: 13px; }
+.cardHead :global(h3) { font-size: 17px; line-height: 1.35; }
+.cardHead .badge { flex: none; }
+.evidence { display: grid; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--line); gap: 6px; font-size: 14px; }
+.evidence strong { color: var(--sub); margin-right: 3px; font-size: 13px; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
