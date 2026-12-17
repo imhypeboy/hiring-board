@@ -1,0 +1,111 @@
+name: Isolated Docker smoke
+
+on:
+  push:
+    branches: [docker-smoke-isolated-20261217]
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      IMAGE: hiring-board-docker-smoke:ci
+      CONTAINER: hiring-board-docker-smoke
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1; same as repository CI
+        with:
+          persist-credentials: false
+
+      - name: Build image with Docker Engine
+        run: |
+          set -euo pipefail
+          docker info --format 'Docker Engine {{.ServerVersion}}'
+          docker build --pull --progress=plain --tag "$IMAGE" .
+          docker image inspect --format 'Image {{.Id}}; user={{.Config.User}}; ports={{json .Config.ExposedPorts}}' "$IMAGE"
+
+      - name: Start container on loopback and check HTTP and snapshots
+        run: |
+          set -euo pipefail
+          docker run --rm -d --name "$CONTAINER" --publish 127.0.0.1:3000:3000 "$IMAGE"
+          test "$(docker port "$CONTAINER" 3000/tcp)" = "127.0.0.1:3000"
+          uid="$(docker exec "$CONTAINER" id -u)"
+          test "$uid" -gt 0
+          printf 'Runtime UID: %s\n' "$uid"
+          curl --noproxy '*' -fsS --connect-timeout 2 --retry 20 --retry-connrefused \
+            --retry-delay 1 http://127.0.0.1:3000/ -o "$RUNNER_TEMP/docker-board.html"
+          grep -q '공채 보드' "$RUNNER_TEMP/docker-board.html"
+          curl --noproxy '*' -fsS http://127.0.0.1:3000/robots.txt -o /dev/null
+          for f in postings.json radar.json alio.json alio-meta.json; do
+            curl --noproxy '*' -fsS "http://127.0.0.1:3000/data/$f" -o "$RUNNER_TEMP/$f"
+            cmp "public/data/$f" "$RUNNER_TEMP/$f"
+            printf 'Verified snapshot: %s\n' "$f"
+          done
+          node --input-type=commonjs -e 'const fs=require("node:fs"); for(const f of ["postings.json","alio.json"]){const rows=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/"+f)); if(!Array.isArray(rows)) process.exit(1); console.log(f+": "+rows.length+" rows")}'
+          test "$(curl --noproxy '*' -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/health)" = 404
+          echo "No standalone API expected; repository's real data contract is the four snapshot endpoints."
+
+      - name: Test actual Chromium search and filter and capture screenshot
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          "$CHROME_BIN" --version
+          npm --prefix "$RUNNER_TEMP/docker-browser-smoke" install --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.59.1
+          node --input-type=commonjs <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require(process.env.RUNNER_TEMP + '/docker-browser-smoke/node_modules/playwright');
+          (async () => {
+            const browser = await chromium.launch({executablePath: process.env.CHROME_BIN, headless: true});
+            try {
+              const page = await browser.newPage({viewport: {width: 1280, height: 960}, colorScheme: 'light'});
+              const faults = [];
+              page.on('pageerror', err => faults.push(err.message));
+              const response = await page.goto('http://127.0.0.1:3000/', { waitUntil: 'domcontentloaded' });
+              assert.equal(response.status(), 200);
+              const heading = page.getByRole('heading', {name: /채용공고 [1-9]\d*건/});
+              await heading.waitFor({timeout: 20000});
+              const original = await heading.innerText();
+              const company = (await page.locator('.pcard-co').first().innerText()).trim();
+              assert.ok(company);
+              const search = page.getByRole('searchbox', {name: '공고 검색'});
+              await search.fill(company);
+              const results = page.getByRole('heading', {name: /검색 결과 [1-9]\d*건/});
+              await results.waitFor();
+              await page.locator('.pcard-co').filter({hasText: company}).first().waitFor();
+              const searched = await results.innerText();
+              await search.fill('');
+              await heading.waitFor();
+              const filter = page.getByRole('button', {name: '마감 임박', exact: true});
+              await filter.click();
+              assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+              const filtered = page.getByRole('heading', {name: /검색 결과 \d+건/});
+              await filtered.waitFor();
+              console.log('Browser evidence:', original, '→', searched, '→', await filtered.innerText());
+              await page.screenshot({path: process.env.RUNNER_TEMP + '/docker-board.png'});
+              assert.deepEqual(faults, []);
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
+
+      - name: Upload non-sensitive UI evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0; official pinned release
+        with:
+          name: hiring-board-docker-smoke
+          path: ${{ runner.temp }}/docker-board.png
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Show own container logs on failure
+        if: failure()
+        run: docker logs --tail 80 "$CONTAINER" 2>/dev/null || true
+
+      - name: Stop own test container
+        if: always()
+        run: |
+          if docker inspect "$CONTAINER" >/dev/null 2>&1; then
+            docker stop --time 10 "$CONTAINER"
+          fi

@@ -19,7 +19,8 @@ const securityHeaders = [
 ];
 
 const config: NextConfig = {
-  output: 'standalone',
+  // Docker packages server.js; Vercel continues to use its normal Next.js build.
+  ...(process.env.DOCKER_BUILD === '1' ? { output: 'standalone' as const } : {}),
   reactStrictMode: true,
   // 응답에 프레임워크 이름(X-Powered-By)을 드러내지 않아요
   poweredByHeader: false,

@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1
 FROM node:22-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --ignore-scripts
 
 FROM node:22-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN DOCKER_BUILD=1 NEXT_TELEMETRY_DISABLED=1 npm run build
 
 FROM node:22-alpine AS runner
 WORKDIR /app
