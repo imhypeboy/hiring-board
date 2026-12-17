@@ -4,8 +4,22 @@
 import { readFileSync } from 'node:fs';
 
 const MIN_DAYS = Number(process.argv[2] ?? 7);
+// ADR 0003의 긴급 보안 예외: 공식 Next 16.5.2 보안 릴리스와 동일 버전 필수 배포물만.
+// https://github.com/vercel/next.js/releases/tag/v16.5.2
+const NEXT_16_5_2_SECURITY = '2026-12-15 Next.js 보안 릴리스 (High 5 / Moderate 3)';
 /** 예외: "이름@버전": "이유" */
-const ALLOW = {};
+const ALLOW = {
+  'next@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/env@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-darwin-arm64@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-darwin-x64@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-linux-arm64-gnu@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-linux-arm64-musl@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-linux-x64-gnu@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-linux-x64-musl@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-win32-arm64-msvc@16.5.2': NEXT_16_5_2_SECURITY,
+  '@next/swc-win32-x64-msvc@16.5.2': NEXT_16_5_2_SECURITY,
+};
 
 const lock = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
 const pkgs = new Map();
