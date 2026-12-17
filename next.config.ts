@@ -19,6 +19,7 @@ const securityHeaders = [
 ];
 
 const config: NextConfig = {
+  output: 'standalone',
   reactStrictMode: true,
   // 응답에 프레임워크 이름(X-Powered-By)을 드러내지 않아요
   poweredByHeader: false,
