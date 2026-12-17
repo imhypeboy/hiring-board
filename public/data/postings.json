@@ -35,7 +35,7 @@
   "deadline": "2026-12-30T09:00:00+09:00",
   "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/577967",
   "source": "캐치",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -65,29 +65,16 @@
   "sample": false
  },
  {
-  "id": "jasoseol-107416",
-  "company": "롯데이노베이트(롯데그룹)",
-  "title": "3·6·9·12 예측가능한 채용(12월) - 보안/인프라/웹서비스개발 외",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-18T04:00:00+09:00",
-  "url": "https://jasoseol.com/recruit/107416",
-  "source": "자소설닷컴",
-  "isNew": true,
-  "sample": false
- },
- {
   "id": "jasoseol-107496",
   "company": "한국신용정보원",
   "title": "2027년도 상반기 직원 채용 - IT보안",
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-20T21:00:00+09:00",
+  "deadline": "2026-12-21T11:00:00+09:00",
   "url": "https://jasoseol.com/recruit/107496",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -97,10 +84,10 @@
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-20T09:59:00+09:00",
+  "deadline": "2026-12-20T23:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107521",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -113,7 +100,7 @@
   "deadline": "2026-12-21T09:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107561",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -123,10 +110,10 @@
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-20T09:59:00+09:00",
+  "deadline": "2026-12-20T23:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107582",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -139,7 +126,7 @@
   "deadline": "2026-12-27T09:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107606",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -152,7 +139,7 @@
   "deadline": "2026-12-22T09:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107612",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -165,7 +152,7 @@
   "deadline": "2026-12-21T01:00:00+09:00",
   "url": "https://jasoseol.com/recruit/107621",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -178,7 +165,7 @@
   "deadline": "2026-12-31T09:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107646",
   "source": "자소설닷컴",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -244,6 +231,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220573",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50267666",
+  "company": "㈜제이원아이티",
+  "title": "정보보안 엔지니어 (신입/경력)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-28T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50267666",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -357,23 +357,23 @@
   "kind": "정규직",
   "career": "신입·경력",
   "fit": "높음",
-  "deadline": "2026-12-17T23:59:00+09:00",
+  "deadline": "2026-12-14T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50379019",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
  },
  {
-  "id": "jobkorea-50399716",
-  "company": "㈜다담리테일",
-  "title": "[유맥ITC] SI 및 SM 풀스택 개발자 (신입) 서울근무",
+  "id": "jobkorea-50391136",
+  "company": "㈜에스에스알",
+  "title": "[신입/경력] 보안솔루션 엔지니어 채용",
   "kind": "정규직",
-  "career": "신입",
+  "career": "신입·경력",
   "fit": "높음",
-  "deadline": "2026-12-19T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50399716",
+  "deadline": "2026-12-31T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50391136",
   "source": "잡코리아",
-  "isNew": false,
+  "isNew": true,
   "sample": false
  },
  {
@@ -398,6 +398,19 @@
   "fit": "높음",
   "deadline": "2026-12-14T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50412879",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50430889",
+  "company": "디쎈",
+  "title": "[신입] 서버 및 스토리지 기술 지원 엔지니어",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-10T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50430889",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -450,6 +463,19 @@
   "fit": "높음",
   "deadline": "2026-12-14T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50450963",
+  "source": "잡코리아",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50463128",
+  "company": "㈜이미넷",
+  "title": "서버 H/W 엔지니어 신입 채용 / 서버 구축·유지보수·기술지원",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-31T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50463128",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -611,32 +637,6 @@
   "sample": false
  },
  {
-  "id": "jumpit-55600106",
-  "company": "센스톤",
-  "title": "개발자 신입 채용",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-16T23:59:00+09:00",
-  "url": "https://jumpit.saramin.co.kr/position/55600106",
-  "source": "사람인(점핏)",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jumpit-55600107",
-  "company": "지그키",
-  "title": "모바일 앱 개발자(신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-16T23:59:00+09:00",
-  "url": "https://jumpit.saramin.co.kr/position/55600107",
-  "source": "사람인(점핏)",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jumpit-55607151",
   "company": "혜성테크윈",
   "title": "광통신/정보통신 네트워크 엔지니어(신입)",
@@ -715,15 +715,15 @@
   "sample": false
  },
  {
-  "id": "kakaobank-backend-intern",
-  "company": "카카오뱅크",
-  "title": "사내 서비스 백엔드 엔지니어 (채용연계형 인턴)",
+  "id": "linkareer-369979",
+  "company": "미쓰이스미토모해상화재보험",
+  "title": "IT팀 채용연계형 인턴사원 채용",
   "kind": "채용연계형 인턴",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-16T23:59:00+09:00",
-  "url": "https://kakaobank.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274032",
-  "source": "카카오뱅크 공식 채용 사이트",
+  "deadline": "2026-12-31T23:59:00+09:00",
+  "url": "https://linkareer.com/activity/369979",
+  "source": "링커리어",
   "isNew": false,
   "sample": false
  },
