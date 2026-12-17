@@ -1,0 +1,33 @@
+name: Isolated Docker delivery handoff
+
+on:
+  push:
+    branches: [docker-delivery-handoff-isolated-20261217]
+
+permissions:
+  contents: read
+
+jobs:
+  delivery:
+    if: github.ref == 'refs/heads/docker-delivery-handoff-isolated-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Stage two local copies and Chromium support
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          "$CHROME_BIN" --version
+          docker info --format 'Docker Engine {{.ServerVersion}}'
+          root="$RUNNER_TEMP/docker-delivery-isolated"
+          mkdir -p "$root/baseline" "$root/updated"
+          git archive --format=tar HEAD | tar -x -C "$root/baseline"
+          git archive --format=tar HEAD | tar -x -C "$root/updated"
+          npm --prefix "$root/browser" install --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.59.1
+          CHROME_BIN="$CHROME_BIN" node scripts/docker-delivery-isolated.mjs "$root"
+          test -z "$(git status --porcelain)"
