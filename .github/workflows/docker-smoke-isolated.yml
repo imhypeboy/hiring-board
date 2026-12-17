@@ -34,8 +34,9 @@ jobs:
           uid="$(docker exec "$CONTAINER" id -u)"
           test "$uid" -gt 0
           printf 'Runtime UID: %s\n' "$uid"
-          curl --noproxy '*' -fsS --connect-timeout 2 --retry 20 --retry-connrefused \
-            --retry-delay 1 http://127.0.0.1:3000/ -o "$RUNNER_TEMP/docker-board.html"
+          curl --noproxy '*' -fsS --connect-timeout 2 --max-time 4 --retry 20 --retry-connrefused \
+            --retry-all-errors --retry-delay 1 --retry-max-time 30 \
+            http://127.0.0.1:3000/ -o "$RUNNER_TEMP/docker-board.html"
           grep -q '공채 보드' "$RUNNER_TEMP/docker-board.html"
           curl --noproxy '*' -fsS http://127.0.0.1:3000/robots.txt -o /dev/null
           for f in postings.json radar.json alio.json alio-meta.json; do
@@ -101,11 +102,13 @@ jobs:
 
       - name: Show own container logs on failure
         if: failure()
-        run: docker logs --tail 80 "$CONTAINER" 2>/dev/null || true
+        run: |
+          docker inspect --format 'state={{.State.Status}} running={{.State.Running}} exit={{.State.ExitCode}} error={{.State.Error}}' "$CONTAINER" || true
+          docker logs --tail 80 "$CONTAINER" || true
 
       - name: Stop own test container
         if: always()
         run: |
           if docker inspect "$CONTAINER" >/dev/null 2>&1; then
-            docker stop --time 10 "$CONTAINER"
+            docker stop --timeout 10 "$CONTAINER"
           fi
