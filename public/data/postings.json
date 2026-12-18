@@ -97,7 +97,7 @@
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-21T09:59:00+09:00",
+  "deadline": "2026-12-21T23:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107561",
   "source": "자소설닷컴",
   "isNew": false,
@@ -149,7 +149,7 @@
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-21T01:00:00+09:00",
+  "deadline": "2026-12-21T15:00:00+09:00",
   "url": "https://jasoseol.com/recruit/107621",
   "source": "자소설닷컴",
   "isNew": false,
@@ -165,19 +165,6 @@
   "deadline": "2026-12-31T09:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107646",
   "source": "자소설닷컴",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50143940",
-  "company": "에이쓰리시큐리티",
-  "title": "정보보안 컨설팅 채용 (신입, 경력)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-12-11T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50143940",
-  "source": "잡코리아",
   "isNew": false,
   "sample": false
  },
@@ -243,7 +230,7 @@
   "deadline": "2026-12-28T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50267666",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -294,19 +281,6 @@
   "fit": "높음",
   "deadline": "2027-01-09T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50340637",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50354817",
-  "company": "㈜윈비트",
-  "title": "Java 백엔드/AX 서비스 개발자 (신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-11T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50354817",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -373,7 +347,7 @@
   "deadline": "2026-12-31T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50391136",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -494,6 +468,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50468848",
+  "company": "텔코웨어㈜",
+  "title": "[텔코웨어] 시스템 엔지니어 신입사원 채용공고",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-30T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50468848",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50469413",
   "company": "㈜에이아이스페라(AI Spera)",
   "title": "[AI솔루션개발팀] 풀스택 개발자 채용 (신입)",
@@ -517,6 +504,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50473711",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50474479",
+  "company": "펜타시큐리티㈜",
+  "title": "사이버보안 R&D 연구 담당자 채용(신입/경력) - 정규직·계약직(정규직 전환 가능)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-29T23:59:00+09:00",
+  "url": "https://m.jobkorea.co.kr/Recruit/GI_Read/50474479",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -754,19 +754,6 @@
   "sample": false
  },
  {
-  "id": "saramin-55308700",
-  "company": "(주)써니즈",
-  "title": "[써니즈] 정보보안 컨설턴트(기술/관리) 신입",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-11T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55308700",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "saramin-55536813",
   "company": "(주)핀시큐리티",
   "title": "정보보안 컨설팅 모의해킹 채용 - 신입/경력",
@@ -907,6 +894,19 @@
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55746436",
   "source": "사람인",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55805556",
+  "company": "(주)비티소프트",
+  "title": "[비티소프트] 서비스개발(신입)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-07T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55805556&referNonce=&t_category=ind_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
