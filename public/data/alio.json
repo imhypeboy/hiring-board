@@ -24,5 +24,18 @@
   "source": "알리오",
   "isNew": false,
   "sample": false
+ },
+ {
+  "id": "alio-308156",
+  "company": "국가생명윤리정책원",
+  "title": "제2026-5차 직원 채용 공고",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-31T23:59:00+09:00",
+  "url": "https://recruit.incruit.com/nibp/",
+  "source": "알리오",
+  "isNew": true,
+  "sample": false
  }
 ]
