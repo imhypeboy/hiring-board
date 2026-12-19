@@ -136,7 +136,7 @@
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-22T09:59:00+09:00",
+  "deadline": "2026-12-22T23:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107612",
   "source": "자소설닷컴",
   "isNew": false,
@@ -165,19 +165,6 @@
   "deadline": "2026-12-31T09:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107646",
   "source": "자소설닷컴",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50156603",
-  "company": "㈜온고테크",
-  "title": "IT인프라 (클라우드/AI 인프라 엔지니어) 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-12T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50156603",
-  "source": "잡코리아",
   "isNew": false,
   "sample": false
  },
@@ -286,19 +273,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50355684",
-  "company": "㈜대한씨엔엠",
-  "title": "[전략기획팀] IT·네트워크 사업 기획 담당자 (신입·경력)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-12-12T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50355684",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50369864",
   "company": "㈜아이티네이드",
   "title": "프론트엔드 / 백엔드, Java·JSP, Ajax 外 (신입 채용)",
@@ -377,6 +351,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50425553",
+  "company": "주식회사뉴엣지",
+  "title": "네트워크 엔지니어 채용 (신입/경력)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2026-12-24T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50425553",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50430889",
   "company": "디쎈",
   "title": "[신입] 서버 및 스토리지 기술 지원 엔지니어",
@@ -387,6 +374,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50430889",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50431768",
+  "company": "㈜바이오네트웍스",
+  "title": "[증권사 상주] 네트워크 상주 엔지니어 신입사원 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-23T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50431768",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -477,7 +477,7 @@
   "deadline": "2027-01-30T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50468848",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -516,7 +516,7 @@
   "deadline": "2027-01-29T23:59:00+09:00",
   "url": "https://m.jobkorea.co.kr/Recruit/GI_Read/50474479",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -634,6 +634,19 @@
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50514672",
   "source": "잡코리아",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "jobkorea-50563076",
+  "company": "㈜스마트코어",
+  "title": "백엔드 개발자 (신입 또는 1년이상 5년이하)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-18T23:59:00+09:00",
+  "url": "https://m.jobkorea.co.kr/Recruit/GI_Read/50563076?sc=640",
+  "source": "잡코리아",
+  "isNew": true,
   "sample": false
  },
  {
@@ -793,19 +806,6 @@
   "sample": false
  },
  {
-  "id": "saramin-55625974",
-  "company": "(주)네비웍스",
-  "title": "IT 인프라 운영관리 (신입 가능)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-19T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55625974",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "saramin-55646471",
   "company": "㈜피앤피시큐어",
   "title": "[피앤피시큐어 및 관계사] 보안솔루션 기술 엔지니어 채용",
@@ -858,19 +858,6 @@
   "sample": false
  },
  {
-  "id": "saramin-55719358",
-  "company": "(주)데브웍스",
-  "title": "(주)데브웍스에서 웹 개발 신입 동료를 기다려요",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-18T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55719358",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "saramin-55744386",
   "company": "(주)로크미디어",
   "title": "[로크미디어] AI 기반 앱/웹 풀스텍 개발자 채용 (신입)",
@@ -897,6 +884,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55772940",
+  "company": "(주)케이몬스터그룹",
+  "title": "[케이몬스터그룹] AI 웹서비스 개발자 채용 (신입·주니어)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-06T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55772940&referNonce=&t_category=job_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55805556",
   "company": "(주)비티소프트",
   "title": "[비티소프트] 서비스개발(신입)",
@@ -906,7 +906,7 @@
   "deadline": "2027-01-07T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55805556&referNonce=&t_category=ind_recruit&t_content=generic",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
