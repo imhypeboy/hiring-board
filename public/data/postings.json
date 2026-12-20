@@ -39,19 +39,6 @@
   "sample": false
  },
  {
-  "id": "catch-584562",
-  "company": "하나금융티아이",
-  "title": "[하나금융TI] 2027년 상반기 신입공채 (금융 보안 전문가 채용)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-13T09:00:00+09:00",
-  "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/584562",
-  "source": "캐치",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "daangn-fe-localjobs",
   "company": "당근",
   "title": "Software Engineer, Frontend - 로컬 잡스",
@@ -165,19 +152,6 @@
   "deadline": "2026-12-31T09:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107646",
   "source": "자소설닷컴",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50170932",
-  "company": "㈜지엔코",
-  "title": "[Thursday Island] ㈜지엔코 시스템부문 시스템보안운영팀 신입/경력 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-13T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50170932",
-  "source": "잡코리아",
   "isNew": false,
   "sample": false
  },
@@ -351,6 +325,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50413537",
+  "company": "디딤㈜",
+  "title": "멀티 클라우드 구축 및 운영 엔지니어 채용 (신입)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-22T23:59:00+09:00",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50413537",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50425553",
   "company": "주식회사뉴엣지",
   "title": "네트워크 엔지니어 채용 (신입/경력)",
@@ -360,7 +347,7 @@
   "deadline": "2026-12-24T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50425553",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -385,19 +372,6 @@
   "fit": "높음",
   "deadline": "2027-01-23T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50431768",
-  "source": "잡코리아",
-  "isNew": true,
-  "sample": false
- },
- {
-  "id": "jobkorea-50437981",
-  "company": "㈜흰곰",
-  "title": "[주식회사 흰곰] AI 바이브코딩 프론트엔드 개발자 (신입 - 3년 이하)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-13T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50437981",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -598,19 +572,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50503345",
-  "company": "㈜디지탈쉽",
-  "title": "기술연구소 인공지능 연구개발 신입/경력 모집",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-13T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50503345",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50505062",
   "company": "㈜이노지스소프트",
   "title": "[서울] 웹 개발자 (JSP/JavaScript/HTML) 신입 및 경력자채용",
@@ -646,7 +607,7 @@
   "deadline": "2027-01-18T23:59:00+09:00",
   "url": "https://m.jobkorea.co.kr/Recruit/GI_Read/50563076?sc=640",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -738,6 +699,19 @@
   "url": "https://linkareer.com/activity/369979",
   "source": "링커리어",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "linkareer-370123",
+  "company": "크몽",
+  "title": "2027 개발 인턴 채용(정규직 전환형)",
+  "kind": "채용연계형 인턴",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2026-12-22T23:59:00+09:00",
+  "url": "https://linkareer.com/activity/370123",
+  "source": "링커리어",
+  "isNew": true,
   "sample": false
  },
  {
@@ -893,7 +867,7 @@
   "deadline": "2027-01-06T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55772940&referNonce=&t_category=job_recruit&t_content=generic",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -907,6 +881,19 @@
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55805556&referNonce=&t_category=ind_recruit&t_content=generic",
   "source": "사람인",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55832371",
+  "company": "(주)센티널테크놀로지",
+  "title": "[SW개발사] 소프트웨어 엔지니어 신입사원 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-13T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55832371&referNonce=&t_category=job_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
