@@ -1,18 +1,5 @@
 [
  {
-  "id": "alio-307853",
-  "company": "국악방송",
-  "title": "국악방송 직원 채용 공고",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-21T23:59:00+09:00",
-  "url": "https://www.igbf.kr/gugak_web/?sub_num=762&state=view&idx=332959",
-  "source": "알리오",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "alio-308017",
   "company": "재단법인 한국장기조직기증원",
   "title": "(재)한국장기조직기증원 2026년 제5차 공개채용",
@@ -36,6 +23,19 @@
   "url": "https://recruit.incruit.com/nibp/",
   "source": "알리오",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "alio-308251",
+  "company": "국립중앙의료원",
+  "title": "사무행정직 6급 행정(부서미정) 채용 공고",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "보통",
+  "deadline": "2027-01-05T23:59:00+09:00",
+  "url": "https://nmc.recruiter.co.kr/career/jobs/138104",
+  "source": "알리오",
+  "isNew": true,
   "sample": false
  }
 ]
