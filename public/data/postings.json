@@ -61,7 +61,7 @@
   "deadline": "2027-01-04T23:59:00+09:00",
   "url": "https://lab.incruit.com/jobs/2612140004687",
   "source": "인크루트",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -286,32 +286,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50369864",
-  "company": "㈜아이티네이드",
-  "title": "프론트엔드 / 백엔드, Java·JSP, Ajax 外 (신입 채용)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-16T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50369864",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50373927",
-  "company": "㈜뉴로코어",
-  "title": "[뉴로코어] Solution Operations Engineer(운영)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-16T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50373927",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50391136",
   "company": "㈜에스에스알",
   "title": "[신입/경력] 보안솔루션 엔지니어 채용",
@@ -489,19 +463,6 @@
   "fit": "높음",
   "deadline": "2027-01-31T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50477966",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50481971",
-  "company": "㈜엘리스(Elice)",
-  "title": "[엘리스] 인프라 분야별 채용 (시스템/네트워크/SRE/자산관리)",
-  "kind": "정규직",
-  "career": "경력무관",
-  "fit": "높음",
-  "deadline": "2026-12-16T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50481971",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -819,6 +780,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55706958",
+  "company": "이너엔",
+  "title": "[네트워크] (신입) 엔지니어 모집",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-29T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55706958&referNonce=&t_category=job_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55709242",
   "company": "(주)잇츠비솔루션",
   "title": "IT 보안솔루션 엔지니어 신입/경력 채용 모집",
@@ -829,6 +803,19 @@
   "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55709242",
   "source": "사람인",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55732826",
+  "company": "뉴넷정보기술",
+  "title": "네트워크 엔지니어 정규직 채용 ( 경력 / 신입 )",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-31T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=curation&cns=list&rec_idx=55732826&referNonce=&t_category=m_curation&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
   "sample": false
  },
  {
@@ -897,6 +884,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55880137",
+  "company": "커넥트정보",
+  "title": "네트워크 엔지니어 신입 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-18T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55880137&referNonce=&t_category=job_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55897106",
   "company": "한국신용데이터",
   "title": "[KCD] AI Product Builder (3개월 정규직 전환형)",
@@ -906,7 +906,7 @@
   "deadline": "2027-01-01T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55897106&referNonce=&t_category=job_recruit&t_content=generic",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
