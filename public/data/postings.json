@@ -123,7 +123,7 @@
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-27T09:59:00+09:00",
+  "deadline": "2026-12-27T14:59:00+09:00",
   "url": "https://jasoseol.com/recruit/107606",
   "source": "자소설닷컴",
   "isNew": false,
@@ -203,19 +203,6 @@
   "fit": "높음",
   "deadline": null,
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50192916",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50220573",
-  "company": "㈜사이버다임",
-  "title": "DCS개발/운영지원본부 (신입/경력) 개발자 모집",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "보통",
-  "deadline": "2026-12-21T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220573",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -320,19 +307,6 @@
   "fit": "높음",
   "deadline": "2027-01-22T23:59:00+09:00",
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50413537",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jobkorea-50425553",
-  "company": "주식회사뉴엣지",
-  "title": "네트워크 엔지니어 채용 (신입/경력)",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-24T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50425553",
   "source": "잡코리아",
   "isNew": false,
   "sample": false
@@ -520,6 +494,19 @@
   "sample": false
  },
  {
+  "id": "jobkorea-50503505",
+  "company": "성진하이텍",
+  "title": "[정규직] 역량있는 웹 프로그래머[신입/경력] 모집",
+  "kind": "정규직",
+  "career": "경력무관",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50503505?Oem_Code=C1&listno=414&logpath=1&sc=630&stext=%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C+si&traceId=66d71da25c54220ddc8822bc614dce7d",
+  "source": "잡코리아",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "jobkorea-50505062",
   "company": "㈜이노지스소프트",
   "title": "[서울] 웹 개발자 (JSP/JavaScript/HTML) 신입 및 경력자채용",
@@ -593,19 +580,6 @@
   "fit": "높음",
   "deadline": "2026-12-26T23:59:00+09:00",
   "url": "https://jumpit.saramin.co.kr/position/55672361",
-  "source": "사람인(점핏)",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jumpit-55672473",
-  "company": "이너버스",
-  "title": "백엔드 개발자 (신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-24T23:59:00+09:00",
-  "url": "https://jumpit.saramin.co.kr/position/55672473",
   "source": "사람인(점핏)",
   "isNew": false,
   "sample": false
@@ -780,6 +754,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55701617",
+  "company": "트라이얼정보통신",
+  "title": "IBM AIX, LINUX 서버 엔지니어 신입/경력 모집",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-29T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55701617&referNonce=9a344083a76da5b57c12&t_category=job_recruit&t_content=SRI_M_050_2LV-JOB_MIX_RCT_NONMEM",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55706958",
   "company": "이너엔",
   "title": "[네트워크] (신입) 엔지니어 모집",
@@ -789,7 +776,7 @@
   "deadline": "2027-01-29T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55706958&referNonce=&t_category=job_recruit&t_content=generic",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -815,7 +802,7 @@
   "deadline": "2027-01-31T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=curation&cns=list&rec_idx=55732826&referNonce=&t_category=m_curation&t_content=generic",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -892,6 +879,19 @@
   "fit": "높음",
   "deadline": "2027-01-18T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55880137&referNonce=&t_category=job_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55886795",
+  "company": "별소프트",
+  "title": "[신입] 프론트엔드·백엔드 웹 개발자 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-18T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55886795&referNonce=3b598a13f2c6431bb8f7&t_category=ind_recruit&t_content=SRI_M_050_2LV-SCT_MIX_RCT_NONMEM",
   "source": "사람인",
   "isNew": true,
   "sample": false
