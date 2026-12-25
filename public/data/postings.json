@@ -503,7 +503,7 @@
   "deadline": null,
   "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50503505?Oem_Code=C1&listno=414&logpath=1&sc=630&stext=%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C+si&traceId=66d71da25c54220ddc8822bc614dce7d",
   "source": "잡코리아",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -542,19 +542,6 @@
   "deadline": "2027-01-18T23:59:00+09:00",
   "url": "https://m.jobkorea.co.kr/Recruit/GI_Read/50563076?sc=640",
   "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jumpit-55607151",
-  "company": "혜성테크윈",
-  "title": "광통신/정보통신 네트워크 엔지니어(신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-18T23:59:00+09:00",
-  "url": "https://jumpit.saramin.co.kr/position/55607151",
-  "source": "사람인(점핏)",
   "isNew": false,
   "sample": false
  },
@@ -702,19 +689,6 @@
   "sample": false
  },
  {
-  "id": "saramin-55603983",
-  "company": "(주)에디톨로지",
-  "title": "AI코딩·프론트엔드 신입 / 백엔드·풀스택 경력 개발자",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-18T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55603983",
-  "source": "사람인",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "saramin-55646471",
   "company": "㈜피앤피시큐어",
   "title": "[피앤피시큐어 및 관계사] 보안솔루션 기술 엔지니어 채용",
@@ -741,16 +715,16 @@
   "sample": false
  },
  {
-  "id": "saramin-55682424",
-  "company": "(주)바른개발연구소",
-  "title": "신입 소프트웨어 개발자 채용(채용절차 확인필)",
+  "id": "saramin-55681144",
+  "company": "에피텍",
+  "title": "System Engineer (시스템 엔지니어) [신입]",
   "kind": "정규직",
   "career": "신입",
   "fit": "높음",
-  "deadline": "2026-12-18T23:59:00+09:00",
-  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55682424",
+  "deadline": "2027-01-25T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55681144&referNonce=a214e57b4dd1bc73b6af&t_category=job_recruit&t_content=SRI_M_050_2LV-JOB_MIX_RCT_NONMEM",
   "source": "사람인",
-  "isNew": false,
+  "isNew": true,
   "sample": false
  },
  {
@@ -763,7 +737,7 @@
   "deadline": "2027-01-29T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55701617&referNonce=9a344083a76da5b57c12&t_category=job_recruit&t_content=SRI_M_050_2LV-JOB_MIX_RCT_NONMEM",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -871,6 +845,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55864676",
+  "company": "탑스랩",
+  "title": "[신입/경력] 안랩 EDR·백신(Endpoint) 보안 SaaS 구축 엔지니어",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-16T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55864676&referNonce=&t_category=job_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55880137",
   "company": "커넥트정보",
   "title": "네트워크 엔지니어 신입 채용",
@@ -892,6 +879,19 @@
   "fit": "높음",
   "deadline": "2027-01-18T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55886795&referNonce=3b598a13f2c6431bb8f7&t_category=ind_recruit&t_content=SRI_M_050_2LV-SCT_MIX_RCT_NONMEM",
+  "source": "사람인",
+  "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "saramin-55894061",
+  "company": "오퍼스케이",
+  "title": "IT 강소기업 시스템 엔지니어 신입 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-03T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55894061&referNonce=&t_category=job_recruit&t_content=generic",
   "source": "사람인",
   "isNew": true,
   "sample": false
