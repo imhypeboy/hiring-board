@@ -1,8 +1,10 @@
-name: Collection fallback at 08:00 KST
+name: Collection freshness fallback (08:00, 13:17, 17:17 KST)
 
 on:
   schedule:
     - cron: '0 23 * * *' # 08:00 KST the following day
+    - cron: '17 4 * * *' # 13:17 KST, recover prolonged morning outages
+    - cron: '17 8 * * *' # 17:17 KST, final same-day recovery
   workflow_dispatch:
     inputs:
       dry_run:
