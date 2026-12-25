@@ -9,11 +9,11 @@ import {
   ALIO_LIST_URL,
   DEFAULT_ALIO_OPTIONS,
   assertComplete,
-  isTransient,
   parseAlioList,
   selectAlio,
   type AlioItem,
 } from '../src/lib/alio.ts';
+import { fetchAlioResponse } from '../src/lib/alio-retry.ts';
 
 const PAGE_SIZE = 100;
 const MAX_PAGES = 30; // 하루 호출 한도(개발 1,000건)에 비해 충분히 작게
@@ -27,38 +27,7 @@ if (!key) {
 }
 const redact = (s: string) => s.split(key).join('***').split(encodeURIComponent(key)).join('***');
 
-/** "fetch failed"만으로는 원인을 알 수 없어서, 연결 오류의 원인(code·message)까지 이어 붙여요 */
-function describe(e: unknown): string {
-  const parts: string[] = [];
-  for (let cur: any = e, depth = 0; cur && depth < 4; cur = cur.cause, depth++) {
-    parts.push([cur.code, cur.message ?? String(cur)].filter(Boolean).join(' '));
-  }
-  return parts.join(' <- ');
-}
-
-const TRIES = 3;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/**
- * 일시적인 실패만 2번 더 시도해요: 연결 오류·시간 초과, HTTP 429(호출 한도), 5xx(서버 오류).
- * 인증 오류(403 등)는 다시 해도 같으니 바로 돌려줘요.
- */
-async function fetchWithRetry(url: URL): Promise<Response> {
-  for (let attempt = 1; ; attempt++) {
-    let reason: string;
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { accept: 'application/json' } });
-      if (!isTransient(res.status) || attempt >= TRIES) return res;
-      await res.body?.cancel();
-      reason = `HTTP ${res.status}`;
-    } catch (e) {
-      if (attempt >= TRIES) throw new Error(`network error after ${attempt} tries: ${describe(e)}`);
-      reason = describe(e);
-    }
-    console.warn(`alio: 일시적 실패, 다시 시도 (${attempt}/${TRIES}): ${redact(reason)}`);
-    await sleep(2000 * attempt);
-  }
-}
 
 async function fetchPage(pageNo: number) {
   const url = new URL(ALIO_LIST_URL);
@@ -67,9 +36,11 @@ async function fetchPage(pageNo: number) {
   url.searchParams.set('ongoingYn', 'Y');
   url.searchParams.set('numOfRows', String(PAGE_SIZE));
   url.searchParams.set('pageNo', String(pageNo));
-  const res = await fetchWithRetry(url);
-  const text = await res.text();
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${redact(text.slice(0, 200))}`);
+  const { status, ok, text } = await fetchAlioResponse(url, {
+    warn: (reason, attempt, tries, delay) =>
+      console.warn(`alio: 일시적 실패, ${delay / 1000}초 뒤 다시 시도 (${attempt}/${tries}): ${redact(reason)}`),
+  });
+  if (!ok) throw new Error(`HTTP ${status}: ${redact(text.slice(0, 200))}`);
   try {
     return parseAlioList(JSON.parse(text));
   } catch (e) {
