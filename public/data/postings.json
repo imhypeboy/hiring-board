@@ -338,19 +338,6 @@
   "sample": false
  },
  {
-  "id": "jobkorea-50438419",
-  "company": "㈜에이블짐정보",
-  "title": "[신입/경력] JAVA/JSP 프론트엔드/백엔드 개발자 정규직/프리랜서 채용",
-  "kind": "정규직",
-  "career": "신입·경력",
-  "fit": "높음",
-  "deadline": "2026-12-26T23:59:00+09:00",
-  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50438419",
-  "source": "잡코리아",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "jobkorea-50447167",
   "company": "㈜핀노드",
   "title": "함께 성장하는 풀스택 개발 인재를 모집합니다.",
@@ -559,45 +546,6 @@
   "sample": false
  },
  {
-  "id": "jumpit-55672361",
-  "company": "이너버스",
-  "title": "통합보안관리 엔지니어(신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-26T23:59:00+09:00",
-  "url": "https://jumpit.saramin.co.kr/position/55672361",
-  "source": "사람인(점핏)",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jumpit-55690449",
-  "company": "건강누리",
-  "title": "웹 개발자 채용[신입]",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-26T23:59:00+09:00",
-  "url": "https://jumpit.saramin.co.kr/position/55690449",
-  "source": "사람인(점핏)",
-  "isNew": false,
-  "sample": false
- },
- {
-  "id": "jumpit-55706180",
-  "company": "에스비앤파트너스",
-  "title": "백엔드/서버 개발자 (신입)",
-  "kind": "정규직",
-  "career": "신입",
-  "fit": "높음",
-  "deadline": "2026-12-29T23:59:00+09:00",
-  "url": "https://jumpit.saramin.co.kr/position/55706180",
-  "source": "사람인(점핏)",
-  "isNew": false,
-  "sample": false
- },
- {
   "id": "linkareer-369979",
   "company": "미쓰이스미토모해상화재보험",
   "title": "IT팀 채용연계형 인턴사원 채용",
@@ -634,6 +582,19 @@
   "url": "https://linkareer.com/activity/372561",
   "source": "링커리어",
   "isNew": false,
+  "sample": false
+ },
+ {
+  "id": "linkareer-373594",
+  "company": "공공도시",
+  "title": "서비스 개발자 채용",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": null,
+  "url": "https://linkareer.com/activity/373594",
+  "source": "링커리어",
+  "isNew": true,
   "sample": false
  },
  {
@@ -724,7 +685,7 @@
   "deadline": "2027-01-25T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55681144&referNonce=a214e57b4dd1bc73b6af&t_category=job_recruit&t_content=SRI_M_050_2LV-JOB_MIX_RCT_NONMEM",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -832,6 +793,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55817241",
+  "company": "링네트",
+  "title": "클라우드 운영 엔지니어 정규직 채용 (신입~경력 4년)",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-10T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55817241&referNonce=a04a3cc9af4c4cb5edcf&t_category=job_recruit&t_content=SRI_M_050_2LV-JOB_MIX_RCT_NONMEM",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55832371",
   "company": "(주)센티널테크놀로지",
   "title": "[SW개발사] 소프트웨어 엔지니어 신입사원 채용",
@@ -854,7 +828,7 @@
   "deadline": "2027-01-16T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55864676&referNonce=&t_category=job_recruit&t_content=generic",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
@@ -871,6 +845,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55881535",
+  "company": "이너버스",
+  "title": "백엔드 개발자 (신입)",
+  "kind": "정규직",
+  "career": "신입",
+  "fit": "높음",
+  "deadline": "2027-01-23T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55881535&referNonce=&t_category=ind_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55886795",
   "company": "별소프트",
   "title": "[신입] 프론트엔드·백엔드 웹 개발자 채용",
@@ -884,6 +871,19 @@
   "sample": false
  },
  {
+  "id": "saramin-55892763",
+  "company": "씨큐브릿지",
+  "title": "[신입/경력] 씨큐브릿지 네트워크 보안 엔지니어 모집",
+  "kind": "정규직",
+  "career": "신입·경력",
+  "fit": "높음",
+  "deadline": "2027-01-31T23:59:00+09:00",
+  "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55892763&referNonce=&t_category=ind_recruit&t_content=generic",
+  "source": "사람인",
+  "isNew": true,
+  "sample": false
+ },
+ {
   "id": "saramin-55894061",
   "company": "오퍼스케이",
   "title": "IT 강소기업 시스템 엔지니어 신입 채용",
@@ -893,7 +893,7 @@
   "deadline": "2027-01-03T23:59:00+09:00",
   "url": "https://m.saramin.co.kr/job-search/view?cn=job-industry&cns=recently-list&rec_idx=55894061&referNonce=&t_category=job_recruit&t_content=generic",
   "source": "사람인",
-  "isNew": true,
+  "isNew": false,
   "sample": false
  },
  {
